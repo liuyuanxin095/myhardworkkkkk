@@ -161,18 +161,23 @@ button{cursor:pointer;border:none;background:none}
 .hello{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:8px 10px;box-shadow:0 3px 12px rgba(0,0,0,.1)}
 .hello img{width:36px;height:36px;border-radius:50%}
 .modechips{display:flex;gap:6px;overflow-x:auto}.modechips::-webkit-scrollbar{display:none}
-.mapctl{position:absolute;right:12px;top:46%;z-index:4;display:flex;flex-direction:column;gap:6px}
+.mapctl{position:absolute;right:12px;top:150px;z-index:4;display:flex;flex-direction:column;gap:6px}
 .mapctl button{width:38px;height:38px;border-radius:12px;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.12);font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center}
 .mapctl button svg{width:19px;height:19px}
 .mapctl button.on{background:var(--ink);color:#fff}
+.peer{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:3px;background:#fff;border-radius:999px;padding:2px 7px 2px 2px;box-shadow:0 2px 6px rgba(0,0,0,.2);pointer-events:none;font-size:10px;white-space:nowrap;animation:pop .4s}
+.peer img{width:22px;height:22px;border-radius:50%}
+.medot{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#3b6fd1;border:3px solid #fff;box-shadow:0 0 0 6px rgba(59,111,209,.25);pointer-events:none}
 .attr{position:absolute;left:8px;z-index:3;font-size:9px;color:#6b665c;background:rgba(255,255,255,.7);padding:1px 5px;border-radius:4px}
 .legend{position:absolute;left:12px;z-index:4;background:var(--card);border-radius:12px;padding:6px 9px;font-size:10px;display:flex;gap:8px;box-shadow:var(--sh);flex-wrap:wrap;max-width:250px}
 .legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:4px;vertical-align:2px}
 .legend i.dash{background:repeating-linear-gradient(90deg,#999 0 3px,transparent 3px 6px)!important}
-.sheet{position:absolute;left:0;right:0;bottom:74px;background:var(--card);border-radius:22px 22px 0 0;padding:8px 16px 14px;box-shadow:0 -6px 20px rgba(0,0,0,.1);z-index:5;display:flex;flex-direction:column;gap:10px;max-height:42%;transition:transform .3s}
-@media (max-width:860px){.sheet{bottom:calc(74px + env(safe-area-inset-bottom,0px))}}
-.sheet.min{transform:translateY(calc(100% - 52px))}
-.sheet .grab{width:40px;height:5px;border-radius:3px;background:#d6d2c8;margin:2px auto 0;cursor:pointer;flex:none}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;padding:0 16px 12px;box-shadow:0 -6px 20px rgba(0,0,0,.12);z-index:5;display:flex;flex-direction:column;gap:8px;height:300px;transition:height .28s cubic-bezier(.2,.8,.2,1);touch-action:none}
+.sheet.dragging{transition:none}
+.sheet .handle{flex:none;padding:8px 0 4px;cursor:grab;touch-action:none}
+.sheet .handle .grab{margin:0 auto}
+.sheet .body{flex:1;min-height:0;touch-action:pan-y}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:#d6d2c8}
 .sheet .body{overflow:auto;display:flex;flex-direction:column;gap:10px}
 .sheet .body::-webkit-scrollbar{display:none}
 .odsel{display:flex;flex-direction:column;gap:6px}
@@ -283,7 +288,7 @@ button{cursor:pointer;border:none;background:none}
 .toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:14px;z-index:60;opacity:0;transition:.25s;pointer-events:none;max-width:88%;text-align:center;line-height:1.5}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .helpFab{position:absolute;right:12px;z-index:30;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;font-size:16px;display:none;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.25)}
-@media (max-width:860px){.helpFab{display:flex;top:calc(58px + env(safe-area-inset-top,0px))}}
+@media (max-width:860px){.helpFab{display:flex;top:calc(140px + env(safe-area-inset-top,0px));right:13px}.mapctl{top:calc(186px + env(safe-area-inset-top,0px))}}
 .hidden{display:none!important}
 </style>
 </head>
@@ -306,13 +311,13 @@ button{cursor:pointer;border:none;background:none}
   <section class="screen mapscr" data-s="map">
     <div class="mapbox" id="mapbox"><div class="tiles" id="tiles"></div><svg class="ov" id="ov"></svg><div class="mks" id="mks"></div></div>
     <div class="maptop">
-      <div class="hello"><img id="helloAv" alt=""><div class="sp"><b style="font-size:14px" id="helloName">早安</b><div class="sub" id="clock"></div></div><span class="pill"><span data-i="coin"></span><span class="pts">0</span></span></div>
+      <div class="hello"><img id="helloAv" alt=""><div class="sp"><b style="font-size:14px" id="helloName">早安</b><div class="sub" id="clock"></div></div><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end"><span class="pill"><span data-i="coin"></span><span class="pts">0</span></span><span id="netSlot"></span></div></div>
       <div class="modechips" id="modeChips"></div>
     </div>
-    <div class="mapctl"><button id="zin" aria-label="放大">+</button><button id="zout" aria-label="縮小">−</button><button id="fitBtn" aria-label="看全區" data-i="full"></button><button id="satBtn" aria-label="切換衛星影像" data-i="layers"></button><button id="dayBtn" aria-label="快轉一天" data-i="clock"></button></div>
+    <div class="mapctl"><button id="zin" aria-label="放大">+</button><button id="zout" aria-label="縮小">−</button><button id="fitBtn" aria-label="看全區" data-i="full"></button><button id="satBtn" aria-label="切換衛星影像" data-i="layers"></button><button id="locBtn" aria-label="定位我" data-i="locate"></button><button id="dayBtn" aria-label="快轉一天" data-i="clock"></button></div>
     <div class="legend" id="legend"><span><i style="background:var(--ok)"></i>暢通</span><span><i style="background:var(--acc)"></i>狹窄</span><span><i style="background:var(--bad)"></i>過不去</span><span><i class="dash"></i>資料過期</span></div>
     <div class="attr" id="attr">© OpenStreetMap 貢獻者</div>
-    <div class="sheet" id="sheet"><div class="grab" id="grab"></div><div class="body" id="sheetBody"></div></div>
+    <div class="sheet" id="sheet"><div class="handle" id="grab" aria-label="拖曳調整面板"><div class="grab"></div></div><div class="body" id="sheetBody"></div></div>
   </section>
  
   <!-- 任務 -->
@@ -386,7 +391,8 @@ const ICON={
   warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
   bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/>',
   chat:'<path d="M4 5h16v11H9l-5 4z"/>',
-  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  locate:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'
 };
 const ic=(k,a="")=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${a}>${ICON[k]||""}</svg>`;
 function paint(r=document){r.querySelectorAll("[data-i]").forEach(e=>{e.innerHTML=ic(e.dataset.i)})}
@@ -422,9 +428,9 @@ const THEMES={
 const BOUNTY={id:"b1",t:"和平東路人行道大檢查",sp:"XX 企業",stops:["p3","p5","p6","p7"],pts:150,badge:"和平東路守護者",desc:"XX 企業想知道和平東路這段人行道，對輪行與推車族好不好走。走完 3 段並回報，就能拿懸賞與聯名徽章。"};
 const MODES={walk:["步行","walk","最短路線、施工繞道"],wheel:["輪行","wheel","落差、坡度、無障礙設施"],stroller:["推車・行李","cart","通道寬度、電梯、平順路面"]};
 const BUDDIES=[{id:"an",n:"小安",m:"wheel",av:0},{id:"de",n:"阿德",m:"walk",av:3},{id:"ml",n:"美玲",m:"stroller",av:2}];
-const OPEN_PARTIES=[{n:"週六早晨・公園咖啡散步團",at:"Ling Day Sofa 門口",time:"週六 09:30",route:"公園旁咖啡散步",buddies:["an","de"],max:5,
+const OPEN_PARTIES=[{id:"op0",n:"週六早晨・公園咖啡散步團",at:"Ling Day Sofa 門口",time:"週六 09:30",route:"公園旁咖啡散步",buddies:["an","de"],max:5,
    chat:[["小安","我負責看坡度跟斜坡"],["阿德","我會帶摺疊斜坡板！"]]},
-  {n:"下班後・北教大到公園團",at:"北教大正門",time:"週三 18:30",route:"北教大到公園",buddies:["ml"],max:4,chat:[["美玲","推車族報到，慢慢走沒關係"]]}];
+  {id:"op1",n:"下班後・北教大到公園團",at:"北教大正門",time:"週三 18:30",route:"北教大到公園",buddies:["ml"],max:4,chat:[["美玲","推車族報到，慢慢走沒關係"]]}];
 const COUPONS=[{id:"c1",n:"合作咖啡店・飲品折 10 元",i:"cafe",cost:60},{id:"c2",n:"合作餐廳・小菜加一份",i:"food",cost:80},
   {id:"c3",n:"公園旁輕食・9 折",i:"park",cost:100},{id:"c4",n:"YouBike 騎乘折抵 10 元",i:"bike",cost:50}];
 const LEVELS=[[0,"新手探路"],[5,"街區探路"],[15,"城市探路"],[30,"探路達人"]];
@@ -454,7 +460,7 @@ function fresh(){
   seed=7;
   const s={onb:0,avatar:0,nick:"",mode:"walk",pts:80,legs:0,rejected:0,badges:[],themes:{},walk:null,party:[],hour:0,
     settings:{loc:"manual",trail:"none",name:"nick",showMode:"off",blur:300,push:true},redeemed:[],log:[],
-    route:{from:"p1",to:"p11"},sel:null,edges:{},missions:{},bounty:{done:{}},daily:false,joinedParty:[],myTeams:[],tut:{verify:false,party:false,share:false,mission:false}};
+    route:{from:"p1",to:"p11"},sel:null,edges:{},missions:{},bounty:{done:{}},daily:false,joinedParty:[],myTeams:[],chats:{},uid:"u"+Math.random().toString(36).slice(2,9),room:"TBSA",online:true,tut:{verify:false,party:false,share:false,mission:false}};
   Object.keys(EDGES).forEach(k=>{
     const r=rnd01(),t=r<.6?STATES[0]:r<.88?STATES[1]:STATES[2];
     s.edges[k]={truth:t,shown:rnd01()<.85?t:STATES[Math.floor(rnd01()*3)],last:-Math.floor(rnd01()*60),
@@ -472,7 +478,27 @@ const bucket=m=>m==="walk"?"walk":"wheel";
 function edgeId(a,b){for(const k in EDGES){const e=EDGES[k];if((e[0]===a&&e[1]===b)||(e[0]===b&&e[1]===a))return k}return null}
 function themeLegs(id,st){st=st||THEMES[id].stops;const o=[];for(let i=0;i<st.length-1;i++)o.push(edgeId(st[i],st[i+1]));return o}
 function hav(a,b){const r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*6371000*Math.asin(Math.sqrt(x))}
-function edgeLen(k){const e=EDGES[k],a=NODES[e[0]],b=NODES[e[1]];return hav([a.lat,a.lon],[b.lat,b.lon])}
+/* 實際步行路徑：用 OSRM 步行路網取得每段真實路線與距離，存在手機裡 */
+const GEOKEY="hardgo-geo-v1",OSRM="https://routing.openstreetmap.de/routed-foot/route/v1/foot/";
+let GEO={};try{GEO=JSON.parse(localStorage.getItem(GEOKEY)||"{}")}catch(e){}
+const SPEED={walk:75,stroller:62,wheel:58};// 公尺／分鐘
+function edgeLen(k){if(GEO[k])return GEO[k].d;const e=EDGES[k],a=NODES[e[0]],b=NODES[e[1]];return hav([a.lat,a.lon],[b.lat,b.lon])*1.3}
+function edgePts(k){if(GEO[k])return GEO[k].c;const e=EDGES[k];return [[NODES[e[0]].lat,NODES[e[0]].lon],[NODES[e[1]].lat,NODES[e[1]].lon]]}
+const geoReady=()=>Object.keys(EDGES).every(k=>GEO[k]);
+async function osrm(a,b){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
+  const r=await fetch(`${OSRM}${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`,{signal:c.signal});clearTimeout(t);const j=await r.json();
+  const ro=j.routes&&j.routes[0];if(!ro)throw new Error("no route");return {d:Math.round(ro.distance),c:ro.geometry.coordinates.map(p=>[+p[1].toFixed(6),+p[0].toFixed(6)])}}
+async function loadGeo(){
+  for(const k of Object.keys(EDGES)){if(GEO[k])continue;const e=EDGES[k];
+    try{const g=await osrm([NODES[e[0]].lat,NODES[e[0]].lon],[NODES[e[1]].lat,NODES[e[1]].lon]);
+      // OSRM 回傳的路徑方向對齊 EDGES 順序
+      GEO[k]=g;try{localStorage.setItem(GEOKEY,JSON.stringify(GEO))}catch(x){}
+      if(cur==="map")drawMap();}catch(err){geoFail=true;break}
+    await new Promise(r=>setTimeout(r,250));}
+  if(cur==="map")drawMapScreen();
+}
+let geoFail=false;
+const mins=m=>Math.max(1,Math.round(m/SPEED[S.mode]));
 function stat(k,b){const e=S.edges[k],age=S.hour-(b==="walk"?e.last:e.lastWheel);return age<=24?"ok":age<=48?"pend":"exp"}
 const FR={ok:"近期已驗證",pend:"快過期",exp:"需要驗證"};
 const fresh_=s=>`<span class="fresh ${s}">${FR[s]}</span>`;
@@ -491,6 +517,7 @@ function gmap(a,b){const A=NODES[a],B=NODES[b];return `https://www.google.com/ma
  
 /* 路線規劃（組員草稿的演算法） */
 function plan(from,to,mode,ban){
+  if(from==="me")from=S.me?nearestNode(S.me):"p1";
   if(from===to)return {err:"起點與終點相同"};
   const b=bucket(mode),dist={},prev={},seen={};Object.keys(NODES).forEach(k=>dist[k]=1e9);dist[from]=0;
   while(true){
@@ -510,8 +537,24 @@ function plan(from,to,mode,ban){
   return {path,edges,conf:Math.round(okc/edges.length*100),len};
 }
  
+function nearestNode(p){let best=null,bd=1e12;Object.keys(NODES).forEach(k=>{const d=hav([p.lat,p.lon],[NODES[k].lat,NODES[k].lon]);if(d<bd){bd=d;best=k}});return best}
+let meLeg=null,meLegKey="";
+async function updateMeLeg(){if(!S.me||S.route.from!=="me")return;const n=nearestNode(S.me),key=S.me.lat.toFixed(5)+","+S.me.lon.toFixed(5)+">"+n;if(key===meLegKey)return;meLegKey=key;
+  meLeg=[[S.me.lat,S.me.lon],[NODES[n].lat,NODES[n].lon]];S.meDist=hav([S.me.lat,S.me.lon],[NODES[n].lat,NODES[n].lon])*1.3;
+  try{const g=await osrm([S.me.lat,S.me.lon],[NODES[n].lat,NODES[n].lon]);meLeg=g.c;S.meDist=g.d}catch(e){}if(cur==="map")drawMapScreen()}
+function locate(auto){
+  if(!navigator.geolocation){toast("這個瀏覽器不支援定位");return}
+  if(S.settings.loc==="off"){toast("定位已在「隱私與定位設定」關閉");return}
+  toast("定位中…");
+  navigator.geolocation.getCurrentPosition(pos=>{S.me={lat:pos.coords.latitude,lon:pos.coords.longitude,acc:Math.round(pos.coords.accuracy)};S.route.from="me";save();
+    const n=nearestNode(S.me),far=hav([S.me.lat,S.me.lon],[NODES[n].lat,NODES[n].lon]);
+    toast(far>3000?`你目前不在示範區（離最近的點 ${(far/1000).toFixed(1)} 公里），路線會從「${NODES[n].n}」開始算`:`已定位，最近的點是「${NODES[n].n}」`);
+    meLegKey="";updateMeLeg();if(far<=3000)fit([[S.me.lat,S.me.lon],[NODES[S.route.to].lat,NODES[S.route.to].lon]]);else rerender()},
+   err=>toast(err.code===1?"沒有取得定位權限，可以到瀏覽器設定開啟":"定位失敗，請稍後再試"),{enableHighAccuracy:true,timeout:10000,maximumAge:30000});
+}
+ 
 /* ================= 介面骨架 ================= */
-let cur="map",prevScr="map",sheetMin=false;
+let cur="map",prevScr="map",sheetState="mid";
 const NAV=[["map","map","地圖"],["tasks","quest","任務"],["walk","compass","探路"],["party","group","同行"],["me","user","我的"]];
 function drawNav(){
   const walking=S.walk&&!S.walk.min;
@@ -583,22 +626,24 @@ function drawOverlay(){
   const b=bucket(S.mode),w=S.walk&&!S.walk.min?S.walk:null,curLeg=w?w.legs[w.idx]:null;
   const walkEdges=w?w.legs.map(l=>l.k):[];
   let h="";ov.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  if(meLeg&&S.route.from==="me"&&!w){const d=meLeg.map((p,i)=>{const q=toScr(p[0],p[1]);return (i?"L":"M")+q.x.toFixed(1)+" "+q.y.toFixed(1)}).join(" ");h+=`<path d="${d}" fill="none" stroke="#3b6fd1" stroke-width="5" stroke-dasharray="2 8" stroke-linecap="round"/>`}
   Object.keys(EDGES).forEach(k=>{
-    const e=EDGES[k],a=toScr(NODES[e[0]].lat,NODES[e[0]].lon),c=toScr(NODES[e[1]].lat,NODES[e[1]].lon),st=stat(k,b),sh=S.edges[k].shown,col=SCOL[sh];
-    const L=(sw,stroke,extra="")=>`<line x1="${a.x}" y1="${a.y}" x2="${c.x}" y2="${c.y}" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" ${extra}/>`;
+    const pts=edgePts(k).map(p=>toScr(p[0],p[1])),st=stat(k,b),sh=S.edges[k].shown,col=SCOL[sh];
+    const d=pts.map((q,i)=>(i?"L":"M")+q.x.toFixed(1)+" "+q.y.toFixed(1)).join(" ");
+    const L=(sw,stroke,extra="")=>`<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
     if(planned.includes(k)||walkEdges.includes(k))h+=L(18,"#d9653f",'opacity=".28"');
-    if(curLeg&&curLeg.k===k)h+=L(20,"#3fa66b",'opacity=".45"><animate attributeName="opacity" values=".2;.55;.2" dur="1.6s" repeatCount="indefinite"/></line><line x1="0" y1="0" x2="0" y2="0"');
+    if(curLeg&&curLeg.k===k)h+=`<path d="${d}" fill="none" stroke="#3fa66b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" opacity=".45"><animate attributeName="opacity" values=".2;.55;.2" dur="1.6s" repeatCount="indefinite"/></path>`;
     if(S.sel===k)h+=L(18,"#2e2a25",'opacity=".25"');
     h+=L(10,"#fff",'opacity=".9"');
     h+=L(st==="ok"?6:5,col,(sh==="施工阻斷"?'stroke-dasharray="7 6"':"")+(st!=="ok"?' opacity=".55"':""));
     if(st!=="ok")h+=L(2,"#fff",'stroke-dasharray="2 7"');
-    const mx=(a.x+c.x)/2,my=(a.y+c.y)/2;
-    if(sh!=="暢通")h+=`<g transform="translate(${mx} ${my})"><circle r="9" fill="${col}" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">${sh==="施工阻斷"?"✕":"!"}</text></g>`;
-    else if(st==="exp")h+=`<g transform="translate(${mx} ${my})"><circle r="8" fill="#fff" stroke="#b8ae9c" stroke-width="2"/><text y="4" text-anchor="middle" font-size="11" font-weight="900" fill="#857c6e">?</text></g>`;
-    h+=`<line class="hit" data-edge="${k}" x1="${a.x}" y1="${a.y}" x2="${c.x}" y2="${c.y}" stroke="transparent" stroke-width="24"/>`;
+    const m=pts[Math.floor(pts.length/2)],m2=pts.length>2?m:{x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2};
+    if(sh!=="暢通")h+=`<g transform="translate(${m2.x} ${m2.y})"><circle r="9" fill="${col}" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">${sh==="施工阻斷"?"✕":"!"}</text></g>`;
+    else if(st==="exp")h+=`<g transform="translate(${m2.x} ${m2.y})"><circle r="8" fill="#fff" stroke="#b8ae9c" stroke-width="2"/><text y="4" text-anchor="middle" font-size="11" font-weight="900" fill="#857c6e">?</text></g>`;
+    h+=`<path class="hit" data-edge="${k}" d="${d}" fill="none" stroke="transparent" stroke-width="24"/>`;
   });
   ov.innerHTML=h;
-  $$("#ov [data-edge]").forEach(l=>l.addEventListener("click",ev=>{ev.stopPropagation();if(moved)return;S.sel=l.dataset.edge;sheetMin=false;if(S.walk&&!S.walk.min){}rerender()}));
+  $$("#ov [data-edge]").forEach(l=>l.addEventListener("click",ev=>{ev.stopPropagation();if(moved)return;S.sel=l.dataset.edge;setSheet("mid");rerender()}));
 }
 function drawNodes(){
   const w=S.walk&&!S.walk.min?S.walk:null,curLeg=w?w.legs[w.idx]:null;let h="";
@@ -608,6 +653,8 @@ function drawNodes(){
     if(V.z>=17||isCur||isTo)h+=`<span class="nl" style="left:${s.x}px;top:${s.y}px">${esc(n.n)}</span>`;
   });
   if(!S.bounty.claimed){const a=NODES.p5,b=NODES.p6,s=toScr((a.lat+b.lat)/2+.0004,(a.lon+b.lon)/2);h+=`<button class="bmk" id="bmk" style="left:${s.x}px;top:${s.y}px" aria-label="企業懸賞">$</button>`}
+  Object.values(PEERS).forEach((p,i)=>{if(!p.node||!NODES[p.node])return;const n=NODES[p.node],q=toScr(n.lat,n.lon),ox=18+((i%3)*14),oy=-20-Math.floor(i/3)*14;h+=`<span class="peer" style="left:${q.x+ox}px;top:${q.y+oy}px" title="${esc(p.n)}"><img src="${avUrl(p.av||0)}" alt=""><b>${esc(p.n)}</b></span>`});
+  if(S.me){const q=toScr(S.me.lat,S.me.lon);h+=`<i class="medot" style="left:${q.x}px;top:${q.y}px"></i>`}
   mks.innerHTML=h;
   $$("#mks [data-node]").forEach(b=>b.onclick=()=>{if(moved)return;nodeTap(b.dataset.node)});
   const bm=$("#bmk");if(bm)bm.onclick=()=>{if(!moved)bountyCard()};
@@ -615,7 +662,7 @@ function drawNodes(){
 function drawMap(){size();drawTiles();drawOverlay();drawNodes()}
 function zoomAt(dz,sx,sy){const nz=Math.max(14,Math.min(19,V.z+dz));if(nz===V.z)return;const p=fromScr(sx,sy);V.z=nz;V.lon=lonOf(wx(p.lon,nz)-(sx-W/2),nz);V.lat=latOf(wy(p.lat,nz)-(sy-H/2),nz);drawMap()}
 function fit(pts,padX,padTop,padBot){
-  size();padX=padX||40;padTop=padTop||150;padBot=padBot||(sheetMin?90:300);
+  size();padX=padX||40;padTop=padTop||150;padBot=padBot||($("#sheet").offsetHeight+20);
   for(let z=19;z>=14;z--){
     const xs=pts.map(p=>wx(p[1],z)),ys=pts.map(p=>wy(p[0],z));
     const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
@@ -644,6 +691,7 @@ box.addEventListener("pointerup",up);box.addEventListener("pointercancel",up);
 let wl=0;box.addEventListener("wheel",e=>{e.preventDefault();const t=Date.now();if(t-wl<220)return;wl=t;const rc=box.getBoundingClientRect();zoomAt(e.deltaY<0?1:-1,e.clientX-rc.left,e.clientY-rc.top)},{passive:false});
 $("#zin").onclick=()=>zoomAt(1,W/2,H/2);$("#zout").onclick=()=>zoomAt(-1,W/2,H/2);$("#fitBtn").onclick=fitAll;
 $("#satBtn").onclick=()=>{layer=layer==="osm"?"sat":"osm";$("#satBtn").classList.toggle("on",layer==="sat");tilesEl.classList.toggle("sat",layer==="sat");$("#attr").textContent=layer==="osm"?"© OpenStreetMap 貢獻者":"影像 © Esri";Object.keys(tileMap).forEach(k=>tileMap[k].remove());tileMap={};drawMap()};
+$("#locBtn").onclick=()=>locate();
 $("#dayBtn").onclick=()=>{advance(24);save();rerender();toast("時間快轉一天：路況資料變舊了，有些路段需要重新驗證")};
 window.addEventListener("resize",()=>{if(cur==="map")drawMap()});
  
@@ -654,28 +702,45 @@ function drawMapScreen(){
   const hr=c.hh;$("#helloName").textContent=(hr<11?"早安":hr<18?"午安":"晚安")+"，"+myName();
   $("#clock").textContent=`示範時間：第 ${c.month} 個月第 ${c.day} 天 ${String(c.hh).padStart(2,"0")}:00`;
   $$(".pts").forEach(e=>e.textContent=S.pts);
+  $("#netSlot").innerHTML=netPill();bindNetPills();
   $("#modeChips").innerHTML=Object.keys(MODES).map(k=>`<button class="chip ${S.mode===k?"on":""}" data-m="${k}">${ic(MODES[k][1])}${MODES[k][0]}</button>`).join("");
   $$("#modeChips [data-m]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;rerender();toast(`已切換為「${MODES[S.mode][0]}」的路況與路線`)});
-  $("#sheet").classList.toggle("min",sheetMin);
   const SB=$("#sheetBody");
   planned=[];
   if(S.walk&&!S.walk.min)SB.innerHTML=walkPanel();
   else SB.innerHTML=(S.walk&&S.walk.min?`<div class="banner">${ic("pause",'style="width:18px;height:18px"')}<span class="sp">有一趟探路暫停中（${S.walk.idx}/${S.walk.legs.length}）</span><button class="btn sm ok" id="resume">接續</button></div>`:"")+(S.sel?edgePanel():routePanel());
   bindSheet();
-  const lg=$("#legend"),at=$("#attr"),sh=$("#sheet");
-  requestAnimationFrame(()=>{const top=sh.offsetTop;lg.style.top=(top-44)+"px";at.style.top=(top-62)+"px"});
+  setSheet(sheetState,true);
   drawMap();
 }
-$("#grab").onclick=()=>{sheetMin=!sheetMin;$("#sheet").classList.toggle("min",sheetMin);setTimeout(()=>{const top=$("#sheet").offsetTop+(sheetMin?$("#sheet").offsetHeight-52:0);$("#legend").style.top=(top-44)+"px";$("#attr").style.top=(top-62)+"px"},320)};
-function nodeOpts(sel){return Object.keys(NODES).map(k=>`<option value="${k}" ${k===sel?"selected":""}>${esc(NODES[k].full)}</option>`).join("")}
+/* 底部面板：可拖曳，三段停靠 */
+function sheetHeights(){const H0=$(".mapscr").clientHeight||700;return {min:64,mid:Math.round(H0*.44),full:Math.round(H0*.86)}}
+function placeOverlays(h){const H0=$(".mapscr").clientHeight||700,top=H0-h;$("#legend").style.top=(top-44)+"px";$("#attr").style.top=(top-62)+"px"}
+function setSheet(st,quiet){sheetState=st;const h=sheetHeights()[st];const sh=$("#sheet");sh.style.height=h+"px";placeOverlays(h)}
+(function(){
+  const sh=$("#sheet"),hd=$("#grab");let y0=null,h0=0,movedS=false;
+  const start=e=>{y0=e.clientY;h0=sh.offsetHeight;movedS=false;sh.classList.add("dragging");try{e.target.setPointerCapture(e.pointerId)}catch(x){}};
+  const move=e=>{if(y0===null)return;const dy=e.clientY-y0;if(Math.abs(dy)>4)movedS=true;const H=sheetHeights();const h=Math.max(H.min,Math.min(H.full,h0-dy));sh.style.height=h+"px";placeOverlays(h)};
+  const end=e=>{if(y0===null)return;sh.classList.remove("dragging");const H=sheetHeights(),h=sh.offsetHeight;
+    let st;if(!movedS)st=sheetState==="min"?"mid":"min";else{const v=e.clientY-y0;st=Object.keys(H).sort((a,b)=>Math.abs(H[a]-h)-Math.abs(H[b]-h))[0];if(Math.abs(v)>40&&st===sheetState)st=v<0?(sheetState==="min"?"mid":"full"):(sheetState==="full"?"mid":"min")}
+    y0=null;setSheet(st)};
+  hd.addEventListener("pointerdown",start);hd.addEventListener("pointermove",move);hd.addEventListener("pointerup",end);hd.addEventListener("pointercancel",end);
+  // 內容捲到頂時，往下拉也能收合面板
+  const body=$("#sheetBody");let ty=null;
+  body.addEventListener("touchstart",e=>{ty=body.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+  body.addEventListener("touchend",e=>{if(ty===null)return;const dy=e.changedTouches[0].clientY-ty;if(dy>70)setSheet(sheetState==="full"?"mid":"min");ty=null},{passive:true});
+})();
+function nodeOpts(sel,withMe){return (withMe?`<option value="me" ${sel==="me"?"selected":""}>我的位置${S.me?"（最近："+esc(NODES[nearestNode(S.me)].n)+"）":"（按右側定位鈕）"}</option>`:"")+Object.keys(NODES).map(k=>`<option value="${k}" ${k===sel?"selected":""}>${esc(NODES[k].full)}</option>`).join("")}
 function routePanel(){
   const b=bucket(S.mode),r=plan(S.route.from,S.route.to,S.mode);
   let h=`<div class="row"><b class="sp" style="font-family:var(--head);font-size:17px">要去哪裡？</b><span class="sub">${ic(MODES[S.mode][1],'style="width:13px;height:13px;vertical-align:-2px"')} 以${MODES[S.mode][0]}計算</span></div>
-    <div class="odsel"><label><i style="background:var(--ok)"></i>從<select id="from">${nodeOpts(S.route.from)}</select></label><label><i style="background:var(--pri)"></i>到<select id="to">${nodeOpts(S.route.to)}</select></label></div>`;
+    <div class="odsel"><label><i style="background:var(--ok)"></i>從<select id="from">${nodeOpts(S.route.from,true)}</select></label><label><i style="background:var(--pri)"></i>到<select id="to">${nodeOpts(S.route.to)}</select></label></div>`;
   if(r.err)return h+`<div class="warnbox">${r.err}</div>`;
   planned=r.edges;
-  h+=`<div class="path">${r.path.map((k,i)=>(i?"<em>›</em>":"")+`<span>${esc(NODES[k].n)}</span>`).join("")}</div>
-    <div class="row"><div class="sp"><div class="row" style="font-size:13px;margin-bottom:4px"><b class="sp">路線可信度 ${r.conf}%<span class="sub" style="font-weight:400">（24 小時內有${b==="walk"?"步行者":"同條件的人"}驗證的比例）</span></b><span class="sub">約 ${fmtM(r.len)}（直線合計）</span></div><div class="prog"><i style="width:${r.conf}%;background:${r.conf>=80?"var(--ok)":r.conf>=50?"var(--acc)":"var(--bad)"}"></i></div></div></div>
+  const meD=S.route.from==="me"&&S.me?(S.meDist||0):0,tot=r.len+meD;
+  h+=`<div class="row" style="gap:12px"><div><b style="font-size:24px;font-weight:900">${mins(tot)}</b><span class="sub"> 分鐘</span></div><div class="sp"><b style="font-size:14px">${fmtM(tot)}</b><div class="sub">${geoReady()?"沿實際人行路網計算":geoFail?"路網暫時連不上，先用估算距離":"正在載入實際路網…"}・${MODES[S.mode][0]}速度</div></div></div>
+  <div class="path">${S.route.from==="me"?`<span style="background:var(--blueSoft);color:var(--blue)">我的位置</span><em>›</em>`:""}${r.path.map((k,i)=>(i?"<em>›</em>":"")+`<span>${esc(NODES[k].n)}</span>`).join("")}</div>
+    <div class="row"><div class="sp"><div class="row" style="font-size:13px;margin-bottom:4px"><b class="sp">路線可信度 ${r.conf}%<span class="sub" style="font-weight:400">（24 小時內有${b==="walk"?"步行者":"同條件的人"}驗證的比例）</span></b></div><div class="prog"><i style="width:${r.conf}%;background:${r.conf>=80?"var(--ok)":r.conf>=50?"var(--acc)":"var(--bad)"}"></i></div></div></div>
     `;
   if(r.conf<100){
     const o={ok:0,pend:1,exp:2},worst=r.edges.slice().sort((a,c)=>o[stat(c,b)]-o[stat(a,b)])[0],alt=plan(S.route.from,S.route.to,S.mode,worst);
@@ -689,7 +754,7 @@ function routePanel(){
 }
 function edgePanel(){
   const k=S.sel,e=S.edges[k],b=bucket(S.mode),ed=EDGES[k],isB=themeLegs(null,BOUNTY.stops).includes(k)&&!S.bounty.claimed;
-  return `<div class="row"><div class="ic" style="background:${SCOL[e.shown]}22;color:${SCOL[e.shown]}">${ic("road")}</div><div class="sp"><b style="font-size:16px">${esc(eName(k))}</b><div class="sub">約 ${fmtM(edgeLen(k))}・地圖顯示：<b style="color:${SCOL[e.shown]}">${SSHORT[e.shown]}</b></div></div><button class="back" id="clrSel">關閉</button></div>
+  return `<div class="row"><div class="ic" style="background:${SCOL[e.shown]}22;color:${SCOL[e.shown]}">${ic("road")}</div><div class="sp"><b style="font-size:16px">${esc(eName(k))}</b><div class="sub">${fmtM(edgeLen(k))}・約 ${mins(edgeLen(k))} 分鐘・地圖顯示：<b style="color:${SCOL[e.shown]}">${SSHORT[e.shown]}</b></div></div><button class="back" id="clrSel">關閉</button></div>
     <div class="row">${fresh_(stat(k,b))}${isB?'<span class="tag biz">XX 企業懸賞路段</span>':""}</div>
     <div class="card" style="font-size:13px;line-height:1.8">${ic("wheel",'style="width:14px;height:14px;vertical-align:-2px"')} 輪行、推車：${e.wheelN} 人驗證過（最近 ${ago(e.lastWheel)}）<br>${ic("walk",'style="width:14px;height:14px;vertical-align:-2px"')} 步行：${e.walkN} 人驗證過（最近 ${ago(e.last)}）</div>
     <div class="row" style="gap:8px"><button class="btn" id="walkEdge" style="flex:2">${ic("compass")}去驗證這段 +${10+(stat(k,b)!=="ok"?10:0)+5*S.party.length}</button><a class="btn ghost" style="flex:1" target="_blank" rel="noopener" href="${gmap(ed[0],ed[1])}">${ic("ext")}Google</a></div>`;
@@ -701,7 +766,7 @@ function walkPanel(){
     <div class="legbar">${w.legs.map((_,i)=>`<i class="${i<w.idx?"done":i===w.idx?"cur":""}"></i>`).join("")}</div>
     <div class="sub">第 ${w.idx+1}／${w.legs.length} 段・已驗證 ${w.ver} 段${w.party&&w.party.length?`・同行 ${w.party.length} 人`:""}</div>`;
   if(w.chat&&w.chat.length&&!w.arrived)h+=w.chat.map(c=>`<div class="chatline">${esc(c)}</div>`).join("");
-  h+=`<div class="row"><div class="ic g">${ic(NODES[lg.to].i)}</div><div class="sp"><b style="font-size:15px">${esc(NODES[lg.from].n)} → ${esc(NODES[lg.to].n)}</b><div class="sub">約 ${fmtM(edgeLen(lg.k))}・地圖目前顯示「${SSHORT[e.shown]}」</div></div>${fresh_(stat(lg.k,b))}</div>`;
+  h+=`<div class="row"><div class="ic g">${ic(NODES[lg.to].i)}</div><div class="sp"><b style="font-size:15px">${esc(NODES[lg.from].n)} → ${esc(NODES[lg.to].n)}</b><div class="sub">${fmtM(edgeLen(lg.k))}・約 ${mins(edgeLen(lg.k))} 分鐘・地圖顯示「${SSHORT[e.shown]}」</div></div>${fresh_(stat(lg.k,b))}</div>`;
   if(!w.arrived){
     h+=`<div class="note">走完這一段後按「我到了」。路上看到障礙可以先拍照。這段預估 +${est} 點${gap?"（補上缺資料的路段 +10）":""}。</div>
       <div class="row" style="gap:8px"><button class="btn ok" id="arrive" style="flex:2">${ic("check")}我到了</button><button class="btn ghost" id="photoBtn" style="flex:1">${ic("cam")}拍照</button></div>${thumbs(lg.k)}
@@ -719,9 +784,9 @@ function walkPanel(){
 }
 function bindSheet(){
   const f=$("#from"),t=$("#to");
-  if(f)f.onchange=()=>{S.route.from=f.value;rerender();focusNodes([S.route.from,S.route.to])};
-  if(t)t.onchange=()=>{S.route.to=t.value;rerender();focusNodes([S.route.from,S.route.to])};
-  const gw=$("#goWalk");if(gw)gw.onclick=()=>{const r=plan(S.route.from,S.route.to,S.mode);if(!r.err)startWalk(r.path,{})};
+  if(f)f.onchange=()=>{if(f.value==="me"&&!S.me){locate();return}S.route.from=f.value;meLegKey="";updateMeLeg();rerender();focusNodes([S.route.from==="me"?nearestNode(S.me):S.route.from,S.route.to])};
+  if(t)t.onchange=()=>{S.route.to=t.value;rerender();focusNodes([S.route.from==="me"?nearestNode(S.me):S.route.from,S.route.to])};
+  const gw=$("#goWalk");if(gw)gw.onclick=()=>{const r=plan(S.route.from,S.route.to,S.mode);if(!r.err){if(S.route.from==="me")toast(`先走到「${NODES[r.path[0]].n}」，再開始逐段驗證`);startWalk(r.path,{})}};
   const cs=$("#clrSel");if(cs)cs.onclick=()=>{S.sel=null;rerender()};
   const we=$("#walkEdge");if(we)we.onclick=()=>{const e=EDGES[S.sel];S.sel=null;startWalk([e[0],e[1]],{})};
   const rs=$("#resume");if(rs)rs.onclick=()=>{S.walk.min=false;rerender();focusLeg()};
@@ -736,8 +801,8 @@ function bindSheet(){
 function nodeTap(k){
   if(S.walk&&!S.walk.min){toast("探路中。想改路線可以先按「暫停」");return}
   S.sel=null;if(S.route.to===k){S.route.from=k===S.route.from?S.route.from:S.route.from}
-  if(S.route.from===k)S.route.from=S.route.to;S.route.to=k;if(S.route.from===S.route.to)S.route.from=k==="p1"?"p3":"p1";
-  sheetMin=false;rerender();toast(`目的地：${NODES[k].n}`);
+  if(S.route.from===k)S.route.from=S.route.to;S.route.to=k;if(S.route.from===S.route.to)S.route.from=k==="p1"?"p3":"p1";meLegKey="";updateMeLeg();
+  setSheet("mid");rerender();toast(`目的地：${NODES[k].n}`);
 }
 function focusLeg(){const w=S.walk;if(!w)return;const lg=w.legs[w.idx];focusNodes([lg.from,lg.to])}
  
@@ -759,8 +824,8 @@ function startWalk(stops,o){
   if(o.theme){const t=TH(o.theme);while(idx<legs.length&&t.done[legs[idx].k])idx++}
   if(o.bounty){while(idx<legs.length&&S.bounty.done[legs[idx].k])idx++}
   if(idx>=legs.length){toast(o.theme?"這條主題本月已經走完了，下個月再來":"這個任務已經走完了");return}
-  S.walk={legs,idx,theme:o.theme||null,bounty:o.bounty||false,arrived:false,min:false,ver:0,earned:0,party:S.party.slice(),tags:[]};S.sel=null;sheetMin=false;save();
-  go("map");focusLeg();toast(S.party.length?`和 ${S.party.length} 位夥伴一起出發！`:"出發！走完一段就按「我到了」");
+  S.walk={legs,idx,theme:o.theme||null,bounty:o.bounty||false,arrived:false,min:false,ver:0,earned:0,party:S.party.slice(),tags:[]};S.sel=null;setSheet("mid");save();
+  net.hello();go("map");focusLeg();toast(S.party.length?`和 ${S.party.length} 位夥伴一起出發！`:"出發！走完一段就按「我到了」");
 }
 function walkFab(){
   if(S.walk){S.walk.min=false;go("map");focusLeg();return}
@@ -782,6 +847,7 @@ function rate(r){
     S.pts+=pts;w.earned+=pts;w.ver++;S.legs++;
     e.shown=r;e.last=S.hour;if(b==="wheel"){e.lastWheel=S.hour;e.wheelN++}else e.walkN++;
     w.party.forEach(id=>{const bd=BUDDIES.find(x=>x.id===id);if(bucket(bd.m)==="wheel"){e.lastWheel=S.hour;e.wheelN++}else e.walkN++});
+    net.send({t:"rep",k:lg.k,st:r,b,...me(),node:lg.to});
     msg=`已更新地圖 +${pts} 點`+(gap?"（補資料 +10）":"")+(w.party.length?`（同行 +${5*w.party.length}）`:"");
     addLog(`驗證 ${eName(lg.k)}：${SSHORT[r]}（+${pts}）`);S.tut.verify=true;
   }else{S.rejected++;msg="和其他人的驗證不一致，這筆先列為待複核，不計點數，但這段仍算你走過";addLog(`待複核 ${eName(lg.k)}`)}
@@ -791,6 +857,7 @@ function rate(r){
   w.chat=w.party.map(id=>{const bd=BUDDIES.find(x=>x.id===id);return bd.n+"："+({"暢通":"這段很順，繼續走～","狹窄可通過":"有點窄，我們慢慢來。","施工阻斷":"過不去，繞路吧！"})[e.shown]});
   advance(1);w.idx++;w.arrived=false;w.scene=null;w.tags=[];
   bumpPts();
+  net.hello();
   if(w.idx>=w.legs.length){finishWalk();return}
   toast(msg);save();rerender();focusLeg();
 }
@@ -858,7 +925,7 @@ function drawTasks(){
   $("#daily").onclick=()=>{if(S.daily)return;S.daily=true;S.pts+=10;bumpPts();toast("每日登入 +10 點");rerender()};
   $$("#ttabs button").forEach(b=>b.onclick=()=>{ttab=b.dataset.t;drawTasks()});
   $$("[data-theme]").forEach(b=>b.onclick=()=>startWalk(THEMES[b.dataset.theme].stops,{theme:b.dataset.theme}));
-  $$("[data-show]").forEach(b=>b.onclick=()=>{go("map");sheetMin=true;$("#sheet").classList.add("min");setTimeout(()=>focusNodes(THEMES[b.dataset.show].stops),40);toast(`「${THEMES[b.dataset.show].title}」的路線範圍`)});
+  $$("[data-show]").forEach(b=>b.onclick=()=>{go("map");setSheet("min");setTimeout(()=>focusNodes(THEMES[b.dataset.show].stops),40);toast(`「${THEMES[b.dataset.show].title}」的路線範圍`)});
   $$("[data-mis]").forEach(c=>c.onclick=()=>{curMission=c.dataset.mis;go("mission")});
   const bg=$("#bGo");if(bg)bg.onclick=()=>startWalk(BOUNTY.stops,{bounty:true});
   $$("#carousel .slide").forEach(s=>s.onclick=()=>{const id=s.dataset.go;if(id==="bounty"){ttab="biz";drawTasks()}else if(THEMES[id]){ttab="theme";drawTasks()}else{curMission=id;go("mission")}});
@@ -916,22 +983,31 @@ function drawMission(){
  
 /* ================= 同行 ================= */
 let ptab="near";
+function allTeams(){
+  const base=OPEN_PARTIES.map(p=>({...p,members:p.buddies.map(id=>{const b=BUDDIES.find(x=>x.id===id);return {n:b.n,av:b.av,m:b.m,bot:1}})}));
+  const remote=Object.values(REMOTE_TEAMS).filter(t=>!S.myTeams.find(m=>m.id===t.id));
+  return [...S.myTeams.map(t=>({...t,mine:true})),...remote,...base];
+}
+function teamMembers(t){
+  const list=(t.members||[]).slice();
+  Object.values(TEAM_JOIN[t.id]||{}).forEach(m=>{if(m.u!==S.uid&&!list.find(x=>x.u===m.u))list.push(m)});
+  return list;
+}
 function drawParty(){
   const P=$("#party");
-  let h=`<div class="ttl">同行</div><div class="note">約人一起走：有人同行比較有勇氣出門。每位夥伴讓每段多 +5 點，夥伴的移動條件也會一起驗證這段路。</div>
+  let h=`<div class="row"><div class="ttl sp">同行</div>${netPill()}</div><div class="note">約人一起走：有人同行比較有勇氣出門。每位夥伴讓每段多 +5 點，夥伴的移動條件也會一起驗證這段路。</div>
     <div class="tabs" id="ptabs">${[["near","附近隊伍"],["buddy","我的夥伴"],["new","發起揪團"]].map(([k,n])=>`<button data-t="${k}" class="${ptab===k?"on":""}">${n}</button>`).join("")}</div>`;
   if(ptab==="near"){
-    const all=[...S.myTeams,...OPEN_PARTIES.map((p,i)=>({...p,idx:i}))];
-    h+=all.map(p=>{const joined=p.mine||S.joinedParty.includes(p.idx);const mem=p.buddies.map(id=>BUDDIES.find(b=>b.id===id));
-      return `<div class="card"><div class="row"><b style="font-size:15px" class="sp">${esc(p.n)}</b>${p.mine?'<span class="tag y">我發起的</span>':""}</div>
-      <div class="row" style="margin-top:10px"><div class="avg">${mem.map(b=>`<img alt="${b.n}" src="${avUrl(b.av)}">`).join("")}${joined?`<img alt="我" src="${avUrl(S.avatar)}">`:""}</div><span class="sub sp">${mem.map(b=>b.n+"（"+MODES[b.m][0]+"）").join("、")}${joined?"、你":""}</span></div>
+    h+=allTeams().map(p=>{const joined=p.mine||S.joinedParty.includes(p.id);const mem=teamMembers(p);
+      return `<div class="card"><div class="row"><b style="font-size:15px" class="sp">${esc(p.n)}</b>${p.mine?'<span class="tag y">我發起的</span>':p.remote?'<span class="tag biz">線上玩家發起</span>':""}</div>
+      <div class="row" style="margin-top:10px"><div class="avg">${mem.map(b=>`<img alt="${esc(b.n)}" src="${avUrl(b.av)}">`).join("")}${joined?`<img alt="我" src="${avUrl(S.avatar)}">`:""}</div><span class="sub sp">${mem.map(b=>esc(b.n)+(b.m&&(b.bot||b.showMode)?"（"+MODES[b.m][0]+"）":"")).join("、")}${joined?(mem.length?"、":"")+"你":""}</span></div>
       <div class="sub" style="margin-top:8px;line-height:1.8;font-size:13px">${ic("pin",'style="width:13px;height:13px;vertical-align:-2px"')} ${esc(p.at)}<br>${ic("clock",'style="width:13px;height:13px;vertical-align:-2px"')} ${esc(p.time)}<br>${ic("route",'style="width:13px;height:13px;vertical-align:-2px"')} ${esc(p.route)}</div>
-      <div class="row" style="margin-top:10px;gap:8px"><button class="btn ${joined?"ghost":""}" style="flex:2;padding:10px" data-join="${p.mine?"m":p.idx}">${joined?(p.mine?"你是隊長":"已加入（點此退出）"):"一鍵加入"}</button><button class="btn ghost" style="flex:1;padding:10px" data-chat="${p.mine?"m"+S.myTeams.indexOf(p):p.idx}">${ic("chat")}聊天</button></div></div>`}).join("");
+      <div class="row" style="margin-top:10px;gap:8px"><button class="btn ${joined?"ghost":""}" style="flex:2;padding:10px" data-join="${p.id}">${joined?(p.mine?"你是隊長":"已加入（點此退出）"):"一鍵加入"}</button><button class="btn ghost" style="flex:1;padding:10px" data-chat="${p.id}">${ic("chat")}聊天${(S.chats[p.id]||[]).length?`<span class="tag r" style="margin-left:2px">${(S.chats[p.id]||[]).length}</span>`:""}</button></div></div>`}).join("");
   }
   if(ptab==="buddy"){
-    h+=`<div class="card"><b>我的同行夥伴（最多 2 位）</b>${BUDDIES.map(bd=>{const on=S.party.includes(bd.id);return `<div class="mrow"><img src="${avUrl(bd.av)}" alt="" style="width:36px;height:36px;border-radius:50%"><span class="sp"><b>${bd.n}</b><br><span class="sub">${MODES[bd.m][0]}${S.settings.showMode==="off"&&bd.id==="an"?"":""}</span></span><button class="btn sm ${on?"ok":"ghost"}" data-buddy="${bd.id}">${on?"同行中":"邀請"}</button></div>`}).join("")}</div>
+    h+=`<div class="card"><b>我的同行夥伴（最多 2 位）</b>${BUDDIES.map(bd=>{const on=S.party.includes(bd.id);return `<div class="mrow"><img src="${avUrl(bd.av)}" alt="" style="width:36px;height:36px;border-radius:50%"><span class="sp"><b>${bd.n}</b><br><span class="sub">${MODES[bd.m][0]}・示範夥伴</span></span><button class="btn sm ${on?"ok":"ghost"}" data-buddy="${bd.id}">${on?"同行中":"邀請"}</button></div>`}).join("")}</div>
       ${S.party.length?`<div class="banner">${ic("check",'style="width:18px;height:18px"')}已組隊，下次探路會帶著 ${S.party.length} 位夥伴一起走</div>`:""}
-      <div class="card" style="text-align:center"><b>邀請碼</b><p class="sub" style="margin:4px 0 8px">把這組碼傳給朋友，對方輸入就能加入你的探路隊（示範）</p><span class="code">GO-${S.hour%900+100}-ROAD</span><div style="margin-top:10px"><button class="btn ghost sm" id="copyCode">複製邀請碼</button></div></div>`;
+      <div class="card" style="text-align:center"><b>邀請朋友進同一場</b><p class="sub" style="margin:4px 0 8px">朋友用這個連結打開，就會和你在同一個場次，互相看到回報與位置</p><span class="code">${esc(S.room)}</span><div style="margin-top:10px;display:flex;gap:8px;justify-content:center"><button class="btn sm" id="copyLink">${ic("share")}複製邀請連結</button></div></div>`;
   }
   if(ptab==="new"){
     h+=`<div class="card" style="display:flex;flex-direction:column;gap:12px">
@@ -939,32 +1015,105 @@ function drawParty(){
       <label class="field">集合地點<select id="pa">${Object.keys(NODES).map(k=>`<option>${esc(NODES[k].full)}</option>`).join("")}</select></label>
       <div class="field">出發時間<div class="chips" id="ptime">${["週六 10:00","週六 14:00","週日 09:30"].map((t,i)=>`<button class="chip ${i?"":"on"}">${t}</button>`).join("")}</div></div>
       <div class="field">想走的路線<div class="chips" id="proute">${Object.keys(THEMES).map((k,i)=>`<button class="chip ${i?"":"on"}">${THEMES[k].title}</button>`).join("")}</div></div>
-      <button class="btn" id="pCreate">發起揪團</button></div>`;
+      <button class="btn" id="pCreate">發起揪團（同場次的人都看得到）</button></div>`;
   }
   P.innerHTML=h;
   $$("#ptabs button").forEach(b=>b.onclick=()=>{ptab=b.dataset.t;drawParty()});
-  $$("[data-join]").forEach(b=>b.onclick=()=>{const j=b.dataset.join;if(j==="m")return toast("你是這團的隊長");const i=+j,k=S.joinedParty.indexOf(i);
-    if(k>=0){S.joinedParty.splice(k,1);OPEN_PARTIES[i].buddies.forEach(id=>{const x=S.party.indexOf(id);if(x>=0)S.party.splice(x,1)})}
-    else{S.joinedParty.push(i);OPEN_PARTIES[i].buddies.forEach(id=>{if(!S.party.includes(id)&&S.party.length<2)S.party.push(id)});S.tut.party=true;toast("已加入！夥伴會在下次探路跟你一起走")}save();drawParty();drawNav()});
+  $$("[data-join]").forEach(b=>b.onclick=()=>{const id=b.dataset.join,t=allTeams().find(x=>x.id===id);if(t.mine)return toast("你是這團的隊長");const k=S.joinedParty.indexOf(id);
+    if(k>=0){S.joinedParty.splice(k,1);(t.buddies||[]).forEach(x=>{const i=S.party.indexOf(x);if(i>=0)S.party.splice(i,1)});net.send({t:"leave",team:id})}
+    else{S.joinedParty.push(id);(t.buddies||[]).forEach(x=>{if(!S.party.includes(x)&&S.party.length<2)S.party.push(x)});S.tut.party=true;net.send({t:"join",team:id,...me()});toast("已加入！同場次的隊友會看到你")}save();drawParty();drawNav()});
   $$("[data-chat]").forEach(b=>b.onclick=()=>openChat(b.dataset.chat));
   $$("[data-buddy]").forEach(b=>b.onclick=()=>{const id=b.dataset.buddy,i=S.party.indexOf(id);if(i>=0)S.party.splice(i,1);else if(S.party.length<2){S.party.push(id);S.tut.party=true}else return toast("一次最多 2 位夥伴");save();drawParty()});
-  const cc=$("#copyCode");if(cc)cc.onclick=()=>{try{navigator.clipboard.writeText(`GO-${S.hour%900+100}-ROAD`)}catch(e){}toast("邀請碼已複製")};
+  const cl=$("#copyLink");if(cl)cl.onclick=copyInvite;
   ["#ptime","#proute"].forEach(id=>$$(id+" button").forEach(b=>b.onclick=()=>{$$(id+" button").forEach(x=>x.classList.remove("on"));b.classList.add("on")}));
-  const pc=$("#pCreate");if(pc)pc.onclick=()=>{S.myTeams.unshift({n:$("#pn").value||"我的探路隊",at:$("#pa").value,time:$("#ptime .on").textContent,route:$("#proute .on").textContent,buddies:[],mine:true,chat:[["系統","隊伍建立了！附近 12 位玩家已收到邀請"]]});S.tut.party=true;save();ptab="near";drawParty();toast("已發起！附近 12 位玩家收到邀請")};
+  const pc=$("#pCreate");if(pc)pc.onclick=()=>{const t={id:S.uid+"-"+Date.now().toString(36),n:$("#pn").value||"我的探路隊",at:$("#pa").value,time:$("#ptime .on").textContent,route:$("#proute .on").textContent,members:[]};
+    S.myTeams.unshift(t);S.chats[t.id]=[{n:"系統",msg:"隊伍建立了！同場次的玩家都看得到",at:Date.now()}];S.tut.party=true;save();net.send({t:"team",team:t,...me()});ptab="near";drawParty();toast("已發起！同場次的玩家會即時看到")};
 }
-function openChat(key){
-  const t=key[0]==="m"?S.myTeams[+key.slice(1)]:OPEN_PARTIES[+key];
-  t.chat=t.chat||[];
-  const draw=()=>{modal(`<div class="row"><b class="sp" style="font-size:16px">${esc(t.n)}</b></div>
-    <div class="banner" style="background:var(--okSoft)">${ic("pin",'style="width:16px;height:16px"')}<span style="font-size:12px">集合當天會開啟隊友即時位置分享（可隨時關閉）</span></div>
-    <div class="chat" id="chat">${t.chat.map(([w,m])=>`<div class="msg ${w==="我"?"me":""}"><small>${esc(w)}</small>${esc(m)}</div>`).join("")}</div>
-    <div class="chatin"><input id="cin" placeholder="輸入訊息…"><button class="btn sm" id="csend">送出</button></div>`);
+function copyInvite(){const url=location.href.split("#")[0]+"#room="+encodeURIComponent(S.room);try{navigator.clipboard.writeText(url)}catch(e){}
+  if(navigator.share)navigator.share({title:"這裡好難GO！",text:"一起來探路，場次 "+S.room,url}).catch(()=>{});toast("邀請連結已複製")}
+function openChat(id){
+  const t=allTeams().find(x=>x.id===id);S.chats[id]=S.chats[id]||(t.chat||[]).map(([n,msg])=>({n,msg,at:0}));
+  const draw=()=>{const L=S.chats[id];modal(`<div class="row"><b class="sp" style="font-size:16px">${esc(t.n)}</b>${netPill()}</div>
+    <div class="banner" style="background:var(--okSoft)">${ic("pin",'style="width:16px;height:16px"')}<span style="font-size:12px">同場次的隊友會即時收到訊息。集合當天可開啟位置分享（可隨時關閉）</span></div>
+    <div class="chat" id="chat">${L.map(m=>`<div class="msg ${m.u===S.uid?"me":""}"><small>${esc(m.u===S.uid?"我":m.n)}</small>${esc(m.msg)}</div>`).join("")}</div>
+    <div class="chatin"><input id="cin" placeholder="輸入訊息…" maxlength="200"><button class="btn sm" id="csend">送出</button></div>`);
     const c=$("#chat");c.scrollTop=c.scrollHeight;
-    const send=()=>{const v=$("#cin").value.trim();if(!v)return;t.chat.push(["我",v]);save();draw();
-      const bd=t.buddies&&t.buddies[0]?BUDDIES.find(b=>b.id===t.buddies[0]):null;
-      if(bd)setTimeout(()=>{if(!$("#modal").classList.contains("on"))return;t.chat.push([bd.n,"收到！到時候見"]);save();draw()},1200)};
+    const send=()=>{const v=$("#cin").value.trim();if(!v)return;const m={u:S.uid,n:myName(),msg:v,at:Date.now()};L.push(m);save();net.send({t:"chat",team:id,...m});draw();$("#cin").focus();
+      const bd=t.buddies&&t.buddies[0]&&!net.peerCount()?BUDDIES.find(b=>b.id===t.buddies[0]):null;
+      if(bd)setTimeout(()=>{if(!$("#modal").classList.contains("on"))return;L.push({n:bd.n,msg:"收到！到時候見",at:Date.now()});save();draw()},1200)};
     $("#csend").onclick=send;$("#cin").onkeydown=e=>{if(e.key==="Enter")send()}};
-  draw();
+  chatOpen=id;draw();
+}
+let chatOpen=null;
+ 
+/* ================= 即時連線（跟互動簡報同一套：ntfy.sh 免費中繼＋同機分頁同步） ================= */
+const REMOTE_TEAMS={},TEAM_JOIN={},PEERS={};
+function me(){return {u:S.uid,n:myName(),av:S.avatar,m:S.settings.showMode==="on"?S.mode:null,showMode:S.settings.showMode==="on"}}
+const net=(()=>{
+  const qs=new URLSearchParams(location.search),RELAY=(qs.get("relay")||"https://ntfy.sh/").replace(/\/?$/,"/");
+  let es=null,bc=null,status="off",seen=new Set(),retry=0;
+  const topic=()=>"hardgo-app-"+String(S.room).replace(/[^A-Za-z0-9_-]/g,"").slice(0,40);
+  function handle(d){
+    if(!d||!d.id||seen.has(d.id))return;seen.add(d.id);
+    if(d.u===S.uid)return;
+    const fresh_=Date.now()-(d.at||0)<70000;
+    if(d.t==="hi"||d.t==="pos"){if(fresh_){const was=!!PEERS[d.u];PEERS[d.u]={...(PEERS[d.u]||{}),...d,seenAt:Date.now()};if(!was&&d.t==="hi"&&!d.replay)toast(`${d.n} 上線了`);refreshLive()}return}
+    if(d.t==="bye"){delete PEERS[d.u];refreshLive();return}
+    if(d.t==="rep"){const e=S.edges[d.k];if(!e)return;e.shown=d.st;if(d.b==="wheel"){e.lastWheel=S.hour;e.wheelN++}else{e.last=S.hour;e.walkN++}
+      addLog(`${d.n} 回報 ${eName(d.k)}：${SSHORT[d.st]}`);if(!d.replay)toast(`${d.n} 剛回報「${eName(d.k)}」${SSHORT[d.st]}`);
+      if(fresh_){PEERS[d.u]={...(PEERS[d.u]||{}),u:d.u,n:d.n,av:d.av,node:EDGES[d.k][1],seenAt:Date.now(),at:d.at}}
+      save();refreshLive(true);return}
+    if(d.t==="team"){REMOTE_TEAMS[d.team.id]={...d.team,remote:true,members:[{u:d.u,n:d.n,av:d.av,m:d.m,showMode:d.showMode}]};if(!d.replay)toast(`${d.n} 發起了「${d.team.n}」`);refreshLive();return}
+    if(d.t==="join"){(TEAM_JOIN[d.team]=TEAM_JOIN[d.team]||{})[d.u]={u:d.u,n:d.n,av:d.av,m:d.m,showMode:d.showMode};const t=allTeams().find(x=>x.id===d.team);if(!d.replay&&t&&(t.mine||S.joinedParty.includes(t.id)))toast(`${d.n} 加入了「${t.n}」`);refreshLive();return}
+    if(d.t==="leave"){if(TEAM_JOIN[d.team])delete TEAM_JOIN[d.team][d.u];refreshLive();return}
+    if(d.t==="chat"){const L=S.chats[d.team]=S.chats[d.team]||[];if(!L.find(m=>m.at===d.at&&m.u===d.u)){L.push({u:d.u,n:d.n,msg:d.msg,at:d.at});L.sort((a,b)=>a.at-b.at);save()}
+      if(chatOpen===d.team&&$("#modal").classList.contains("on"))openChat(d.team);else if(!d.replay&&(S.joinedParty.includes(d.team)||S.myTeams.find(t=>t.id===d.team)))toast(`${d.n}：${d.msg}`);return}
+  }
+  function connect(){
+    close();if(!S.online){status="off";refreshLive();return}
+    status="connecting";refreshLive();
+    try{bc=new BroadcastChannel(topic());bc.onmessage=e=>handle(e.data)}catch(e){}
+    try{
+      es=new EventSource(RELAY+topic()+"/sse?since=12h");
+      let replaying=true;setTimeout(()=>replaying=false,2500);
+      es.onopen=()=>{status="on";retry=0;refreshLive();hello()};
+      es.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event==="message"){const d=JSON.parse(m.message);if(replaying)d.replay=true;handle(d)}}catch(x){}};
+      es.onerror=()=>{status="retry";refreshLive()};
+    }catch(e){status="local";refreshLive()}
+    hello();
+  }
+  function close(){if(es){es.close();es=null}if(bc){bc.close();bc=null}}
+  function send(d){if(!S.online)return;d={...d,id:S.uid+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),u:S.uid,at:Date.now()};seen.add(d.id);
+    try{bc&&bc.postMessage(d)}catch(e){}
+    fetch(RELAY+topic(),{method:"POST",body:JSON.stringify(d)}).catch(()=>{})}
+  function hello(){const w=S.walk&&!S.walk.min?S.walk:null;send({t:"hi",...me(),node:w?w.legs[w.idx].from:null,walking:!!w})}
+  setInterval(()=>{if(S.online&&document.visibilityState!=="hidden")hello();const now=Date.now();let ch=false;Object.keys(PEERS).forEach(k=>{if(now-PEERS[k].seenAt>75000){delete PEERS[k];ch=true}});if(ch)refreshLive()},25000);
+  window.addEventListener("pagehide",()=>{try{navigator.sendBeacon&&navigator.sendBeacon(RELAY+topic(),JSON.stringify({t:"bye",id:S.uid+"-bye"+Date.now(),u:S.uid,at:Date.now()}))}catch(e){}});
+  return {connect,send,hello,status:()=>status,peerCount:()=>Object.keys(PEERS).length,topic,relay:RELAY};
+})();
+function netPill(){const st=net.status(),n=net.peerCount();
+  const c=st==="on"?"var(--ok)":st==="off"?"#b8ae9c":"var(--acc)",t=st==="on"?`線上 ${n+1} 人`:st==="off"?"離線模式":st==="local"?"本機同步":"連線中";
+  return `<span class="pill" style="background:#fff;color:var(--ink);border:var(--line)" data-netinfo><i style="width:8px;height:8px;border-radius:50%;background:${c};display:inline-block"></i>${t}</span>`}
+let liveT=null;
+function refreshLive(redrawMap){clearTimeout(liveT);liveT=setTimeout(()=>{
+  $$("[data-netinfo]").forEach(e=>e.outerHTML=netPill());bindNetPills();
+  if(cur==="map"){if(redrawMap)drawMapScreen();else drawNodes()}
+  if(cur==="party"&&!$("#modal").classList.contains("on"))drawParty();
+  if(cur==="me")drawMe();
+},120)}
+function bindNetPills(){$$("[data-netinfo]").forEach(e=>e.onclick=netModal)}
+function netModal(){
+  const peers=Object.values(PEERS);
+  modal(`<div class="row"><b class="sp" style="font-size:17px">即時連線</b>${netPill()}</div>
+    <p class="note">同一個場次的人，會即時看到彼此的路況回報、地圖上的位置、隊伍和聊天。跟互動簡報用同一套免費中繼，不需要帳號。</p>
+    <label class="field">場次代碼<div class="row"><input id="roomIn" value="${esc(S.room)}" maxlength="20" style="flex:1"><button class="btn sm" id="roomGo">切換</button></div></label>
+    <div class="row" style="gap:8px"><button class="btn ghost sm" id="roomShare">${ic("share")}複製邀請連結</button><span class="sp"></span><span class="sub">連線</span><div class="sw ${S.online?"on":""}" id="swOnline"></div></div>
+    <b style="font-size:14px">同場次線上玩家（${peers.length}）</b>
+    <div>${peers.length?peers.map(p=>`<div class="mrow"><img src="${avUrl(p.av||0)}" style="width:32px;height:32px;border-radius:50%" alt=""><span class="sp"><b>${esc(p.n)}</b><br><span class="sub">${p.walking?"探路中":"在地圖上"}${p.node?"・"+esc(NODES[p.node].n)+"附近":""}</span></span></div>`).join(""):'<p class="sub">目前只有你。把邀請連結傳給朋友，或用另一支手機打開試試。</p>'}</div>
+    <div class="warnbox">示範用的公開中繼：同場次代碼的人都收得到訊息，請不要傳個資。回報與聊天保留約 12 小時。正式版會換成有帳號的資料庫。</div>`);
+  $("#roomGo").onclick=()=>{const v=$("#roomIn").value.trim().replace(/[^A-Za-z0-9_-]/g,"");if(!v)return toast("場次代碼只能用英文、數字");S.room=v;Object.keys(PEERS).forEach(k=>delete PEERS[k]);Object.keys(REMOTE_TEAMS).forEach(k=>delete REMOTE_TEAMS[k]);save();net.connect();closeModal();toast(`已切換到場次 ${v}`)};
+  $("#roomShare").onclick=copyInvite;
+  $("#swOnline").onclick=()=>{S.online=!S.online;save();net.connect();netModal()};
 }
  
 /* ================= 我的 ================= */
@@ -983,6 +1132,7 @@ function drawMe(){
     <div class="card menu">
       <div class="item" id="toPriv"><div class="ic g" style="width:34px;height:34px">${ic("lock")}</div><div class="sp">隱私與定位設定<small>定位、軌跡保存、公開名稱、起終點模糊</small></div>›</div>
       <div class="item" id="toLog"><div class="ic" style="width:34px;height:34px">${ic("clock")}</div><div class="sp">動態紀錄<small>${S.log.length?esc(S.log[0].t):"還沒有紀錄"}</small></div>›</div>
+      <div class="item" id="netItem"><div class="ic g" style="width:34px;height:34px">${ic("group")}</div><div class="sp">即時連線・場次 ${esc(S.room)}<small>${net.status()==="on"?`已連線，線上 ${net.peerCount()+1} 人`:S.online?"連線中…":"已關閉"}</small></div>›</div>
       <div class="item" id="install"><div class="ic b" style="width:34px;height:34px">${ic("full")}</div><div class="sp">加到手機主畫面<small>像 App 一樣全螢幕開啟</small></div>›</div>
       <div class="item" id="reset"><div class="ic r" style="width:34px;height:34px">${ic("warn")}</div><div class="sp">重新開始示範<small>清除這支手機上的示範資料</small></div>›</div>
     </div>`;
@@ -993,6 +1143,7 @@ function drawMe(){
   $$("[data-b]").forEach(b=>b.onclick=()=>toast(S.badges.includes(b.dataset.b)?`「${b.dataset.b}」已解鎖`:`「${b.dataset.b}」還沒解鎖，去任務看看`));
   $("#toPriv").onclick=()=>go("privacy");
   $("#toLog").onclick=()=>modal(`<b style="font-size:17px">動態紀錄</b><div>${S.log.length?S.log.slice(0,15).map(l=>`<div class="log">${esc(l.t)}</div>`).join(""):'<p class="sub">還沒有紀錄</p>'}</div>`);
+  $("#netItem").onclick=netModal;
   $("#install").onclick=()=>modal(`<b style="font-size:17px">加到手機主畫面</b><div style="font-size:14px;line-height:1.8"><b>iPhone（Safari）</b>：按下方分享鍵 → 「加入主畫面」<br><b>Android（Chrome）</b>：按右上角選單 → 「加到主畫面」或「安裝應用程式」</div><p class="note">加入後從桌面圖示打開，會全螢幕顯示、沒有網址列，進度也會保留在這支手機。需要先把這個檔案放到網路上，用手機開網址才能加入。</p><button class="btn" data-close>知道了</button>`);
   $("#reset").onclick=()=>{modal(`<b style="font-size:17px">重新開始示範？</b><p class="sub">點數、徽章、任務進度都會清除。</p><button class="btn" id="rsOk" style="background:var(--bad)">清除並重新開始</button><button class="btn ghost" data-close>取消</button>`);$("#rsOk").onclick=resetAll};
 }
@@ -1038,11 +1189,11 @@ function drawPrivacy(){
 /* ================= 操作說明 ================= */
 const GUIDE={
   onb:{name:"開場設定",tag:"第一次打開",try:["按「開始」","挑一個大頭貼身分、輸入暱稱（選填）","選這一趟的移動方式（步行／輪行／推車・行李），不是身分"],from:"大頭貼與「移動方式不是身分」來自組員草稿；畫面風格沿用 A 溫暖簡約。"},
-  map:{name:"地圖・路線",tag:"主畫面",try:["上方切換<b>步行／輪行／推車・行李</b>，路線和顏色會跟著變","點地圖上的<b>地點圖示</b>設成目的地，或在下方選起點、終點","看<b>路線可信度</b>和<b>備案路線</b>","點任一<b>路段</b>看幾個人驗證過，按「去驗證這段」","金色 <b>$</b> 是 XX 企業懸賞，右側按鈕可以快轉一天看資料過期"],from:"真實地圖、路線可信度、備案路線、路段驗證人數都來自組員草稿；底部面板、移動方式切換來自你的版本。"},
+  map:{name:"地圖・路線",tag:"主畫面",try:["上方切換<b>步行／輪行／推車・行李</b>，路線和顏色會跟著變","點地圖上的<b>地點圖示</b>設成目的地，或在下方選起點、終點","看<b>路線可信度</b>和<b>備案路線</b>","點任一<b>路段</b>看幾個人驗證過，按「去驗證這段」","金色 <b>$</b> 是 XX 企業懸賞，右側按鈕可以<b>定位我</b>、快轉一天看資料過期","右上「<b>線上 N 人</b>」：其他玩家的頭像會出現在地圖上，他們回報的路況會即時改顏色；點它可以換場次、複製邀請連結","<b>下方面板可以上下拖曳</b>，點一下橫條收合"],from:"真實地圖、路線可信度、備案路線、路段驗證人數都來自組員草稿；底部面板、移動方式切換來自你的版本。"},
   walk:{name:"邊走邊驗證",tag:"探路中",try:["走完一段按<b>我到了</b>","看「現場所見」，選這段<b>暢通／狹窄／過不去</b>","可以加標籤、<b>拍照</b>（手機會開相機，照片不上傳）","中途可以按<b>暫停</b>，之後從下方「探路中」接續","走完整條會跳出點數與徽章"],from:"逐段驗證、補資料加成、同行加成、和真實狀況比對的「待複核」都來自組員草稿。"},
   tasks:{name:"任務",tag:"三種任務",try:["<b>主題路線</b>：一個月內走完一條拿徽章，可以分次走","<b>商家任務</b>：試吃、神秘客、店內賓果三種玩法","<b>企業懸賞</b>：XX 企業贊助的路段檢查","上方輪播會自動換，記得領<b>每日登入</b>"],from:"主題路線與三個商家任務完整保留組員的設計；企業懸賞、每日登入、新手任務來自設計指引。"},
   mission:{name:"商家任務",tag:"到店體驗",try:["照畫面一步步完成：勾選、評分、回答「有／沒有」","賓果連成一條線就能送出","送出後拿到兌換碼，放在「我的」票券","中途離開，進度會保留"],from:"三種玩法（試吃、神秘客、賓果）與檢核規則都來自組員草稿。"},
-  party:{name:"同行",tag:"Party Walk",try:["<b>附近隊伍</b>：一鍵加入或進聊天","<b>我的夥伴</b>：最多邀 2 位，每段多 +5 點","複製<b>邀請碼</b>傳給朋友","<b>發起揪團</b>：選集合點、時間、路線"],from:"夥伴加成、邀請碼、附近隊伍來自組員草稿；隊伍卡片和聊天室來自你的版本。"},
+  party:{name:"同行",tag:"Party Walk",try:["同場次的人<b>即時</b>看到彼此發起的隊伍和聊天","<b>附近隊伍</b>：一鍵加入或進聊天","<b>我的夥伴</b>：最多邀 2 位，每段多 +5 點","複製<b>邀請碼</b>傳給朋友","<b>發起揪團</b>：選集合點、時間、路線"],from:"夥伴加成、邀請碼、附近隊伍來自組員草稿；隊伍卡片和聊天室來自你的版本。"},
   me:{name:"我的",tag:"成就與兌換",try:["按<b>更換</b>改大頭貼和暱稱","看<b>勳章牆</b>（藍色 XX 是企業聯名）","<b>產生分享卡</b>，手機上可直接分享到 IG／FB","用點數<b>兌換</b>合作店家優惠","「加到手機主畫面」說明怎麼像 App 一樣使用"],from:"大頭貼、分享卡文案、兌換券來自組員草稿；勳章牆與版面來自你的版本。"},
   privacy:{name:"隱私與定位",tag:"設定",try:["選<b>定位方式</b>與<b>軌跡保存</b>天數","選公開<b>暱稱</b>或<b>匿名</b>","拉滑桿設定<b>起終點模糊</b>範圍"],from:"定位、軌跡、公開名稱、移動方式顯示來自組員草稿；起終點模糊、推播來自設計指引。"}
 };
@@ -1062,6 +1213,10 @@ function resetAll(){try{localStorage.removeItem(KEY)}catch(e){}S=fresh();onbStep
 $("#resetTop").onclick=resetAll;
 load();
 if(!S.onb)go("onb");else{go("map");setTimeout(()=>{S.walk&&!S.walk.min?focusLeg():fitAll()},30)}
+paint();
+{const m=location.hash.match(/room=([A-Za-z0-9_-]+)/);if(m){S.room=m[1];save()}}
+net.connect();
+loadGeo();if(S.me&&S.route.from==="me")updateMeLeg();
 window.__app={get S(){return S}};
 })();
 </script>
