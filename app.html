@@ -3,573 +3,1018 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>這裡好難GO！APP 可操作原型</title>
+<title>這裡好難GO！範例 APP（依設計指引）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:#eceae4;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:#2b2a28;min-height:100vh;display:flex;justify-content:center;align-items:center;gap:40px;padding:24px}
-button{font:inherit;cursor:pointer;color:inherit;border:none;background:none}
+:root{--bg:#fbf6ec;--card:#fffdf8;--ink:#2e2a25;--soft:#857c6e;--pri:#d9653f;--priSoft:#fde3d6;--acc:#f0b429;--accSoft:#fdecc4;--ok:#3fa66b;--okSoft:#e4f0e6;--bad:#e0523f;--badSoft:#fbe1dc;--blue:#3b6fd1;--blueSoft:#e3ebfb;--line:1px solid #eee5d3;--r:16px;--sh:0 2px 8px rgba(80,60,30,.07);--head:"LXGW WenKai TC","Microsoft JhengHei",sans-serif;--land:#f3ecdd;--block:#ebe1cc;--water:#cfe2ec;--park:#dcebd3}
+body{background:#eceae4;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink);min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
  
-/* A 溫暖簡約 */
-.A{--bg:#fbf6ec;--card:#fffdf8;--ink:#2e2a25;--soft:#857c6e;--pri:#d9653f;--priSoft:#fde3d6;--acc:#f0b429;--accSoft:#fdecc4;--ok:#3fa66b;--okSoft:#e4f0e6;--bad:#e0523f;--line:1px solid #eee5d3;--r:18px;--chipR:999px;--sh:0 2px 8px rgba(80,60,30,.07);--head:"LXGW WenKai TC","Microsoft JhengHei",sans-serif;--land:#f3ecdd;--block:#ebe1cc;--water:#cfe2ec;--park:#dcebd3}
+/* ===== 頂部切換 ===== */
+.top{display:flex;align-items:center;gap:14px;padding:14px 24px;flex-wrap:wrap}
+.top h1{font-family:var(--head);font-size:22px}
+.top .seg{display:flex;background:#fff;border:1px solid #ddd6c8;border-radius:999px;padding:3px}
+.top .seg button{padding:7px 16px;border-radius:999px;font-weight:700;font-size:14px;color:#6b665c}
+.top .seg button.on{background:#2b2a28;color:#fff}
+.top .tools{margin-left:auto;display:flex;gap:8px}
+.top .tools button{font-size:13px;padding:7px 12px;border-radius:999px;background:#fff;border:1px solid #ddd6c8;font-weight:700}
  
-/* 側邊說明（桌機） */
-.guide{width:260px;display:flex;flex-direction:column;gap:12px}
-.guide h1{font-size:24px;font-weight:900;font-family:"LXGW WenKai TC",sans-serif}
-.guide p{font-size:14px;color:#6b665c;line-height:1.7}
-.guide .jump{display:flex;flex-direction:column;gap:6px;margin-top:6px}
-.guide .jump button{text-align:left;padding:9px 14px;border-radius:12px;background:#fff;border:1px solid #ddd6c8;font-weight:700;font-size:14px}
-.guide .jump button.on{background:#2b2a28;color:#fff;border-color:#2b2a28}
-.guide .reset{font-size:13px;color:#6b665c;text-decoration:underline;align-self:flex-start;margin-top:4px}
+.stage{display:flex;justify-content:center;align-items:flex-start;gap:28px;padding:6px 24px 40px}
+.list{width:190px;display:flex;flex-direction:column;gap:6px;flex:none}
+.list p{font-size:12px;color:#6b665c;font-weight:700;margin:4px 0}
+.list button{text-align:left;padding:8px 12px;border-radius:12px;background:#fff;border:1px solid #ddd6c8;font-weight:700;font-size:13px;line-height:1.35}
+.list button small{display:block;font-weight:400;color:#857c6e;font-size:11px}
+.list button.on{background:#2b2a28;color:#fff;border-color:#2b2a28}.list button.on small{color:#ccc}
  
-/* 手機外框 */
-.phone{width:380px;height:790px;border-radius:46px;border:10px solid #1f1f1f;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18);color:var(--ink);flex:none}
+/* ===== 操作說明面板 ===== */
+.help{width:320px;flex:none;background:#fff;border-radius:18px;border:1px solid #e0dbd0;padding:18px;display:flex;flex-direction:column;gap:12px;position:sticky;top:12px}
+.help .code{display:inline-block;font-size:12px;font-weight:900;padding:2px 8px;border-radius:6px;background:var(--priSoft);color:var(--pri)}
+.help .code.b{background:var(--blueSoft);color:var(--blue)}
+.help h2{font-family:var(--head);font-size:20px;margin-top:4px}
+.help h3{font-size:13px;color:#6b665c;margin-bottom:4px}
+.help ol{padding-left:20px;font-size:14px;line-height:1.75}
+.help ol li::marker{font-weight:900;color:var(--pri)}
+.help .box{background:#faf7f0;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.7}
+.help .box b{color:var(--ink)}
+.help .linkb{border-left:4px solid var(--blue)}
+.help .solo{border-left:4px solid var(--acc)}
+.help .principle{font-size:12px;color:#857c6e}
+.helpBtn{display:none}
+ 
+/* ===== 手機 ===== */
+.phone{width:380px;height:800px;border-radius:46px;border:10px solid #1f1f1f;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18);flex:none}
 .status{position:absolute;top:0;left:0;right:0;height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:13px;font-weight:700;z-index:20;background:var(--bg)}
-.screen{position:absolute;top:34px;left:0;right:0;bottom:70px;display:none;flex-direction:column;overflow:hidden}
+.screen{position:absolute;top:34px;left:0;right:0;bottom:72px;display:none;flex-direction:column;overflow:hidden}
 .screen.on{display:flex;animation:fade .25s ease}
-.screen.full{bottom:0}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.scroll{flex:1;overflow:auto;padding:6px 16px 20px;display:flex;flex-direction:column;gap:12px}
+.scroll{flex:1;overflow:auto;padding:8px 16px 24px;display:flex;flex-direction:column;gap:12px}
 .scroll::-webkit-scrollbar{display:none}
- 
-@media (max-width:820px){.guide{display:none}body{padding:0}}
-@media (max-width:500px){
-  .phone{width:100vw;height:100vh;height:100dvh;border:none;border-radius:0;box-shadow:none}
-  .status{display:none}
-  .screen{top:env(safe-area-inset-top,0)}
-}
- 
-/* 共用元件 */
-.ttl{font-family:var(--head);font-size:22px;font-weight:700}
-.sub{font-size:13px;color:var(--soft)}
-.card{background:var(--card);border:var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh)}
-.tap{cursor:pointer;transition:transform .1s}
-.tap:active{transform:scale(.98)}
-.row{display:flex;gap:10px;align-items:center}
-.sp{flex:1;min-width:0}
-.chip{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:var(--chipR);background:var(--card);border:var(--line);font-size:13px;font-weight:700;box-shadow:var(--sh);white-space:nowrap;transition:background .15s}
-.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
-.chip svg{width:16px;height:16px}
-.btn{display:block;width:100%;padding:13px;border-radius:var(--r);background:var(--pri);color:#fff;font-weight:900;font-size:16px;text-align:center;transition:transform .1s,opacity .2s}
-.btn:active{transform:scale(.98)}
-.btn.ghost{background:var(--card);color:var(--ink);border:var(--line)}
-.btn.ok{background:var(--ok)}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-.ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--priSoft);color:var(--pri)}
-.ic svg{width:22px;height:22px}
-.tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--okSoft);color:var(--ok);margin-left:4px;vertical-align:1px}
-.tag.biz{background:#e8ecff;color:#3b52b4}
-.tag.team{background:var(--accSoft);color:#8a5a00}
-.tag.done{background:var(--okSoft);color:var(--ok)}
-.rw{font-size:13px;font-weight:900;color:var(--pri);white-space:nowrap}
-.rw.got{color:var(--ok)}
-.prog{height:8px;border-radius:4px;background:var(--block);overflow:hidden}
-.prog i{display:block;height:100%;background:var(--pri);border-radius:4px;transition:width .5s}
-.pill{white-space:nowrap;display:flex;align-items:center;gap:5px;background:var(--accSoft);color:#8a5a00;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:900;cursor:pointer}
-.pill svg{width:15px;height:15px}
-.pill.bump{animation:bump .5s}
-@keyframes bump{40%{transform:scale(1.2)}}
-.back{display:flex;align-items:center;gap:2px;font-size:14px;color:var(--soft);font-weight:700}
-.back svg{width:18px;height:18px}
- 
-/* 底部導覽 */
-.nav{position:absolute;left:0;right:0;bottom:0;height:70px;background:var(--card);border-top:var(--line);display:flex;justify-content:space-around;align-items:center;z-index:10;padding-bottom:6px}
-.nav.hide{display:none}
-.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--soft);font-weight:700;width:56px}
+.nav{position:absolute;left:0;right:0;bottom:0;height:72px;background:var(--card);border-top:var(--line);display:flex;justify-content:space-around;align-items:center;z-index:10;padding-bottom:6px}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--soft);font-weight:700;width:58px}
 .nav svg{width:22px;height:22px}
 .nav .on{color:var(--pri)}
-.nav .cam{width:58px;height:58px;border-radius:20px;background:var(--pri);margin-top:-28px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.18);border:4px solid var(--bg)}
-.nav .cam svg{width:26px;height:26px;color:#fff}
+.nav .fab{width:60px;height:60px;border-radius:20px;background:var(--pri);margin-top:-30px;color:#fff;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.2);border:4px solid var(--bg);font-size:10px}
+.nav .fab svg{width:24px;height:24px}
  
-/* 1 選擇移動方式 */
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mode{background:var(--card);border:var(--line);border-radius:var(--r);padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:var(--sh);cursor:pointer;transition:box-shadow .15s}
-.mode .big{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accSoft);color:var(--ink);transition:background .15s}
-.mode .big svg{width:30px;height:30px}
-.mode b{font-size:15px}.mode span{font-size:11px;color:var(--soft);text-align:center}
-.mode.on{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri)}
-.mode.on .big{background:var(--pri);color:#fff}
-.subs{display:flex;flex-wrap:wrap;gap:6px}
+/* 共用 */
+.ttl{font-family:var(--head);font-size:22px;font-weight:700}
+.sub{font-size:12px;color:var(--soft)}
+.card{background:var(--card);border:var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh)}
+.tap{cursor:pointer;transition:transform .1s}.tap:active{transform:scale(.98)}
+.row{display:flex;gap:10px;align-items:center}
+.sp{flex:1;min-width:0}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;background:var(--card);border:var(--line);font-size:13px;font-weight:700;box-shadow:var(--sh);white-space:nowrap}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.chip svg{width:15px;height:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.btn{display:block;width:100%;padding:13px;border-radius:var(--r);background:var(--pri);color:#fff;font-weight:900;font-size:15px;text-align:center;transition:transform .1s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--card);color:var(--ink);border:var(--line)}
+.btn.ok{background:var(--ok)}.btn.blue{background:var(--blue)}
+.btn.sm{padding:8px 12px;font-size:13px;width:auto;display:inline-block}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--priSoft);color:var(--pri)}
+.ic svg{width:22px;height:22px}
+.tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--okSoft);color:var(--ok);margin-left:4px;vertical-align:1px;white-space:nowrap}
+.tag.biz{background:var(--blueSoft);color:var(--blue)}.tag.bad{background:var(--badSoft);color:var(--bad)}.tag.gold{background:var(--accSoft);color:#8a5a00}
+.rw{font-size:13px;font-weight:900;color:var(--pri);white-space:nowrap}
+.prog{height:8px;border-radius:4px;background:var(--block);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--pri);border-radius:4px;transition:width .5s}
+.tabs{display:flex;background:var(--block);border-radius:14px;padding:4px}
+.tabs button{flex:1;padding:7px 4px;border-radius:10px;font-weight:700;font-size:13px;color:var(--soft)}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.pill{white-space:nowrap;display:flex;align-items:center;gap:5px;background:var(--accSoft);color:#8a5a00;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:900}
+.pill svg{width:15px;height:15px}
+.sw{width:44px;height:26px;border-radius:13px;background:#d8cfbe;position:relative;transition:background .2s;flex:none;cursor:pointer}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:var(--ok)}.sw.on::after{left:21px}
+.back{display:flex;align-items:center;font-size:14px;color:var(--soft);font-weight:700}
+.back svg{width:18px;height:18px}
+.av{display:flex}
+.av span{width:30px;height:30px;border-radius:50%;border:2px solid var(--card);margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;position:relative}
+.av span:first-child{margin-left:0}
+.av span em{position:absolute;bottom:-5px;right:-5px;font-style:normal;font-size:8px;background:#fff;color:var(--ink);border-radius:4px;padding:0 2px;border:1px solid #ddd}
+.field{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}
+.field input,.field select{padding:10px 12px;border-radius:12px;border:var(--line);background:#fff;font-weight:400;font-size:14px}
  
-/* 2 地圖 */
-.maphead{padding:4px 16px 10px;display:flex;flex-direction:column;gap:10px;position:relative;z-index:2;background:var(--bg)}
-.mapchips{display:flex;gap:5px;overflow-x:auto}
-.mapchips::-webkit-scrollbar{display:none}
-.mapwrap{position:absolute;left:0;right:0;top:108px;bottom:0}
-.mapwrap svg{width:100%;height:100%;display:block}
-.mapwrap .mk{cursor:pointer}
-.legend{position:absolute;left:14px;top:120px;background:var(--card);border:var(--line);border-radius:12px;padding:7px 10px;font-size:11px;display:flex;flex-direction:column;gap:3px;z-index:2;box-shadow:var(--sh)}
-.legend i{display:inline-block;width:18px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle}
-.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:24px 24px 0 0;padding:10px 16px 12px;box-shadow:0 -6px 20px rgba(0,0,0,.08);border-top:var(--line);z-index:3;display:flex;flex-direction:column;gap:8px;transition:transform .3s}
-.sheet.min{transform:translateY(calc(100% - 46px))}
-.grab{width:40px;height:4px;border-radius:2px;background:#d6d2c8;margin:0 auto 2px}
-.sheethead{cursor:pointer}
-.bubble{position:absolute;z-index:4;background:var(--ink);color:#fff;font-size:12px;padding:8px 10px;border-radius:12px;max-width:200px;line-height:1.5;box-shadow:0 6px 14px rgba(0,0,0,.2);display:none}
-.bubble b{display:block;font-size:13px}
+/* C-1 地圖 */
+.mapbox{position:absolute;inset:0}
+.mapbox svg{width:100%;height:100%;display:block}
+.mk{cursor:pointer}
+.searchbar{position:absolute;left:12px;right:12px;top:8px;z-index:3;display:flex;flex-direction:column;gap:8px}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:10px 12px;box-shadow:0 3px 12px rgba(0,0,0,.1);font-size:14px;color:var(--soft);cursor:pointer}
+.search svg{width:18px;height:18px}
+.search b{color:var(--ink)}
+.catrow{display:flex;gap:6px;overflow-x:auto}.catrow::-webkit-scrollbar{display:none}
+.bsheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;padding:10px 16px 14px;box-shadow:0 -6px 20px rgba(0,0,0,.1);z-index:3;display:flex;flex-direction:column;gap:10px}
+.grab{width:40px;height:4px;border-radius:2px;background:#d6d2c8;margin:0 auto}
+.navbtn{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;border:var(--line);background:var(--card);font-weight:700;font-size:14px;flex:1}
+.navbtn svg{width:20px;height:20px}
+.navbtn.on{background:var(--okSoft);border-color:var(--ok);color:#1e6b41}
+.bigfab{flex:1.2;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:14px;background:var(--pri);color:#fff;font-weight:900;font-size:15px;box-shadow:0 4px 10px rgba(217,101,63,.35)}
+.bigfab svg{width:22px;height:22px}
+.legend{position:absolute;right:12px;top:100px;z-index:2;background:var(--card);border-radius:12px;padding:7px 10px;font-size:11px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--sh)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:16px;height:4px;border-radius:2px;vertical-align:2px}
+.routeinfo{display:flex;align-items:center;gap:10px}
  
-/* 3 回報 */
-.photo{height:180px;border-radius:var(--r);overflow:hidden;position:relative;border:var(--line);flex:none}
+/* C-2 輪播 */
+.carousel{position:relative;height:138px;border-radius:18px;overflow:hidden;flex:none}
+.slide{position:absolute;inset:0;padding:14px 16px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;opacity:0;transition:opacity .5s;cursor:pointer}
+.slide.on{opacity:1}
+.slide b{font-family:var(--head);font-size:20px}
+.slide .spons{position:absolute;top:12px;left:14px;background:rgba(255,255,255,.92);color:var(--blue);font-size:11px;font-weight:900;padding:3px 8px;border-radius:8px;display:flex;align-items:center;gap:4px}
+.slide svg.deco{position:absolute;right:-10px;top:-10px;width:150px;height:150px;opacity:.25}
+.dots{position:absolute;bottom:10px;right:14px;display:flex;gap:5px;z-index:2}
+.dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.5);transition:width .3s}
+.dots i.on{width:16px;background:#fff}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;background:var(--blue);color:#fff;font-size:9px;font-weight:900}
+ 
+/* C-3 回報 */
+.steps{display:flex;gap:6px}
+.steps div{flex:1;display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:700;color:var(--soft)}
+.steps div i{height:6px;border-radius:3px;background:var(--block)}
+.steps div.on{color:var(--pri)}.steps div.on i{background:var(--pri)}
+.steps div.done i{background:var(--ok)}.steps div.done{color:var(--ok)}
+.shoot{height:220px;border-radius:18px;border:2px dashed #d8cdb8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--soft);font-weight:700;cursor:pointer;background:var(--card);flex:none}
+.shoot .cir{width:76px;height:76px;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center}
+.shoot .cir svg{width:36px;height:36px}
+.photo{height:180px;border-radius:18px;overflow:hidden;position:relative;flex:none}
 .photo svg{width:100%;height:100%;display:block}
 .photo .gps{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 8px;border-radius:8px}
-.photo .shot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#2e2a25;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
-.photo .shot .cir{width:62px;height:62px;border-radius:50%;border:4px solid #fff;display:flex;align-items:center;justify-content:center}
-.photo .shot .cir i{width:46px;height:46px;border-radius:50%;background:#fff}
-.photo .retake{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 8px;border-radius:8px}
-.flash{animation:flash .35s}
-@keyframes flash{0%{filter:brightness(3)}100%{filter:none}}
-.feat{display:flex;flex-wrap:wrap;gap:6px}
-.lvl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.lvl button{padding:10px 4px;border-radius:14px;border:var(--line);background:var(--card);font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.lvl button i{width:22px;height:8px;border-radius:4px}
-.lvl button.on{box-shadow:0 0 0 2px var(--ink)}
+.flash{animation:flash .35s}@keyframes flash{0%{filter:brightness(3)}}
+.stars{display:flex;gap:6px}
+.stars button svg{width:34px;height:34px;color:#e2d8c4}
+.stars button.on svg{color:var(--acc);fill:var(--acc)}
+.foot2{display:flex;gap:8px}
+.draft{background:var(--accSoft);border-radius:14px;padding:10px 12px;font-size:13px;display:flex;align-items:center;gap:8px}
  
-/* 完成畫面 */
-.done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
-.done .big{width:96px;height:96px;border-radius:50%;background:var(--okSoft);color:var(--ok);display:flex;align-items:center;justify-content:center;animation:pop .5s}
-.done .big svg{width:52px;height:52px}
-.done .plus{font-size:44px;font-weight:900;color:var(--pri);animation:pop .5s .15s both}
-@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.1)}100%{transform:none;opacity:1}}
+/* 慶祝 */
+.celebrate{position:absolute;inset:0;z-index:35;background:rgba(30,25,20,.55);display:none;align-items:center;justify-content:center;padding:24px}
+.celebrate.on{display:flex}
+.cbox{background:var(--card);border-radius:24px;padding:24px 20px;width:100%;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;animation:pop .45s;position:relative;overflow:hidden}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.05)}100%{transform:none;opacity:1}}
+.cbox .medal{width:84px;height:84px;border-radius:50%;background:var(--accSoft);color:#8a5a00;display:flex;align-items:center;justify-content:center}
+.cbox .medal svg{width:44px;height:44px}
+.cbox .gain{display:flex;gap:10px}
+.cbox .gain div{background:var(--priSoft);color:var(--pri);border-radius:12px;padding:8px 14px;font-weight:900;font-size:20px}
+.cbox .gain div.exp{background:var(--blueSoft);color:var(--blue)}
+.conf{position:absolute;width:8px;height:12px;top:-12px;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(420px) rotate(540deg)}}
  
-/* 4 任務 */
-.tabs{display:flex;background:var(--block);border-radius:14px;padding:4px}
-.tabs button{flex:1;padding:7px;border-radius:10px;font-weight:700;font-size:13px;color:var(--soft)}
-.tabs button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
-.tp{display:none;flex-direction:column;gap:10px}.tp.on{display:flex}
-.av{display:flex}
-.av span{width:28px;height:28px;border-radius:50%;border:2px solid var(--card);margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff}
-.av span:first-child{margin-left:0}
-.lead{font-size:10px;font-weight:900;color:#fff;background:var(--ok);padding:1px 6px;border-radius:6px}
+/* C-5 */
+.prof{display:flex;align-items:center;gap:12px}
+.prof .avt{width:60px;height:60px;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;font-family:var(--head)}
+.assets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.assets b{display:block;font-size:22px;font-weight:900}
+.assets span{font-size:11px;color:var(--soft)}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.badge{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;text-align:center;font-weight:700;cursor:pointer}
+.badge i{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accSoft);color:#8a5a00;position:relative}
+.badge i svg{width:26px;height:26px}
+.badge i .logo{position:absolute;bottom:-2px;right:-2px;border:2px solid var(--card)}
+.badge.lock{color:#b8ae9c}.badge.lock i{background:var(--block);color:#b8ae9c}
+.shop .card{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.menu .item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:var(--line);font-size:14px;font-weight:700;cursor:pointer}
+.menu .item:last-child{border:none}
+.menu .item small{display:block;font-weight:400;color:var(--soft);font-size:12px}
+.sharecard{border-radius:20px;padding:18px;background:linear-gradient(150deg,#d9653f,#f0b429);color:#fff;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.sharecard .big{font-size:40px;font-weight:900;line-height:1}
+.sharecard .co{position:absolute;top:14px;right:14px;background:#fff;color:var(--blue);font-size:11px;font-weight:900;padding:3px 8px;border-radius:8px;display:flex;gap:4px;align-items:center}
  
-/* 5 點數 */
-.wallet{background:var(--pri);color:#fff;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.wallet .n{font-size:40px;font-weight:900;line-height:1}
-.wallet .prog{background:rgba(255,255,255,.3)}.wallet .prog i{background:#fff}
-.help{display:flex;align-items:center;gap:12px}
-.help .hn{font-size:34px;font-weight:900;color:var(--pri);line-height:1}
-.bars{display:flex;align-items:flex-end;gap:6px;height:60px}
-.bars i{flex:1;background:var(--accSoft);border-radius:6px 6px 2px 2px;transition:height .5s}
-.bars i.on{background:var(--acc)}
-.days{display:flex;gap:6px;font-size:10px;color:var(--soft)}.days span{flex:1;text-align:center}
-.redeem{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.redeem .card{padding:10px;display:flex;flex-direction:column;gap:2px;cursor:pointer}
-.redeem b{font-size:14px}.redeem span{font-size:11px;color:var(--soft)}
-.hist{display:flex;flex-direction:column}
-.hist div{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:var(--line)}
-.hist div:last-child{border:none}
-.hist .pos{color:var(--ok);font-weight:700}.hist .neg{color:var(--bad);font-weight:700}
+/* C-6 */
+.radio{display:flex;flex-direction:column;gap:6px}
+.radio label{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:var(--line);background:var(--card);font-size:14px;font-weight:700;cursor:pointer}
+.radio label.on{border-color:var(--ok);background:var(--okSoft)}
+.radio input{accent-color:var(--ok);width:18px;height:18px}
+input[type=range]{width:100%;accent-color:var(--pri)}
+.blur{height:120px;border-radius:14px;overflow:hidden;position:relative;background:var(--land)}
+.blur svg{width:100%;height:100%}
  
-/* 6 我的 */
-.me{display:flex;align-items:center;gap:12px}
-.me .avt{width:58px;height:58px;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;font-family:var(--head)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
-.stats b{display:block;font-size:22px;font-weight:900}
-.stats span{font-size:11px;color:var(--soft)}
-.list .item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:var(--line);font-size:14px;font-weight:700;cursor:pointer}
-.list .item:last-child{border:none}
-.list .item small{font-weight:400;color:var(--soft);font-size:12px}
-.sw{width:42px;height:24px;border-radius:12px;background:var(--block);position:relative;transition:background .2s;flex:none}
-.sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.sw.on{background:var(--ok)}.sw.on::after{left:21px}
-.badges{display:flex;gap:8px;flex-wrap:wrap}
-.badge{display:flex;flex-direction:column;align-items:center;gap:4px;width:70px;font-size:11px;text-align:center;color:var(--soft)}
-.badge i{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accSoft);color:#8a5a00}
-.badge i svg{width:24px;height:24px}
-.badge.lock i{background:var(--block);color:#b8ae9c}
- 
-/* 彈出視窗 */
+/* 對話/彈窗 */
 .modal{position:absolute;inset:0;z-index:30;background:rgba(30,25,20,.4);display:none;align-items:flex-end}
-.modal.on{display:flex;animation:fadeBg .2s}
-@keyframes fadeBg{from{background:rgba(30,25,20,0)}}
-.modal .box{width:100%;background:var(--card);border-radius:24px 24px 0 0;padding:14px 18px 24px;display:flex;flex-direction:column;gap:12px;animation:up .25s ease;max-height:85%;overflow:auto}
+.modal.on{display:flex}
+.modal .box{width:100%;background:var(--card);border-radius:24px 24px 0 0;padding:12px 18px 22px;display:flex;flex-direction:column;gap:12px;animation:up .25s ease;max-height:88%;overflow:auto}
 @keyframes up{from{transform:translateY(100%)}}
-.toast{position:absolute;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;z-index:40;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast{position:absolute;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;z-index:45;opacity:0;transition:.25s;pointer-events:none;max-width:90%;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.push{position:absolute;left:10px;right:10px;top:40px;z-index:46;background:rgba(255,253,248,.97);border-radius:16px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.18);display:flex;gap:10px;align-items:center;transform:translateY(-140%);transition:transform .35s;cursor:pointer;pointer-events:none}
+.push.on{transform:none;pointer-events:auto}
+.push .ic{width:34px;height:34px}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto;padding:4px 0}
+.msg{max-width:78%;padding:8px 11px;border-radius:14px;font-size:13px;line-height:1.5;background:#f1ebdf}
+.msg.me{align-self:flex-end;background:var(--pri);color:#fff}
+.msg small{display:block;font-size:10px;opacity:.7;margin-bottom:2px}
+.chatin{display:flex;gap:8px}
+.chatin input{flex:1;padding:10px 12px;border-radius:12px;border:var(--line);background:#fff}
+ 
+/* ===== B 端後台 ===== */
+.desk{flex:1;max-width:1180px;min-width:0;border-radius:14px;border:1px solid #d8d1c2;background:var(--bg);box-shadow:0 18px 40px rgba(0,0,0,.12);overflow:hidden;display:flex;flex-direction:column;position:relative;min-height:760px}
+.chrome{height:36px;background:#e6e0d4;display:flex;align-items:center;gap:6px;padding:0 14px}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#cfc6b5}
+.chrome span{margin-left:14px;background:#fff;border-radius:8px;font-size:12px;color:#857c6e;padding:3px 12px;flex:1;max-width:420px}
+.bbar{display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--card);border-bottom:var(--line)}
+.bbar .co{display:flex;align-items:center;gap:8px;font-weight:900}
+.bbar .co .logo{width:30px;height:30px;font-size:12px;border-radius:8px}
+.bbar select{padding:7px 10px;border-radius:10px;border:var(--line);background:#fff;font-weight:700;font-size:13px}
+.bbody{display:flex;flex:1;min-height:0}
+.bside{width:190px;background:var(--card);border-right:var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:4px;flex:none}
+.bside button{text-align:left;padding:9px 12px;border-radius:10px;color:var(--soft);font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center}
+.bside button svg{width:18px;height:18px}
+.bside button.on{background:var(--blueSoft);color:var(--blue)}
+.bside small{font-size:10px;opacity:.7;margin-left:auto}
+.bpage{flex:1;padding:18px 22px;display:none;flex-direction:column;gap:14px;overflow:auto;min-width:0}
+.bpage.on{display:flex;animation:fade .25s}
+.bpage h2{font-family:var(--head);font-size:22px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi .l{font-size:12px;color:var(--soft)}.kpi .n{font-size:22px;font-weight:900;margin:2px 0}.kpi .d{font-size:12px;color:var(--ok);font-weight:700}
+.kpi.bump{animation:kb .8s}@keyframes kb{30%{background:var(--accSoft)}}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.pbar{margin:10px 0}
+.pbar .row{font-size:13px;margin-bottom:4px}
+.budget{display:flex;align-items:center;gap:14px;background:var(--accSoft);border-radius:14px;padding:12px 16px}
+.budget .prog{flex:1;background:#fff}.budget .prog i{background:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--soft);font-weight:500;padding:7px 6px;border-bottom:var(--line);white-space:nowrap}
+td{padding:8px 6px;border-bottom:var(--line)}
+tr.new td{animation:kb 1.2s}
+.st{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.st.ok{background:var(--okSoft);color:var(--ok)}.st.wait{background:var(--accSoft);color:#8a5a00}.st.no{background:var(--badSoft);color:var(--bad)}
+.formgrid{display:grid;grid-template-columns:340px 1fr;gap:16px}
+.bmap{border-radius:14px;overflow:hidden;position:relative;border:var(--line);background:var(--land)}
+.bmap svg{width:100%;height:100%;display:block}
+.layers{display:flex;gap:6px;flex-wrap:wrap}
+.layers .chip.on{background:var(--blue);border-color:var(--blue)}
+.detail{display:flex;flex-direction:column;gap:10px}
+.mbars{display:flex;gap:4px;align-items:flex-end;height:46px}
+.mbars i{flex:1;background:var(--bad);border-radius:4px 4px 0 0;opacity:.8}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}
+.vs div{border-radius:12px;padding:10px}
+.vs b{display:block;font-size:28px;font-weight:900}
+.bmodal{position:absolute;inset:0;background:rgba(30,25,20,.4);z-index:30;display:none;align-items:center;justify-content:center}
+.bmodal.on{display:flex}
+.bmodal .box{background:var(--card);border-radius:18px;padding:20px;width:min(560px,92%);max-height:88%;overflow:auto;display:flex;flex-direction:column;gap:12px;animation:pop .3s}
+.btoast{position:absolute;left:50%;top:60px;transform:translate(-50%,-10px);background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;z-index:45;opacity:0;transition:.25s;pointer-events:none}
+.btoast.on{opacity:1;transform:translate(-50%,0)}
+ 
+/* 首次說明 */
+.intro{position:fixed;inset:0;z-index:100;background:rgba(30,25,20,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.intro .box{background:#fff;border-radius:22px;padding:24px;max-width:520px;display:flex;flex-direction:column;gap:12px;line-height:1.75;font-size:14px;animation:pop .3s}
+.intro h2{font-family:var(--head);font-size:24px}
+.intro ul{padding-left:20px}
+.hidden{display:none!important}
+ 
+@media (max-width:1200px){.list{display:none}}
+@media (max-width:860px){
+  .stage{padding:0;gap:0}.help{display:none;position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;z-index:60;border-radius:20px 20px 0 0;max-height:70vh;overflow:auto;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+  .help.show{display:flex}
+  .helpBtn{display:flex;position:fixed;right:14px;bottom:86px;z-index:61;background:#2b2a28;color:#fff;border-radius:999px;padding:9px 14px;font-weight:900;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  .top{padding:8px 12px}.top h1{display:none}.top .tools{display:none}
+}
+@media (max-width:500px){
+  .phone{width:100vw;height:calc(100dvh - 52px);border:none;border-radius:0;box-shadow:none}
+  .status{display:none}.screen{top:0}
+}
 </style>
 </head>
 <body>
  
-<aside class="guide">
-  <h1>這裡好難GO！<br>APP 可操作原型</h1>
-  <p>直接在手機框裡點：選移動方式、切換地圖路況、拍照回報、驗證路況、接任務、兌換點數，點數會即時增減。</p>
-  <p>用手機開這個檔案會變成全螢幕，像真的 APP。</p>
-  <div class="jump" id="jump"></div>
-  <button class="reset" id="resetBtn">重設示範資料</button>
-</aside>
+<div class="top">
+  <h1>這裡好難GO！範例 APP</h1>
+  <div class="seg" id="sideSeg"><button data-side="C" class="on">C 端・玩家 App</button><button data-side="B">B 端・企業後台</button></div>
+  <div class="tools"><button id="introBtn">怎麼操作？</button><button id="resetBtn">重設示範資料</button></div>
+</div>
  
-<div class="phone A" id="phone">
-  <div class="status"><span>9:41</span><span>5G　100%</span></div>
+<div class="stage">
+  <div class="list" id="scrList"></div>
  
-  <!-- 1 選擇移動方式 -->
-  <section class="screen full" data-s="onb">
-    <div class="scroll">
-      <div style="margin-top:14px"><div class="ttl">你今天怎麼移動？</div><p class="sub" style="margin-top:4px">地圖會依你的移動方式顯示路況。隨時可以切換，不會公開。</p></div>
-      <div class="modes" id="modes"></div>
-      <div class="card" id="subBox"><p style="font-size:13px;font-weight:700;margin-bottom:8px">輪行細項</p><div class="subs" id="subs"></div></div>
-      <div class="card row"><div class="ic" style="background:var(--okSoft);color:var(--ok)" data-i="star"></div><div><b style="font-size:14px">你是這張地圖的專家</b><p class="sub">每一種移動方式的判斷，都會變成別人的路線參考。</p></div></div>
-      <button class="btn" style="margin-top:auto" id="startBtn">開始探索</button>
-    </div>
-  </section>
+  <!-- ===================== C 端手機 ===================== -->
+  <div class="phone" id="phone">
+    <div class="status"><span>9:41</span><span>5G　100%</span></div>
  
-  <!-- 2 地圖 -->
-  <section class="screen" data-s="map">
-    <div class="maphead">
-      <div class="row"><div class="sp"><div class="ttl" style="font-size:20px">早安，今天去哪？</div><div class="sub">信義區・捷運市政府站附近</div></div><div class="pill" data-ii="coin" data-go="points"><span class="pts">240</span> 點</div></div>
-      <div class="mapchips" id="mapChips"></div>
-    </div>
-    <div class="mapwrap" id="mapSvg"></div>
-    <div class="legend"><div><i style="background:#3fa66b"></i>好走</div><div><i style="background:#f0b429"></i>有點吃力</div><div><i style="background:#e0523f"></i>建議繞路</div></div>
-    <div class="bubble" id="bubble"></div>
-    <div class="sheet" id="mapSheet">
-      <div class="sheethead" id="sheetHead"><div class="grab"></div>
-        <div class="row"><b style="font-family:var(--head);font-size:16px" class="sp">附近任務</b><span class="sub">本週預估幫助 <span class="helped">128</span> 人</span></div></div>
-      <div class="card row tap" style="padding:10px" data-task="elev"><div class="ic" data-i="elev"></div><div class="sp"><b style="font-size:14px">確認 2 號出口電梯</b><div class="sub" style="font-size:12px">有人回報故障・120 公尺</div></div><div class="rw" id="rwElev">+40</div></div>
-      <div class="card row tap" style="padding:10px" data-task="biz"><div class="ic" data-i="flag"></div><div class="sp"><b style="font-size:14px">騎樓路面測試<span class="tag biz">企業任務</span></b><div class="sub" style="font-size:12px">OO 輔具委託・3 分鐘</div></div><div class="rw" id="rwBiz">+60</div></div>
-    </div>
-  </section>
- 
-  <!-- 3 拍照回報 -->
-  <section class="screen" data-s="report">
-    <div class="scroll">
-      <div class="row"><div class="ttl sp" id="repTitle">回報這個地點</div><button class="sub" data-go="back">取消</button></div>
-      <div class="photo" id="photo"></div>
-      <div><p style="font-size:14px;font-weight:700;margin-bottom:8px">這裡有什麼？（可複選）</p><div class="feat" id="feat"></div></div>
-      <div><p style="font-size:14px;font-weight:700;margin-bottom:8px">以你的移動方式（<span class="modeName">輪行・手動輪椅</span>）</p>
-        <div class="lvl" id="lvl"><button data-v="0"><i style="background:#3fa66b"></i>好走</button><button data-v="1"><i style="background:#f0b429"></i>有點吃力</button><button data-v="2"><i style="background:#e0523f"></i>需要繞路</button></div></div>
-      <div class="card row" style="padding:10px"><div class="ic" style="background:var(--okSoft);color:var(--ok)" data-i="check"></div><p class="sub" style="font-size:12px">另外 2 位使用者驗證後，就會更新到地圖，你會再拿到加成點數。</p></div>
-      <button class="btn" id="sendBtn">送出回報　+<span id="sendPts">30</span> 點</button>
-    </div>
-  </section>
- 
-  <!-- 回報完成 -->
-  <section class="screen" data-s="done">
-    <div class="done">
-      <div class="big" data-i="check"></div>
-      <div class="ttl" id="doneTitle">回報送出了！</div>
-      <div class="plus" id="donePlus">+30 點</div>
-      <p class="sub" id="doneText">等另外 2 位使用者驗證後，這個地點就會更新到地圖上。</p>
-      <div class="card row" style="width:100%;text-align:left"><div class="ic" style="background:var(--okSoft);color:var(--ok)" data-i="heart"></div><div><div class="sub" style="font-size:12px">本週預估幫助</div><b style="font-size:22px;color:var(--pri)"><span class="helped">128</span> 人</b></div></div>
-      <button class="btn" data-go="map" style="margin-top:8px">回到地圖</button>
-      <button class="btn ghost" data-go="tasks">看看其他任務</button>
-    </div>
-  </section>
- 
-  <!-- 4 任務 -->
-  <section class="screen" data-s="tasks">
-    <div class="scroll">
-      <div class="row"><div class="ttl sp">任務</div><div class="pill" data-ii="coin" data-go="points"><span class="pts">240</span> 點</div></div>
-      <div class="tabs" id="tabs"><button class="on">每日</button><button>企業</button><button>組隊</button></div>
-      <div class="tp on">
-        <div class="card tap" id="tRep"><div class="row"><div class="ic" data-i="cam"></div><div class="sp"><b style="font-size:14px">回報 1 個新地點</b><div class="sub" style="font-size:12px" id="tRepTxt">今天 0／1</div></div><div class="rw">+30</div></div><div class="prog" style="margin-top:8px"><i id="tRepBar" style="width:0%"></i></div></div>
-        <div class="card tap" id="tVer"><div class="row"><div class="ic" data-i="check"></div><div class="sp"><b style="font-size:14px">驗證 3 筆待確認路況</b><div class="sub" style="font-size:12px" id="tVerTxt">今天 2／3</div></div><div class="rw">+20</div></div><div class="prog" style="margin-top:8px"><i id="tVerBar" style="width:66%"></i></div></div>
-        <div class="card"><div class="row"><div class="ic" data-i="walk"></div><div class="sp"><b style="font-size:14px">移動 1.5 公里</b><div class="sub" style="font-size:12px">1.1／1.5 公里・出門走走自動計算</div></div><div class="rw">+20</div></div><div class="prog" style="margin-top:8px"><i style="width:73%"></i></div></div>
+    <!-- C-1 地圖 -->
+    <section class="screen" data-s="C1">
+      <div class="mapbox" id="c1map"></div>
+      <div class="searchbar">
+        <div class="search" id="searchBtn"><span data-i="search"></span><span id="searchTxt">搜尋無障礙目的地</span></div>
+        <div class="catrow" id="cats"></div>
       </div>
-      <div class="tp">
-        <div class="card tap" data-task="biz"><div class="row"><div class="ic" style="background:#e8ecff;color:#3b52b4" data-i="flag"></div><div class="sp"><b style="font-size:14px">騎樓路面測試<span class="tag biz">OO 輔具</span></b><div class="sub" style="font-size:12px">回報這段路面的吃力程度・3 分鐘</div></div><div class="rw">+60</div></div><div class="prog" style="margin-top:8px"><i id="bizBar" style="width:42%;background:#3b52b4"></i></div><p class="sub" style="font-size:11px;margin-top:4px">全城已完成 <span id="bizN">126</span>／300 份</p></div>
-        <div class="card tap" data-task="trial"><div class="row"><div class="ic" style="background:#e8ecff;color:#3b52b4" data-i="wheel"></div><div class="sp"><b style="font-size:14px">新款輪組試用<span class="tag biz">OO 輔具</span></b><div class="sub" style="font-size:12px">限輪行・完成指定 2 公里路線</div></div><div class="rw">+300</div></div></div>
-        <div class="card tap" data-task="charge"><div class="row"><div class="ic" style="background:#e8ecff;color:#3b52b4" data-i="pin"></div><div class="sp"><b style="font-size:14px">標記可充電店家<span class="tag biz">OO 輔具</span></b><div class="sub" style="font-size:12px">每筆有效資料</div></div><div class="rw">+40</div></div></div>
-        <p class="sub" style="font-size:11px">企業任務的資料都會去識別化後才提供給企業。</p>
+      <div class="legend"><div><i class="ln" style="background:var(--ok)"></i>友善路徑</div><div><i style="background:var(--bad)"></i>障礙熱點</div><div><i style="background:var(--acc)"></i>企業懸賞</div></div>
+      <div class="bsheet">
+        <div class="grab"></div>
+        <div id="routeBox"></div>
+        <div class="row" style="gap:8px">
+          <button class="navbtn" id="a11yBtn"><span data-i="wheel"></span><span>無障礙導航<br><small style="font-weight:400;font-size:11px" id="a11yTxt">已關閉</small></span></button>
+          <button class="bigfab" data-go="C3"><span data-i="bolt"></span>快閃探路／驗證</button>
+        </div>
       </div>
-      <div class="tp">
-        <div class="card"><div class="row"><div class="ic" style="background:var(--accSoft);color:#8a5a00" data-i="group"></div><div class="sp"><b style="font-size:14px">大安森林公園周邊探勘<span class="tag team">組隊</span></b><div class="sub" style="font-size:12px">週六 14:00・全隊加成 ×1.5</div></div></div>
-          <div class="row" style="margin-top:10px"><div class="av" id="team"><span style="background:#3fa66b">翔</span><span style="background:#d9653f">芳</span><span style="background:#6c8ebf">豪</span><span style="background:#b39ddb">英</span></div><span class="lead">輪行專家帶隊</span><span class="sp"></span><span class="sub" id="teamN">4／6 人</span></div>
-          <button class="btn" style="margin-top:10px;padding:9px" id="joinBtn">加入隊伍</button></div>
-        <div class="card tap" id="newTeam"><div class="row"><div class="ic" style="background:var(--accSoft);color:#8a5a00" data-i="flag"></div><div class="sp"><b style="font-size:14px">發起我的探勘隊</b><div class="sub" style="font-size:12px">選一段想探勘的路線，邀請附近玩家</div></div></div></div>
+    </section>
+ 
+    <!-- C-2 任務中心 -->
+    <section class="screen" data-s="C2">
+      <div class="scroll">
+        <div class="row"><div class="ttl sp">任務中心</div><div class="pill"><span data-i="coin"></span><span class="pts">320</span> 點</div></div>
+        <div class="carousel" id="carousel"></div>
+        <div class="card row" id="dailyCard"><div class="ic" style="background:var(--accSoft);color:#8a5a00" data-i="gift"></div><div class="sp"><b style="font-size:14px">每日登入獎勵</b><div class="sub" id="dailyTxt">連續登入第 3 天，今天可領 +10 點</div></div><button class="btn sm" id="dailyBtn">領取</button></div>
+        <div class="tabs" id="qtabs"><button data-t="old" class="on">老街主題</button><button data-t="mrt">捷運周邊</button><button data-t="com">社區路況</button></div>
+        <div id="quests" style="display:flex;flex-direction:column;gap:10px"></div>
+        <div class="card" id="tutorial"></div>
+      </div>
+    </section>
+ 
+    <!-- C-3 回報 -->
+    <section class="screen" data-s="C3">
+      <div class="scroll" id="c3"></div>
+    </section>
+ 
+    <!-- C-4 Party Walk -->
+    <section class="screen" data-s="C4">
+      <div class="scroll">
+        <div class="ttl">Party Walk 揪團伴走</div>
+        <div class="tabs" id="ptabs"><button data-t="near" class="on">附近隊伍</button><button data-t="new">發起揪團</button><button data-t="biz">企業伴走日</button></div>
+        <div id="party" style="display:flex;flex-direction:column;gap:10px"></div>
+      </div>
+    </section>
+ 
+    <!-- C-5 個人 -->
+    <section class="screen" data-s="C5">
+      <div class="scroll" id="c5"></div>
+    </section>
+ 
+    <!-- C-6 隱私 -->
+    <section class="screen" data-s="C6">
+      <div class="scroll" id="c6"></div>
+    </section>
+ 
+    <nav class="nav" id="nav"></nav>
+    <div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+    <div class="celebrate" id="cele"><div class="cbox" id="cbox"></div></div>
+    <div class="push" id="push"></div>
+    <div class="toast" id="toast"></div>
+  </div>
+ 
+  <!-- ===================== B 端後台 ===================== -->
+  <div class="desk hidden" id="desk">
+    <div class="chrome"><i></i><i></i><i></i><span>admin.這裡好難go.tw／esg</span></div>
+    <div class="bbar">
+      <div class="co"><span class="logo">XX</span>XX 企業・ESG 公益後台</div>
+      <select id="projSel"><option>淡水老街探路月</option><option>淡水捷運周邊無障礙</option></select>
+      <span class="sp"></span>
+      <button class="btn sm blue" id="dlEsg">一鍵下載 ESG 報告</button>
+    </div>
+    <div class="bbody">
+      <div class="bside" id="bside"></div>
+ 
+      <!-- B-1 -->
+      <div class="bpage" data-b="B1">
+        <h2>ESG 公益成果總覽</h2>
+        <div class="kpis" id="b1kpi"></div>
+        <div class="two">
+          <div class="card"><b>每月有效回報筆數</b><div id="b1line" style="height:200px;margin-top:6px"></div></div>
+          <div class="card"><b>專案執行進度</b><div id="b1prog"></div></div>
+        </div>
+        <div class="budget" id="b1budget"></div>
+      </div>
+ 
+      <!-- B-2 -->
+      <div class="bpage" data-b="B2">
+        <h2>公益懸賞任務管理</h2>
+        <div class="formgrid">
+          <div class="card" style="display:flex;flex-direction:column;gap:12px">
+            <label class="field">任務名稱<input id="f_name" value="XX 企業贊助・淡水河岸無障礙探路"></label>
+            <div class="field">指定贊助目標<div class="chips" id="f_goal"><button class="chip on">路況驗證</button><button class="chip">坡度量測</button><button class="chip">友善店家</button></div></div>
+            <div class="row"><label class="field sp">懸賞總預算（元）<input id="f_budget" type="number" value="80000"></label><label class="field sp">單筆獎勵點數<input id="f_pts" type="number" value="40"></label></div>
+            <label class="field">任務期限<input id="f_date" type="date" value="2027-03-31"></label>
+            <div class="field">企業聯名徽章<div class="row"><div class="badge"><i id="f_badgeIc"><span data-i="star"></span><span class="logo">XX</span></i></div><label class="btn sm ghost" style="cursor:pointer">上傳圖檔<input type="file" accept="image/*" id="f_file" hidden></label><span class="sub" id="f_fileN">預設徽章</span></div></div>
+            <button class="btn blue" id="pubBtn">發布任務（同步推播到玩家 App）</button>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:8px">
+            <div class="row"><b class="sp">圈選指定懸賞區域</b><button class="btn sm ghost" id="polyClear">清除重畫</button></div>
+            <p class="sub">在地圖上點 3 個以上的點，圍出要懸賞的範圍。</p>
+            <div class="bmap" style="height:360px" id="b2map"></div>
+          </div>
+        </div>
+        <div class="card"><b>進行中與歷史任務</b><table style="margin-top:6px"><thead><tr><th>任務</th><th>區域</th><th>單筆點數</th><th>回報進度</th><th>狀態</th><th></th></tr></thead><tbody id="b2list"></tbody></table></div>
+      </div>
+ 
+      <!-- B-3 -->
+      <div class="bpage" data-b="B3">
+        <div class="row"><h2 class="sp">公益預算與資金管理</h2><button class="btn sm ghost" id="invBtn">發票抬頭／刷卡劃撥</button></div>
+        <div class="kpis" id="b3kpi"></div>
+        <div class="card"><div class="row" style="font-size:13px;margin-bottom:6px"><b class="sp">預算執行進度</b><span id="b3pct"></span></div><div class="prog" style="height:12px"><i id="b3bar"></i></div></div>
+        <div class="card"><div class="row"><b class="sp">資金發放明細</b><button class="btn sm ghost" id="csvBtn">匯出 CSV</button><button class="btn sm ghost" id="xlsBtn">匯出 XLSX</button></div>
+          <table style="margin-top:6px"><thead><tr><th>日期</th><th>專案名稱</th><th>發放點數</th><th>C 端驗證編號</th><th>交叉驗證</th><th>發票</th></tr></thead><tbody id="ledger"></tbody></table></div>
+      </div>
+ 
+      <!-- B-4 -->
+      <div class="bpage" data-b="B4">
+        <h2>無障礙數據與熱點地圖</h2>
+        <div class="layers" id="layers"></div>
+        <div class="two" style="grid-template-columns:1.5fr 1fr">
+          <div class="bmap" style="height:470px" id="b4map"></div>
+          <div class="card detail" id="b4detail"></div>
+        </div>
+      </div>
+ 
+      <!-- B-5 -->
+      <div class="bpage" data-b="B5">
+        <div class="row"><h2 class="sp">ESG 成果分析與永續報告</h2><div class="chips" id="stdSel"><button class="chip on">GRI</button><button class="chip">SASB</button><button class="chip">SDG 11</button></div></div>
+        <div class="kpis" id="b5kpi" style="grid-template-columns:repeat(2,1fr)"></div>
+        <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn sm ghost" id="slideBtn">產生線上視覺化簡報</button><button class="btn sm blue" id="pdfBtn">匯出 <span class="stdName">GRI</span> 標準 ESG 報告（PDF）</button></div>
       </div>
     </div>
-  </section>
+    <div class="bmodal" id="bmodal"><div class="box" id="bbox"></div></div>
+    <div class="btoast" id="btoast"></div>
+  </div>
  
-  <!-- 5 點數 -->
-  <section class="screen" data-s="points">
-    <div class="scroll">
-      <div class="ttl">我的點數</div>
-      <div class="wallet"><div class="row"><span style="font-size:13px;opacity:.9" class="sp">可用點數</span><span style="font-size:12px;opacity:.9">100 點 ＝ 10 元</span></div>
-        <div class="n pts">240</div><div class="prog"><i id="wBar" style="width:80%"></i></div><div style="font-size:12px" id="wTxt">再 60 點就能提領現金（門檻 300 點）</div></div>
-      <div class="card"><div class="help"><div class="ic" style="background:var(--okSoft);color:var(--ok);width:48px;height:48px" data-i="heart"></div><div><div class="sub" style="font-size:12px">你的回報本週預估幫助</div><div class="hn"><span class="helped">128</span> 人</div></div></div>
-        <div class="bars" style="margin-top:10px" id="bars"></div>
-        <div class="days"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
-        <p class="sub" style="font-size:11px;margin-top:6px">依你的回報被查看、被採用的次數估算</p></div>
-      <p style="font-size:14px;font-weight:700">兌換</p>
-      <div class="redeem" id="redeem"></div>
-      <p style="font-size:14px;font-weight:700">點數紀錄</p>
-      <div class="card hist" id="hist"></div>
-    </div>
-  </section>
+  <!-- 操作說明 -->
+  <aside class="help" id="help"></aside>
+</div>
+<button class="helpBtn" id="helpBtn">操作說明</button>
  
-  <!-- 6 我的 -->
-  <section class="screen" data-s="me">
-    <div class="scroll">
-      <div class="ttl">我的</div>
-      <div class="card me"><div class="avt">小</div><div class="sp"><b style="font-size:16px">小安</b><div class="sub">地圖專家・Lv.3</div></div></div>
-      <div class="card stats"><div><b id="stRep">12</b><span>回報地點</span></div><div><b id="stVer">31</b><span>驗證路況</span></div><div><b class="helped">128</b><span>本週幫助</span></div></div>
-      <div class="card list">
-        <div class="item" data-go="onb"><div class="ic" style="width:34px;height:34px" id="meModeIc"></div><div class="sp">我的移動方式<br><small class="modeName">輪行・手動輪椅</small></div><span class="sub">切換 ›</span></div>
-        <div class="item" id="swPriv"><div class="ic" style="width:34px;height:34px;background:var(--okSoft);color:var(--ok)" data-i="check"></div><div class="sp">回報不顯示我的暱稱<br><small>地圖上只會看到「一位使用者」</small></div><div class="sw on"></div></div>
-        <div class="item" id="swNear"><div class="ic" style="width:34px;height:34px;background:var(--accSoft);color:#8a5a00" data-i="pin"></div><div class="sp">附近有任務時通知我<br><small>每天最多 2 則</small></div><div class="sw"></div></div>
-      </div>
-      <p style="font-size:14px;font-weight:700">我的徽章</p>
-      <div class="badges" id="badges"></div>
-    </div>
-  </section>
- 
-  <nav class="nav" id="nav"></nav>
- 
-  <div class="modal" id="modal"><div class="box" id="mbox"></div></div>
-  <div class="toast" id="toast"></div>
+<div class="intro" id="intro">
+  <div class="box">
+    <h2>這是依「APP 設計指引」做的範例</h2>
+    <ul>
+      <li><b>C 端・玩家 App</b>：手機框裡的 6 個畫面（C-1～C-6）都可以點，底部選單切換。</li>
+      <li><b>B 端・企業後台</b>：上方切換，5 個畫面（B-1～B-5）。</li>
+      <li><b>兩端資料是連動的</b>：在 App 送出回報，後台的回報數、預算流水帳、熱點地圖會跟著變；後台發布任務，App 會收到推播。</li>
+      <li>右邊的<b>操作說明</b>會跟著目前畫面換：告訴你可以試什麼、這個畫面對接到哪一端。</li>
+    </ul>
+    <p class="sub" style="font-size:13px">建議試玩順序：地圖點紅點 → 驗證 → 送出看慶祝 → 切到 B 端看數字變化。</p>
+    <button class="btn" id="introGo">開始試玩</button>
+  </div>
 </div>
  
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ICON={
-  walk:'<circle cx="12" cy="4.5" r="1.6"/><path d="M11 8l-2 5 3 2 1 5M11 8l3 3 3 1M9 13l-3 6"/>',
-  lug:'<rect x="9" y="9" width="8" height="10" rx="2"/><path d="M11 9V6h4v3M5 5v14"/>',
-  cart:'<path d="M5 6h2l2 8h9l2-6H8"/><circle cx="10" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/>',
-  wheel:'<circle cx="11" cy="4.5" r="1.6"/><path d="M11 7v6h5l2 5M8 10a6 6 0 1 0 7 7"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
   map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',
-  list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h0M4 12h0M4 18h0"/>',
-  cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
-  coin:'<circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>',
-  user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
-  elev:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 9l3-3 3 3M9 15l3 3 3-3"/>',
-  flag:'<path d="M6 21V4M6 4h11l-2 4 2 4H6"/>',
+  quest:'<path d="M6 21V4M6 4h11l-2 4 2 4H6"/>',
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
   group:'<circle cx="8" cy="9" r="2.5"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19a5 5 0 0 1 10 0M11 19a5 5 0 0 1 10 0"/>',
-  check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+  user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+  wheel:'<circle cx="11" cy="4.5" r="1.6"/><path d="M11 7v6h5l2 5M8 10a6 6 0 1 0 7 7"/>',
+  cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  img:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/>',
+  coin:'<circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>',
+  gift:'<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M4 13h16M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/>',
   star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>',
-  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
-  pin:'<path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',
+  check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+  elev:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 9l3-3 3 3M9 15l3 3 3-3"/>',
+  wc:'<circle cx="8" cy="5" r="1.5"/><circle cx="16" cy="5" r="1.5"/><path d="M8 8v12M6 9h4l-1 6M16 8l-2 7h4l-2-7M15 15v5M17 15v5"/>',
+  shop:'<path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9h16M10 20v-6h4v6"/>',
+  road:'<path d="M8 3L5 21M16 3l3 18M12 5v2M12 11v2M12 17v2"/>',
   back:'<path d="M15 5l-7 7 7 7"/>',
-  gift:'<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M4 13h16M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/>'
+  chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+  pin:'<path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  route:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>',
+  share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8 11l8-5M8 13l8 5"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/>',
+  list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h0M4 12h0M4 18h0"/>',
+  dash:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/>',
+  money:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',
+  leaf:'<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8"/>',
+  medal:'<circle cx="12" cy="14" r="6"/><path d="M8 3l4 5 4-5"/><path d="M12 11l1 2h2l-1.5 1.5.5 2-2-1-2 1 .5-2L9 13h2z"/>',
+  flag:'<path d="M6 21V4M6 4h11l-2 4 2 4H6"/>'
 };
-const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
-function paintIcons(root=document){root.querySelectorAll("[data-i]").forEach(e=>e.innerHTML=ic(e.dataset.i));root.querySelectorAll("[data-ii]").forEach(e=>{if(!e.dataset.done){e.innerHTML=ic(e.dataset.ii)+e.innerHTML;e.dataset.done=1}})}
-paintIcons();
+const ic=(k,extra="")=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICON[k]}</svg>`;
+function paint(root=document){root.querySelectorAll("[data-i]").forEach(e=>{e.innerHTML=ic(e.dataset.i)})}
  
-/* ===== 狀態 ===== */
-const MODES=[["walk","步行","最短路線、施工繞道"],["lug","拖行李","電梯、平順路面"],["cart","推推車","通道寬度、坡道"],["wheel","輪行","落差、坡度、無障礙設施"]];
-const SUBS=["手動輪椅","電動輪椅","電動代步車","助行器"];
-const FRESH=()=>({pts:240,helped:128,mode:"wheel",sub:0,rep:0,ver:2,elevDone:false,bizDone:false,biz:126,joined:false,repCount:12,verCount:31,bars:[30,50,20,70,45,90,10],
-  hist:[["騎樓路面測試（企業）",60],["驗證路況 ×2",40],["兌換乘車金",-100],["回報新地點",30],["週任務獎勵",80]],extraMarks:[]});
+/* =================== 共用資料（兩端連動） =================== */
+const FRESH=()=>({
+  pts:320,exp:340,lv:4,km:12.4,daily:false,shares:0,a11y:false,dest:null,cat:null,
+  tutorial:{report:false,party:false,share:false},
+  drafts:[],
+  history:[{d:"12/06",t:"中正路騎樓・路面不平",s:"驗證中 2/3"},{d:"12/03",t:"淡水站 2 號出口・友善電梯",s:"已驗證"}],
+  hot:[
+    {id:"h1",x:150,y:250,type:"bad",title:"重建街石階",tags:["階梯落差","無斜坡"],ver:5,by:"C-1023",gov:"已發文"},
+    {id:"h2",x:168,y:118,type:"bad",title:"清水街騎樓",tags:["無斜坡"],ver:2,by:"C-1088",gov:"未通報"},
+    {id:"h3",x:298,y:205,type:"bad",title:"中山路施工圍籬",tags:["施工阻礙"],ver:1,by:"C-1102",gov:"未通報"},
+    {id:"h4",x:112,y:398,type:"fixed",title:"中正路新設斜坡",tags:["已改善"],ver:6,by:"C-0981",gov:"已改善"},
+    {id:"h5",x:228,y:338,type:"fixed",title:"老街入口鋪面整平",tags:["已改善"],ver:4,by:"C-1001",gov:"已改善"}
+  ],
+  quests:[
+    {id:"q1",tab:"old",t:"淡水老街探路月",d:"一個月內探路 1 條老街並完成 3 處驗證",n:2,max:3,pts:150,badge:"老街達人",biz:true},
+    {id:"q2",tab:"old",t:"老街友善店家蒐集",d:"標記 5 家有無障礙入口的店家",n:1,max:5,pts:80,badge:null,biz:true},
+    {id:"q3",tab:"mrt",t:"淡水站出口電梯確認",d:"確認 2 個出口的電梯是否正常",n:1,max:2,pts:60,badge:"探路先鋒",biz:true},
+    {id:"q4",tab:"mrt",t:"捷運周邊坡度量測",d:"回報 3 段坡道的坡度感受",n:0,max:3,pts:90,badge:null,biz:false},
+    {id:"q5",tab:"com",t:"社區騎樓路況",d:"回報家附近 3 段騎樓路面",n:0,max:3,pts:50,badge:null,biz:false}
+  ],
+  teams:[
+    {id:"t1",n:"週末淡水老街無障礙探路隊",m:[["翔","輪","#3fa66b"],["芳","志","#d9653f"],["豪","志","#6c8ebf"]],max:6,at:"淡水捷運站 2 號出口",time:"週六 14:00",route:"淡水站 → 中正路 → 老街 → 紅毛城",joined:false,
+      chat:[["翔","我負責看坡度，大家記得帶水"],["芳","我會帶折疊斜坡板！"]]},
+    {id:"t2",n:"河岸夕陽伴走",m:[["英","輪","#b39ddb"],["凱","志","#e0a03f"]],max:4,at:"淡水河岸觀景平台",time:"週日 16:30",route:"河岸步道 1.5 公里",joined:false,chat:[["英","河岸那段有幾個地方很顛，一起回報吧"]]}
+  ],
+  badges:[["老街達人","medal",false,true],["探路先鋒","flag",true,true],["驗證高手","check",true,false],["伴走夥伴","group",false,false],["第一次回報","star",true,false],["夜間探路","bolt",false,false],["河岸守護者","leaf",false,true],["百人受益","wheel",true,false]],
+  B:{invest:500000,valid:1284,people:326,fixed:41,budget:500000,spent:340000,queries:8640,acc:92.4,exposure:2310,months:[640,720,810,930,1090,1284-0],
+    ledger:[["12/08","淡水老街探路月",40,"C-1102","wait","已開立"],["12/07","淡水老街探路月",40,"C-1088","wait","已開立"],["12/06","淡水捷運周邊無障礙",60,"C-1023","ok","已開立"],["12/05","淡水老街探路月",40,"C-1001","ok","已開立"],["12/03","淡水捷運周邊無障礙",60,"C-0981","ok","已開立"]],
+    missions:[{n:"淡水老街探路月",area:"淡水老街全區",p:40,done:186,goal:300,st:"進行中"},{n:"淡水捷運周邊無障礙",area:"淡水站 500 公尺",p:60,done:255,goal:300,st:"進行中"},{n:"2026 夏季河岸探路",area:"河岸步道",p:30,done:300,goal:300,st:"已歸檔"}]}
+});
 let S=FRESH();
-const modeName=()=>{const m=MODES.find(x=>x[0]===S.mode)[1];return S.mode==="wheel"?`${m}・${SUBS[S.sub]}`:m};
+let nextId=1103;
  
-/* ===== 導覽 ===== */
-const NAV=[["map","map","地圖"],["tasks","list","任務"],["report",null,""],["points","coin","點數"],["me","user","我的"]];
-const SCREEN_NAMES={onb:"1 選擇移動方式",map:"2 移動地圖",report:"3 拍照回報",tasks:"4 任務",points:"5 我的點數",me:"6 我的"};
-let cur="onb",prev="map";
-function go(name){
-  if(name==="back"){name=prev||"map"}
-  if(name==="report")prepReport();
-  if(!["report","done"].includes(cur))prev=cur;
-  cur=name;
-  $$(".screen").forEach(s=>s.classList.toggle("on",s.dataset.s===name));
-  $("#nav").classList.toggle("hide",name==="onb");
-  $$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===name));
-  $$("#jump button").forEach(b=>b.classList.toggle("on",b.dataset.go===name));
-  $("#bubble").style.display="none";
-  const sc=$(`.screen[data-s="${name}"] .scroll`);if(sc)sc.scrollTop=0;
-  if(name==="points")drawPoints();
-  if(name==="me")drawMe();
+/* =================== 操作說明內容 =================== */
+const GUIDE={
+  C1:{code:"C-1",name:"地圖導航與探路首頁",pr:"工具便利、低門檻快閃",
+    try:["點上方<b>搜尋列</b>，選「淡水老街」看路線","打開底部<b>無障礙導航</b>，路線會改走沒有階梯的路","點上方分類（電梯、無障礙廁所…）篩選地圖","點<b>紅色障礙點</b>可以直接驗證；點<b>金色懸賞</b>看企業任務","大顆<b>快閃探路／驗證</b>按鈕直接開始回報"],
+    link:"B-1 總覽、B-4 數據地圖、B-5 ESG 報告：你的每次查詢都會累計成「無障礙地圖查詢人次」與「社會受益人數」。",
+    solo:"輪椅族專屬路線規劃、附近友善店家快搜。"},
+  C2:{code:"C-2",name:"主題遊戲與任務中心",pr:"付出有收穫、主題化增加外出動力",
+    try:["上方<b>輪播海報</b>會自動換，點了可以看贊助主題","切換<b>老街主題／捷運周邊／社區路況</b>分頁","點任務卡看細節，按「開始任務」直接去回報","領取<b>每日登入獎勵</b>，下方有<b>新手教學任務</b>"],
+    link:"B-2 任務管理、B-6 品牌影響力：企業在後台圈選區域發布的懸賞，會出現在這裡並露出企業 Logo。可以切到 B 端發布一個新任務試試。",
+    solo:"每日登入獎勵、新手教學任務。"},
+  C3:{code:"C-3",name:"路況驗證與即時回報",pr:"門檻低、可隨時中斷",
+    try:["上方是<b>三步驟進度條</b>：拍照 → 選標籤 → 送出","步驟 1 按大按鈕<b>拍照／選擇相片</b>","步驟 2 選<b>快捷標籤</b>（可複選）和<b>順暢度星等</b>","隨時可以按<b>暫存並稍後繼續</b>，草稿會留在這頁和「我的」","按<b>立即送出</b>會跳出點數＋經驗值的慶祝視窗"],
+    link:"B-3 預算管理、B-4 數據地圖：送出後，後台的有效回報數、資金流水帳、熱點地圖的驗證人數都會更新。",
+    solo:"離線暫存草稿箱（中斷友善機制）。"},
+  C4:{code:"C-4",name:"Party Walk 揪團伴走",pr:"有夥伴不孤單、更有安全感",
+    try:["<b>附近隊伍</b>：看成員頭像上的「輪／志」，知道輪椅族和伴走志工比例","按<b>一鍵加入</b>，或進<b>聊天室</b>發訊息","<b>發起揪團</b>：填隊名、集合點、時間就能開隊","<b>企業伴走日</b>：企業員工一起來伴走的活動"],
+    link:"B-1 總覽、B-5 ESG：加入人數會算進「公益參與總人數」與「社會參與度」，企業可以舉辦員工伴走日。",
+    solo:"隊友即時 GPS 位置分享、隊內即時通訊。"},
+  C5:{code:"C-5",name:"個人成就與獎勵兌換",pr:"社交有成就感、付出有收穫",
+    try:["上方看<b>點數、徽章數、探路里程</b>","<b>勳章牆</b>：有藍色 XX 標的是企業聯名徽章","按<b>生成社群分享圖卡</b>，分享到 IG／FB","<b>獎勵兌換商店</b>用點數換禮券","下方看<b>歷史回報紀錄</b>，或進入<b>隱私與定位設定</b>（C-6）"],
+    link:"B-3 預算管理、B-5 品牌影響力：分享一次，後台的「品牌公益曝光次數」就加一；兌換的禮券由企業公益資金支付。",
+    solo:"歷史回報紀錄查詢、個人帳號密碼修改。"},
+  C6:{code:"C-6",name:"隱私與定位設定",pr:"隱私保障",
+    try:["選<b>定位權限</b>：僅在使用 App 時／永遠不允許","切換<b>精確定位</b>開關","拉動滑桿設定<b>起終點模糊範圍</b>，地圖示意會跟著變大","開關<b>推播通知</b>"],
+    link:"B-5 ESG 報告：企業拿到的資料都已去識別化，可以放心寫進永續報告書。",
+    solo:"個人推播通知開關。"},
+  B1:{code:"B-1",name:"企業 ESG 公益成果總覽",pr:"資金可追蹤、成果可量化",
+    try:["上方 <b>4 張 KPI 卡</b>：投入金額、有效回報、參與人數、已改善地點","左邊折線圖看每月回報趨勢，右邊看各專案進度","底部預算提醒條，按<b>快速撥補預算</b>","右上<b>一鍵下載 ESG 報告</b>","試試：切回 C 端送出一筆回報，再回來看數字跳動"],
+    link:"資料來源：C-1 查詢、C-3 回報、C-4 伴走人數、C-5 分享。",solo:"跨部門主管權限管理、後台操作日誌。"},
+  B2:{code:"B-2",name:"公益懸賞任務管理",pr:"自訂區域、精準控制預算",
+    try:["左邊填<b>任務名稱、贊助目標、預算、單筆點數、期限</b>","可以<b>上傳企業聯名徽章</b>圖檔","在右邊地圖<b>點 3 個以上的點</b>圈出懸賞區域","按<b>發布任務</b>，手機 App 會跳推播，任務出現在 C-2","下方任務列表可以<b>暫停／下架、歸檔</b>"],
+    link:"C-2 任務中心：發布後立刻同步給玩家。",solo:"任務下架／暫停、歷史懸賞專案歸檔。"},
+  B3:{code:"B-3",name:"公益預算與資金管理",pr:"財務透明",
+    try:["上方 4 個預算指標，中間是執行進度","<b>資金發放明細</b>每一筆都對應 C 端的驗證編號","按<b>匯出 CSV</b> 會真的下載檔案","右上<b>發票抬頭／刷卡劃撥</b>"],
+    link:"C-3、C-5：每一筆預算扣除都對應到玩家拿到的點數與禮券。",solo:"發票抬頭設定、自動扣款、信用卡劃撥。"},
+  B4:{code:"B-4",name:"無障礙數據與熱點地圖",pr:"數據可驗證",
+    try:["上方切換圖層：<b>障礙熱點／已驗證路線／已改善地點／資訊覆蓋率</b>","點地圖上的點，右邊顯示玩家照片和<b>交叉驗證人數</b>","在右邊更新<b>通報地方政府的公文進度</b>，改成「已改善」會變綠點"],
+    link:"C-1、C-3：資料全部來自玩家拍照驗證，成果再回饋給輪椅族免費導航。",solo:"障礙點通報地方政府／商家的公文追蹤欄位。"},
+  B5:{code:"B-5",name:"ESG 成果分析與永續報告",pr:"報告可下載",
+    try:["四張 S（Social）指標卡：受益人次、驗證正確率、發現 vs 改善、社群曝光","右上切換 <b>GRI／SASB／SDG 11</b> 範本","<b>產生線上視覺化簡報</b>可以預覽","<b>匯出 PDF</b>（示範版只顯示說明，不會真的產生檔案）"],
+    link:"查詢人次來自 C-1、驗證數據來自 C-3、曝光次數來自 C-5 分享。",solo:"永續標準切換範本、PDF 浮水印與數位簽章。"}
+};
+function drawHelp(key){
+  const g=GUIDE[key],b=key[0]==="B";
+  $("#help").innerHTML=`<div><span class="code ${b?"b":""}">畫面 ${g.code}</span><h2>${g.name}</h2><p class="principle">設計原則：${g.pr}</p></div>
+    <div><h3>可以試試看</h3><ol>${g.try.map(t=>`<li>${t}</li>`).join("")}</ol></div>
+    <div class="box linkb"><b>雙端對接</b><br>${g.link}</div>
+    <div class="box solo"><b>${b?"B":"C"} 端獨有</b><br>${g.solo}</div>`;
+  $$("#scrList button").forEach(x=>x.classList.toggle("on",x.dataset.k===key));
 }
-$("#nav").innerHTML=NAV.map(([k,i,n])=>i?`<button data-go="${k}">${ic(i)}${n}</button>`:`<button class="cam" data-go="report" aria-label="拍照回報">${ic("cam")}</button>`).join("");
-$("#jump").innerHTML=Object.entries(SCREEN_NAMES).map(([k,n])=>`<button data-go="${k}">${n}</button>`).join("");
-document.addEventListener("click",e=>{const t=e.target.closest("[data-go]");if(t){go(t.dataset.go)}});
  
-function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),1800)}
-function addPts(n,why){S.pts+=n;S.hist.unshift([why,n]);refresh();$$(".pill").forEach(p=>{p.classList.remove("bump");void p.offsetWidth;p.classList.add("bump")})}
-function refresh(){
-  $$(".pts").forEach(e=>e.textContent=S.pts);
-  $$(".helped").forEach(e=>e.textContent=S.helped);
-  $$(".modeName").forEach(e=>e.textContent=modeName());
-  $("#tRepTxt").textContent=`今天 ${S.rep}／1`+(S.rep?"・已完成":"");$("#tRepBar").style.width=S.rep*100+"%";
-  $("#tVerTxt").textContent=`今天 ${S.ver}／3`+(S.ver>=3?"・已完成":"");$("#tVerBar").style.width=S.ver/3*100+"%";
-  $("#bizN").textContent=S.biz;$("#bizBar").style.width=S.biz/300*100+"%";
-  $("#rwElev").textContent=S.elevDone?"已完成":"+40";$("#rwElev").classList.toggle("got",S.elevDone);
-  $("#rwBiz").textContent=S.bizDone?"已完成":"+60";$("#rwBiz").classList.toggle("got",S.bizDone);
+/* =================== 介面切換 =================== */
+let side="C",curC="C1",curB="B1";
+const CN=[["C1","地圖"],["C2","任務"],["C3","快閃探路"],["C4","揪團"],["C5","我的"]];
+$("#nav").innerHTML=CN.map(([k,n])=>`<button data-go="${k}" class="${k==="C3"?"fab":""}">${ic({C1:"map",C2:"quest",C3:"bolt",C4:"group",C5:"user"}[k])}${n}</button>`).join("");
+const BN=[["B1","總覽","dash"],["B2","懸賞任務","quest"],["B3","預算與資金","money"],["B4","數據地圖","map"],["B5","ESG 報告","leaf"]];
+$("#bside").innerHTML=BN.map(([k,n,i])=>`<button data-b="${k}">${ic(i)}${n}<small>${k.replace("B","B-")}</small></button>`).join("");
+function drawList(){
+  const src=side==="C"?Object.keys(GUIDE).filter(k=>k[0]==="C"):Object.keys(GUIDE).filter(k=>k[0]==="B");
+  $("#scrList").innerHTML=`<p>${side==="C"?"C 端・玩家 App":"B 端・企業後台"}</p>`+src.map(k=>`<button data-k="${k}">${GUIDE[k].code}<small>${GUIDE[k].name}</small></button>`).join("");
+  $$("#scrList button").forEach(b=>b.onclick=()=>side==="C"?go(b.dataset.k):goB(b.dataset.k));
 }
-function modal(html){$("#mbox").innerHTML=`<div class="grab"></div>`+html;paintIcons($("#mbox"));$("#modal").classList.add("on")}
+function setSide(s){
+  side=s;$$("#sideSeg button").forEach(b=>b.classList.toggle("on",b.dataset.side===s));
+  $("#phone").classList.toggle("hidden",s!=="C");$("#desk").classList.toggle("hidden",s!=="B");
+  drawList();s==="C"?go(curC):goB(curB);
+}
+$$("#sideSeg button").forEach(b=>b.onclick=()=>setSide(b.dataset.side));
+function go(k,opt){
+  curC=k;
+  $$(".screen").forEach(s=>s.classList.toggle("on",s.dataset.s===k));
+  $$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===k||(k==="C6"&&b.dataset.go==="C5")));
+  closeModal();
+  ({C1:drawC1,C2:drawC2,C3:()=>startReport(opt),C4:drawC4,C5:drawC5,C6:drawC6})[k]();
+  drawHelp(k);
+}
+function goB(k){
+  curB=k;
+  $$(".bpage").forEach(p=>p.classList.toggle("on",p.dataset.b===k));
+  $$("#bside button").forEach(b=>b.classList.toggle("on",b.dataset.b===k));
+  ({B1:drawB1,B2:drawB2,B3:drawB3,B4:drawB4,B5:drawB5})[k]();
+  drawHelp(k);
+}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-go]");if(t)go(t.dataset.go);const b=e.target.closest("#bside [data-b]");if(b)goB(b.dataset.b)});
+ 
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2000)}
+function btoast(m){const t=$("#btoast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2200)}
+function modal(h){$("#mbox").innerHTML=`<div class="grab"></div>`+h;paint($("#mbox"));$("#modal").classList.add("on")}
 function closeModal(){$("#modal").classList.remove("on")}
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal"||e.target.closest("[data-close]"))closeModal()});
+function bmodal(h){$("#bbox").innerHTML=h;paint($("#bbox"));$("#bmodal").classList.add("on")}
+function closeB(){$("#bmodal").classList.remove("on")}
+$("#bmodal").addEventListener("click",e=>{if(e.target.id==="bmodal"||e.target.closest("[data-bclose]"))closeB()});
+function push(title,txt,onTap){const p=$("#push");p.innerHTML=`<div class="ic" style="background:var(--blueSoft);color:var(--blue)">${ic("bell")}</div><div class="sp"><b style="font-size:13px">${title}</b><div class="sub">${txt}</div></div>`;p.classList.add("on");p.onclick=()=>{p.classList.remove("on");onTap&&onTap()};clearTimeout(p._h);p._h=setTimeout(()=>p.classList.remove("on"),5000)}
+const fmt=n=>n.toLocaleString("en-US");
  
-/* ===== 1 選擇移動方式 ===== */
-function drawModes(){
-  $("#modes").innerHTML=MODES.map(([k,n,d])=>`<div class="mode ${k===S.mode?"on":""}" data-k="${k}"><div class="big">${ic(k)}</div><b>${n}</b><span>${d}</span></div>`).join("");
-  $$("#modes .mode").forEach(m=>m.onclick=()=>{S.mode=m.dataset.k;drawModes()});
-  $("#subBox").style.display=S.mode==="wheel"?"":"none";
-  $("#subs").innerHTML=SUBS.map((s,i)=>`<button class="chip ${i===S.sub?"on":""}" data-i2="${i}">${s}</button>`).join("");
-  $$("#subs button").forEach(b=>b.onclick=()=>{S.sub=+b.dataset.i2;drawModes()});
+/* =================== 地圖底圖 =================== */
+const ROUTE_SHORT="M60 172 C100 205 130 230 150 250 C185 285 220 320 262 385";
+const ROUTE_A11Y="M60 172 L60 395 C140 392 200 402 262 392";
+const POI=[{x:60,y:130,c:"elev",t:"淡水站電梯",d:"2 號出口電梯・正常運作"},{x:200,y:420,c:"wc",t:"無障礙廁所",d:"老街公廁・有扶手"},{x:302,y:412,c:"shop",t:"阿婆鐵蛋",d:"無門檻入口・可借斜坡板"},{x:242,y:212,c:"shop",t:"河堤咖啡",d:"自動門・走道寬 1.2 米"}];
+function baseMap(o={}){
+  const W=o.w||360,H=o.h||560;
+  let s=`<svg viewBox="0 0 360 560" preserveAspectRatio="xMidYMid slice" id="${o.id||""}">
+  <rect width="360" height="560" fill="var(--land)"/>
+  <path d="M0 470 C100 440 260 500 360 455 L360 560 L0 560Z" fill="var(--water)"/>
+  <text x="250" y="520" font-size="13" fill="#7aa3b8" font-weight="700">淡水河</text>
+  <rect x="246" y="48" width="104" height="92" rx="14" fill="var(--park)"/><text x="268" y="100" font-size="12" fill="#5f8a55" font-weight="700">紅毛城</text>
+  ${[[80,20,60,80],[190,20,40,60],[80,150,50,60],[190,140,40,50],[230,230,110,60],[80,290,60,70],[180,280,40,40],[10,200,35,150],[150,420,40,30],[230,420,60,30]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--block)"/>`).join("")}
+  ${["M0 395 C120 388 240 405 360 380","M60 0 V400","M165 0 L172 395","M0 200 H360","M60 172 C100 205 130 230 150 250 C185 285 220 320 262 385"].map(d=>`<path d="${d}" stroke="#fff" stroke-width="14" fill="none"/>`).join("")}
+  <text x="290" y="376" font-size="11" fill="#9b8f78" font-weight="700" transform="rotate(-5 290 376)">中正路（老街）</text>
+  <text x="178" y="60" font-size="10" fill="#9b8f78" font-weight="700" transform="rotate(88 178 60)">清水街</text>
+  <text x="300" y="195" font-size="10" fill="#9b8f78" font-weight="700">中山路</text>
+  <text x="104" y="228" font-size="10" fill="#9b8f78" font-weight="700" transform="rotate(40 104 228)">重建街</text>
+  <g><rect x="24" y="112" width="72" height="22" rx="11" fill="#2e2a25"/><text x="60" y="127" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">捷運淡水站</text></g>`;
+  if(o.friendly!==false)s+=`<path d="M60 172 L60 395 C140 392 200 402 262 392 L340 383" stroke="var(--ok)" stroke-width="${o.flat?9:6}" fill="none" stroke-linecap="round" opacity="${o.flat?1:.75}"/><path d="M60 200 H160" stroke="var(--ok)" stroke-width="${o.flat?9:6}" fill="none" stroke-linecap="round" opacity="${o.flat?1:.75}"/>`;
+  if(o.coverage)s+=`<path d="M40 100 L230 90 L330 210 L320 410 L40 420Z" fill="var(--blue)" opacity=".14" stroke="var(--blue)" stroke-dasharray="6 5" stroke-width="2"/><text x="250" y="300" font-size="22" font-weight="900" fill="var(--blue)" opacity=".7">78%</text><text x="250" y="316" font-size="10" fill="var(--blue)" font-weight="700">資訊覆蓋率</text>`;
+  if(o.route)s+=`<path d="${o.route==="a11y"?ROUTE_A11Y:ROUTE_SHORT}" stroke="${o.route==="a11y"?"#1e6b41":"#3b6fd1"}" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1 0"/><g transform="translate(262 388)"><circle r="11" fill="#2e2a25" stroke="#fff" stroke-width="3"/><g transform="translate(-7 -7) scale(.6)" stroke="#fff" fill="none" stroke-width="2.4">${ICON.flag}</g></g>`;
+  if(o.poi)POI.forEach((p,i)=>{if(o.cat&&o.cat!==p.c)return;s+=`<g class="mk" data-poi="${i}" transform="translate(${p.x} ${p.y})"><circle r="${o.cat?14:12}" fill="#fff" stroke="var(--ok)" stroke-width="2.5"/><g transform="translate(-8 -8) scale(.68)" stroke="var(--ok)" fill="none" stroke-width="2.4">${ICON[p.c]}</g></g>`});
+  if(o.quest)s+=`<g class="mk" data-quest="1" transform="translate(275 345)"><circle r="22" fill="var(--acc)" opacity=".3"><animate attributeName="r" values="14;26;14" dur="1.8s" repeatCount="indefinite"/></circle><circle r="15" fill="var(--acc)" stroke="#fff" stroke-width="3"/><text y="5" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">$</text></g>
+    <g class="mk" data-quest="2" transform="translate(98 118)"><circle r="13" fill="var(--acc)" stroke="#fff" stroke-width="3"/><text y="5" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">$</text></g>`;
+  (o.hot||[]).forEach(h=>{const c=h.type==="bad"?"var(--bad)":"var(--ok)";const sel=o.sel===h.id;
+    s+=`<g class="mk" data-hot="${h.id}" transform="translate(${h.x} ${h.y})">${sel?`<circle r="22" fill="none" stroke="${c}" stroke-width="3"/>`:""}<circle r="${h.type==="bad"?13:11}" fill="${c}" stroke="#fff" stroke-width="3"/>${h.type==="bad"?'<text y="5" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">!</text>':`<g transform="translate(-7 -7) scale(.6)" stroke="#fff" fill="none" stroke-width="3">${ICON.check}</g>`}${h.new?`<circle r="18" fill="none" stroke="${c}" stroke-width="2"><animate attributeName="r" values="14;24" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.2s" repeatCount="indefinite"/></circle>`:""}</g>`});
+  if(o.me)s+=`<g transform="translate(60 172)"><circle r="18" fill="var(--pri)" opacity=".2"><animate attributeName="r" values="12;22;12" dur="2s" repeatCount="indefinite"/></circle><circle r="8" fill="var(--pri)" stroke="#fff" stroke-width="3"/></g>`;
+  if(o.poly)s+=o.poly;
+  return s+"</svg>";
 }
-$("#startBtn").onclick=()=>{drawMap();refresh();go("map");toast(`已切換為「${modeName()}」路況`)};
  
-/* ===== 2 地圖 ===== */
-const SEG=[{d:"M60 380 L60 260",s:{walk:0,lug:0,cart:0,wheel:0}},{d:"M60 260 L170 250",s:{walk:0,lug:1,cart:1,wheel:2}},{d:"M170 250 L180 150",s:{walk:0,lug:0,cart:1,wheel:1}},{d:"M180 150 L300 120",s:{walk:0,lug:0,cart:0,wheel:0}},{d:"M60 260 L70 160 L180 150",s:{walk:1,lug:1,cart:0,wheel:0},alt:1}];
-const COL={0:"#3fa66b",1:"#f0b429",2:"#e0523f"};
-const TIP={
-  step:["騎樓落差 5cm","86 人回報・輪行建議走上方虛線繞道（多 2 分鐘）"],
-  elev:["2 號出口電梯","有人回報故障，等待驗證中。去確認可拿 +40 點"],
-  goal:["目的地：市政府轉運站","依你的移動方式，預估 9 分鐘"],
-  warn:["松高路磚面震動","64 人回報・推推車與輪行會比較吃力"],
-  me:["你在這裡","捷運市政府站附近"]
-};
-function mk(x,y,c,inner,k){return `<g class="mk" data-tip="${k}" transform="translate(${x} ${y})"><circle r="15" fill="${c}" stroke="#fff" stroke-width="3"/>${inner}</g>`}
-function drawMap(){
-  $("#mapSvg").innerHTML=`<svg viewBox="0 0 360 480" preserveAspectRatio="xMidYMin slice"><rect width="360" height="480" fill="var(--land)"/>
-    <path d="M-10 70 C80 40 160 90 240 50 S340 20 380 40 L380 -10 L-10 -10Z" fill="var(--water)"/><rect x="210" y="200" width="120" height="90" rx="14" fill="var(--park)"/>
-    ${[[20,290,80,70],[100,290,60,50],[100,170,60,60],[200,310,60,60],[20,170,30,70],[230,140,90,40],[20,400,140,60],[200,400,140,60]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--block)"/>`).join("")}
-    ${["M0 260 H360","M60 0 V480","M180 80 V480","M0 150 H360","M300 0 V480","M0 385 H360"].map(d=>`<path d="${d}" stroke="#fff" stroke-width="16" fill="none"/>`).join("")}
-    ${SEG.map(g=>`<path d="${g.d}" stroke="${COL[g.s[S.mode]]}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" ${g.alt?'stroke-dasharray="2 12"':""}/>`).join("")}
-    ${mk(118,250,"#e0523f",'<text y="4" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">5cm</text>',"step")}
-    ${mk(180,150,S.elevDone?"#3fa66b":"#f0b429",`<g transform="translate(-8 -8) scale(.68)" stroke="#fff" fill="none" stroke-width="2.4">${ICON.elev}</g>`,"elev")}
-    ${mk(300,120,"#2b2a28",`<g transform="translate(-8 -8) scale(.68)" stroke="#fff" fill="none" stroke-width="2.4">${ICON.flag}</g>`,"goal")}
-    ${mk(250,260,"#f0b429",'<text y="5" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">!</text>',"warn")}
-    ${S.extraMarks.map((m,i)=>mk(m.x,m.y,COL[m.lv],`<g transform="translate(-8 -8) scale(.68)" stroke="#fff" fill="none" stroke-width="2.4">${ICON.cam}</g>`,"new"+i)).join("")}
-    <g class="mk" data-tip="me" transform="translate(60 380)"><circle r="18" fill="var(--pri)" opacity=".2"><animate attributeName="r" values="12;22;12" dur="2s" repeatCount="indefinite"/></circle><circle r="8" fill="var(--pri)" stroke="#fff" stroke-width="3"/></g></svg>`;
-  $("#mapChips").innerHTML=MODES.map(([k,n])=>`<button class="chip ${k===S.mode?"on":""}" data-k="${k}">${ic(k)}${n}</button>`).join("");
-  $$("#mapChips button").forEach(b=>b.onclick=()=>{S.mode=b.dataset.k;drawMap();refresh();toast(`已切換為「${modeName()}」路況`)});
-  $$("#mapSvg .mk").forEach(g=>g.onclick=e=>{
-    e.stopPropagation();const k=g.dataset.tip;
-    let t=TIP[k];if(k.startsWith("new")){const m=S.extraMarks[+k.slice(3)];t=["你剛回報的地點",`${m.feat}・等待 2 人驗證`]}
-    const b=$("#bubble"),r=g.getBoundingClientRect(),pr=$("#phone").getBoundingClientRect();
-    b.innerHTML=`<b>${t[0]}</b>${t[1]}`;b.style.display="block";
-    b.style.left=Math.min(Math.max(r.left-pr.left-80,10),pr.width-220)+"px";b.style.top=(r.top-pr.top-b.offsetHeight-8)+"px";
-    if(k==="elev"&&!S.elevDone)setTimeout(()=>{b.innerHTML+=`<br><button style="margin-top:6px;color:#ffd84a;font-weight:900" id="goElev">去確認 ›</button>`;$("#goElev").onclick=()=>openTask("elev")},0);
-  });
-}
-$("#mapSvg").addEventListener("click",()=>{$("#bubble").style.display="none"});
-$("#sheetHead").onclick=()=>$("#mapSheet").classList.toggle("min");
- 
-/* 任務詳情 */
-let repCtx=null;
-function openTask(k){
-  $("#bubble").style.display="none";
-  if(k==="elev"){
-    if(S.elevDone)return toast("這個任務已經完成囉");
-    modal(`<div class="row"><div class="ic" data-i="elev"></div><div class="sp"><b style="font-size:17px">確認 2 號出口電梯</b><div class="sub">捷運市政府站・120 公尺</div></div><div class="rw">+40</div></div>
-      <p style="font-size:14px;line-height:1.7">20 分鐘前有人回報電梯故障。到現場看看電梯現在能不能用，你的回答會直接影響輪行與推推車使用者的路線。</p>
-      <p style="font-size:14px;font-weight:700">電梯現在可以用嗎？</p>
-      <div class="lvl"><button data-a="0"><i style="background:#3fa66b"></i>正常運作</button><button data-a="1"><i style="background:#f0b429"></i>要排很久</button><button data-a="2"><i style="background:#e0523f"></i>真的故障</button></div>`);
-    $$("#mbox [data-a]").forEach(b=>b.onclick=()=>{S.elevDone=true;S.helped+=6;S.verCount++;closeModal();addPts(40,"確認 2 號出口電梯");drawMap();
-      toast(["謝謝！地圖已標示電梯正常","已標示「排隊較久」","已通知其他使用者繞道"][+b.dataset.a]+"　+40 點")});
+/* =================== C-1 =================== */
+const CATS=[["flat","平整路面","road"],["shop","友善店家入口","shop"],["wc","無障礙廁所","wc"],["elev","電梯","elev"]];
+function drawC1(){
+  $("#c1map").innerHTML=baseMap({me:1,poi:1,quest:1,hot:S.hot,cat:S.cat&&S.cat!=="flat"?S.cat:null,flat:S.cat==="flat",route:S.dest?(S.a11y?"a11y":"short"):null});
+  $("#cats").innerHTML=CATS.map(([k,n,i])=>`<button class="chip ${S.cat===k?"on":""}" data-c="${k}">${ic(i)}${n}</button>`).join("");
+  $$("#cats button").forEach(b=>b.onclick=()=>{S.cat=S.cat===b.dataset.c?null:b.dataset.c;drawC1();if(S.cat)toast(`只顯示：${CATS.find(c=>c[0]===S.cat)[1]}`)});
+  $("#a11yBtn").classList.toggle("on",S.a11y);$("#a11yTxt").textContent=S.a11y?"避開階梯與陡坡":"已關閉";
+  $("#searchTxt").innerHTML=S.dest?`<b>${S.dest}</b>`:"搜尋無障礙目的地";
+  const rb=$("#routeBox");
+  if(S.dest){
+    rb.innerHTML=S.a11y?`<div class="routeinfo"><div class="ic" style="background:var(--okSoft);color:var(--ok)">${ic("route")}</div><div class="sp"><b>無障礙路線・12 分鐘</b><div class="sub">走中正路斜坡，避開重建街石階・全程平整</div></div><button class="sub" id="clrRoute">結束</button></div>`
+      :`<div class="routeinfo"><div class="ic" style="background:var(--badSoft);color:var(--bad)">${ic("route")}</div><div class="sp"><b>最短路線・8 分鐘</b><div class="sub" style="color:var(--bad)">經過重建街石階（5 人驗證）。輪椅使用者請開無障礙導航</div></div><button class="sub" id="clrRoute">結束</button></div>`;
+    $("#clrRoute").onclick=()=>{S.dest=null;drawC1()};
+  } else {
+    const n=S.hot.filter(h=>h.type==="bad"&&h.ver<3).length;
+    rb.innerHTML=`<div class="row"><b class="sp" style="font-family:var(--head);font-size:16px">附近 ${n} 個障礙點等你驗證</b><span class="sub">本週受益 <b style="color:var(--pri)">${fmt(S.B.queries)}</b> 人次</span></div>`;
   }
-  if(k==="biz"){
-    modal(`<div class="row"><div class="ic" style="background:#e8ecff;color:#3b52b4" data-i="flag"></div><div class="sp"><b style="font-size:17px">騎樓路面測試</b><div class="sub">OO 輔具委託<span class="tag biz">企業任務</span></div></div><div class="rw">+60</div></div>
-      <p style="font-size:14px;line-height:1.7">OO 輔具想知道信義區騎樓路面對不同移動方式有多吃力，用來改良輪組設計。到任一段騎樓拍一張路面、選吃力程度即可。</p>
-      <div class="card" style="font-size:12px;color:var(--soft);line-height:1.7">・約 3 分鐘<br>・企業只會拿到去識別化的路面資料，不會知道你是誰<br>・全城已完成 ${S.biz}／300 份</div>
-      <button class="btn" id="bizGo">${S.bizDone?"再回報一段（+60）":"開始任務"}</button><button class="btn ghost" data-close>先不要</button>`);
-    $("#bizGo").onclick=()=>{closeModal();repCtx="biz";go("report")};
+  $$("#c1map [data-hot]").forEach(g=>g.onclick=()=>hotCard(g.dataset.hot));
+  $$("#c1map [data-poi]").forEach(g=>g.onclick=()=>{const p=POI[+g.dataset.poi];modal(`<div class="row"><div class="ic" style="background:var(--okSoft);color:var(--ok)">${ic(p.c)}</div><div class="sp"><b style="font-size:17px">${p.t}</b><div class="sub">${p.d}</div></div></div><button class="btn ok" id="poiGo">導航到這裡</button>`);$("#poiGo").onclick=()=>{S.dest=p.t;S.B.queries++;closeModal();drawC1()}});
+  $$("#c1map [data-quest]").forEach(g=>g.onclick=()=>{const q=S.quests[g.dataset.quest==="1"?0:2];questCard(q)});
+}
+function hotCard(id){
+  const h=S.hot.find(x=>x.id===id);
+  if(h.type==="fixed"){modal(`<div class="row"><div class="ic" style="background:var(--okSoft);color:var(--ok)">${ic("check")}</div><div class="sp"><b style="font-size:17px">${h.title}</b><div class="sub">已確認改善・${h.ver} 人驗證</div></div></div><p style="font-size:14px;line-height:1.7">這裡原本是障礙點，經玩家回報後已由地方政府改善。謝謝每一位回報的人！</p><button class="btn ghost" data-close>好</button>`);return}
+  modal(`<div class="row"><div class="ic" style="background:var(--badSoft);color:var(--bad)">!</div><div class="sp"><b style="font-size:17px">${h.title}</b><div class="sub">${h.tags.map(t=>`<span class="tag bad">${t}</span>`).join("")}</div></div></div>
+    <div class="photo" style="height:130px">${photoSvg(h.tags[0])}<div class="gps">回報者 ${h.by}・交叉驗證 ${h.ver} 人</div></div>
+    <p style="font-size:14px">${h.ver>=3?"已經有足夠的人驗證，你仍然可以補充最新狀況。":`還差 ${3-h.ver} 人驗證就會正式更新到地圖。`}</p>
+    <button class="btn" id="verGo">驗證這個點　+20 點</button><button class="btn ghost" data-close>先不要</button>`);
+  $("#verGo").onclick=()=>{closeModal();go("C3",{verify:h.id})};
+}
+$("#a11yBtn").onclick=()=>{S.a11y=!S.a11y;drawC1();toast(S.a11y?"無障礙導航已開啟：避開階梯、陡坡與施工":"已切回一般導航")};
+$("#searchBtn").onclick=()=>{
+  const DEST=[["淡水老街","中正路・820 公尺"],["紅毛城","中正路 28 巷・1.2 公里"],["淡水河岸觀景平台","350 公尺"],["阿婆鐵蛋","友善店家・900 公尺"]];
+  modal(`<div class="search" style="box-shadow:none;border:var(--line)">${ic("search")}<span>搜尋無障礙目的地</span></div><p class="sub">熱門目的地</p>
+    ${DEST.map(([n,d],i)=>`<div class="card row tap" data-d="${i}" style="padding:10px"><div class="ic">${ic("pin")}</div><div class="sp"><b style="font-size:14px">${n}</b><div class="sub">${d}</div></div></div>`).join("")}`);
+  $$("#mbox [data-d]").forEach(c=>c.onclick=()=>{S.dest=DEST[+c.dataset.d][0];S.B.queries++;closeModal();drawC1();toast(S.a11y?"已規劃無障礙路線":"已規劃最短路線，可打開無障礙導航比較")});
+};
+ 
+/* =================== C-2 =================== */
+const SLIDES=[["淡水老街探路月","由 XX 企業贊助・完成 3 處驗證拿限定徽章","linear-gradient(135deg,#d9653f,#e89a3a)","q1"],["捷運出口電梯大確認","由 XX 企業贊助・每筆 +60 點","linear-gradient(135deg,#3b6fd1,#5aa0d8)","q3"],["週末 Party Walk","找夥伴一起探路，伴走加成 ×1.5","linear-gradient(135deg,#3fa66b,#88bf5a)",null]];
+let slideI=0,slideT;
+function drawC2(){
+  const extra=S.quests.filter(q=>q.fromB);
+  const all=[...SLIDES,...extra.map(q=>[q.t,"由 XX 企業贊助・新上架！","linear-gradient(135deg,#7a4fd1,#c05fa0)",q.id])];
+  $("#carousel").innerHTML=all.map(([t,d,bg,q],i)=>`<div class="slide ${i===slideI%all.length?"on":""}" style="background:${bg}" data-q="${q||""}"><svg class="deco" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5">${ICON.map}</svg><span class="spons"><span class="logo">XX</span>XX 企業贊助</span><b>${t}</b><span style="font-size:12px;opacity:.95">${d}</span></div>`).join("")+`<div class="dots">${all.map((_,i)=>`<i class="${i===slideI%all.length?"on":""}"></i>`).join("")}</div>`;
+  $$("#carousel .slide").forEach(s=>s.onclick=()=>s.dataset.q?questCard(S.quests.find(q=>q.id===s.dataset.q)):go("C4"));
+  clearInterval(slideT);slideT=setInterval(()=>{if(curC!=="C2"||side!=="C")return;slideI++;const sl=$$("#carousel .slide"),d=$$("#carousel .dots i");sl.forEach((x,i)=>x.classList.toggle("on",i===slideI%sl.length));d.forEach((x,i)=>x.classList.toggle("on",i===slideI%sl.length))},3000);
+  $("#dailyTxt").textContent=S.daily?"今天已領取，明天再來！":"連續登入第 3 天，今天可領 +10 點";
+  $("#dailyBtn").disabled=S.daily;$("#dailyBtn").textContent=S.daily?"已領取":"領取";
+  drawQuests();drawTutorial();
+}
+let qtab="old";
+$$("#qtabs button").forEach(b=>b.onclick=()=>{qtab=b.dataset.t;$$("#qtabs button").forEach(x=>x.classList.toggle("on",x===b));drawQuests()});
+function drawQuests(){
+  const qs=S.quests.filter(q=>q.tab===qtab);
+  $("#quests").innerHTML=qs.map(q=>`<div class="card tap" data-q="${q.id}">
+    <div class="row"><div class="ic" style="${q.biz?"background:var(--blueSoft);color:var(--blue)":""}">${ic(q.fromB?"star":"quest")}</div><div class="sp"><b style="font-size:14px">${q.t}</b>${q.biz?`<span class="tag biz">XX 企業</span>`:""}${q.fromB?`<span class="tag gold">NEW</span>`:""}<div class="sub">${q.d}</div></div></div>
+    <div class="row" style="margin-top:8px"><div class="prog sp"><i style="width:${q.n/q.max*100}%;${q.n>=q.max?"background:var(--ok)":""}"></i></div><span class="sub" style="font-weight:700">${q.n>=q.max?"已完成":`已完成 ${q.n}/${q.max}`}</span></div>
+    <div class="row" style="margin-top:6px;font-size:12px">${q.badge?`<span class="tag gold" style="margin:0">${ic("medal",'style="width:11px;height:11px;vertical-align:-1px"')} ${q.badge}徽章</span>`:""}<span class="rw">+${q.pts} 點</span></div></div>`).join("")||`<p class="sub">目前沒有任務</p>`;
+  $$("#quests [data-q]").forEach(c=>c.onclick=()=>questCard(S.quests.find(q=>q.id===c.dataset.q)));
+}
+function questCard(q){
+  modal(`<div class="row"><div class="ic" style="background:var(--blueSoft);color:var(--blue)">${ic("quest")}</div><div class="sp"><b style="font-size:17px">${q.t}</b><div class="sub">${q.biz?'<span class="logo">XX</span> XX 企業贊助的公益懸賞':"社區任務"}</div></div></div>
+    <p style="font-size:14px;line-height:1.7">${q.d}。</p>
+    <div class="card" style="font-size:13px;line-height:1.8">進度：${q.n}/${q.max}<br>完成獎勵：+${q.pts} 點${q.badge?`＋「${q.badge}」限定徽章`:""}<br><span class="sub">回報資料去識別化後提供給贊助企業</span></div>
+    <button class="btn" id="qGo" ${q.n>=q.max?"disabled":""}>${q.n>=q.max?"已完成":"開始任務"}</button>`);
+  $("#qGo").onclick=()=>{closeModal();go("C3",{quest:q.id})};
+}
+$("#dailyBtn").onclick=()=>{if(S.daily)return;S.daily=true;S.pts+=10;refreshPts();drawC2();toast("每日登入 +10 點")};
+function drawTutorial(){
+  const T=[["report","完成第一次回報"],["party","加入一次揪團"],["share","分享成就圖卡"]];
+  const n=T.filter(t=>S.tutorial[t[0]]).length;
+  $("#tutorial").innerHTML=`<div class="row"><b class="sp" style="font-size:14px">新手教學任務</b><span class="sub">${n}/3・全部完成 +50 點</span></div>`+T.map(([k,t])=>`<div class="row" style="margin-top:8px;font-size:13px"><span style="width:20px;height:20px;color:${S.tutorial[k]?"var(--ok)":"#cfc5b2"}">${ic("check")}</span><span style="${S.tutorial[k]?"text-decoration:line-through;color:var(--soft)":""}">${t}</span></div>`).join("");
+}
+function tut(k){if(S.tutorial[k])return;S.tutorial[k]=true;if(Object.values(S.tutorial).every(Boolean)){S.pts+=50;setTimeout(()=>toast("新手教學全部完成 +50 點"),2200)}}
+ 
+/* =================== C-3 =================== */
+const TAGS=["階梯落差","坡度過陡","無斜坡","施工阻礙","友善電梯"];
+let R=null;
+function startReport(opt={}){
+  if(opt&&opt.draft!=null){R=S.drafts.splice(opt.draft,1)[0];R.step=Math.max(R.step,1)}
+  else if(!R||opt&&(opt.verify||opt.quest)||R.sent){
+    const h=opt&&opt.verify?S.hot.find(x=>x.id===opt.verify):null;
+    R={step:1,photo:false,tags:new Set(h?h.tags.filter(t=>TAGS.includes(t)):[]),stars:0,verify:h?h.id:null,quest:opt&&opt.quest||null,place:h?h.title:"淡水老街・中正路 156 號前"};
   }
-  if(k==="trial"){
-    if(S.mode!=="wheel"){modal(`<b style="font-size:17px">新款輪組試用</b><p style="font-size:14px;line-height:1.7">這個任務限「輪行」使用者參加。你可以到「我的」切換移動方式。</p><button class="btn ghost" data-close>知道了</button>`);return}
-    modal(`<b style="font-size:17px">新款輪組試用　<span class="rw">+300</span></b><p style="font-size:14px;line-height:1.7">OO 輔具會寄一組新款輪組給你試用兩週，完成指定 2 公里路線並填寫心得即可拿到 300 點。名額 50 位，已報名 41 位。</p><button class="btn" id="trialGo">我要報名</button><button class="btn ghost" data-close>再想想</button>`);
-    $("#trialGo").onclick=()=>{closeModal();toast("已報名，OO 輔具會在 3 天內聯絡你")};
+  drawC3();
+}
+function drawC3(){
+  const st=R.step,v=R.verify?S.hot.find(x=>x.id===R.verify):null;
+  const q=R.quest?S.quests.find(x=>x.id===R.quest):null;
+  const reward=v?20:(q?Math.round(q.pts/q.max):30);
+  let body="";
+  if(st===1)body=R.photo?`<div class="photo">${photoSvg([...R.tags][0]||"階梯落差")}<div class="gps">${R.place}・自動定位</div></div><button class="btn ghost" id="reshoot">重拍／換一張</button>`
+    :`<div class="shoot" id="shootBtn"><div class="cir">${ic("cam")}</div>拍照／選擇相片<span class="sub">對著障礙或友善設施拍一張就好</span></div>`;
+  if(st===2)body=`<div><p style="font-size:14px;font-weight:700;margin-bottom:8px">這裡有什麼？（可複選）</p><div class="chips" id="tags">${TAGS.map(t=>`<button class="chip ${R.tags.has(t)?"on":""}">${t}</button>`).join("")}</div></div>
+    <div><p style="font-size:14px;font-weight:700;margin-bottom:6px">順暢度</p><div class="stars" id="stars">${[1,2,3,4,5].map(i=>`<button class="${i<=R.stars?"on":""}" data-v="${i}">${ic("star")}</button>`).join("")}</div><p class="sub">${["","很難通過","吃力","普通","還算順","非常順暢"][R.stars]||"點星星評分"}</p></div>`;
+  if(st===3)body=`<div class="card" style="display:flex;flex-direction:column;gap:8px;font-size:14px">
+      <div class="row"><div class="photo" style="width:90px;height:70px;border-radius:12px">${photoSvg([...R.tags][0]||"階梯落差")}</div><div class="sp"><b>${R.place}</b><div class="sub">${[...R.tags].join("、")||"未選標籤"}</div><div style="color:var(--acc)">${"★".repeat(R.stars)}<span style="color:#ddd">${"★".repeat(5-R.stars)}</span></div></div></div>
+      ${v?`<div class="sub">你是第 ${v.ver+1} 位驗證者${v.ver+1>=3?"，送出後這個點就會正式更新到地圖":""}</div>`:`<div class="sub">需要另外 2 位玩家交叉驗證後才會正式上地圖</div>`}
+      ${q?`<div class="sub">計入任務「${q.t}」進度 ${q.n}/${q.max} → ${Math.min(q.n+1,q.max)}/${q.max}</div>`:""}
+    </div><div class="card row" style="padding:10px"><div class="ic" style="background:var(--okSoft);color:var(--ok)">${ic("lock")}</div><p class="sub">照片中的人臉與車牌會自動模糊，回報不會公開你的暱稱。</p></div>`;
+  const can=st===1?R.photo:st===2?(R.tags.size>0&&R.stars>0):true;
+  const drafts=S.drafts.length&&st===1&&!R.photo?`<div class="draft">${ic("clock",'style="width:18px;height:18px"')}<span class="sp">草稿箱有 ${S.drafts.length} 筆未完成的回報</span><button class="btn sm" id="openDraft" style="padding:5px 10px">繼續</button></div>`:"";
+  $("#c3").innerHTML=`<div class="row"><div class="ttl sp" style="font-size:20px">${v?"驗證路況":q?q.t:"快閃探路"}</div><button class="back" id="c3close">關閉</button></div>
+    <div class="steps">${["拍照","選標籤","送出驗證"].map((n,i)=>`<div class="${i+1===st?"on":i+1<st?"done":""}"><i></i>步驟 ${i+1}/3 ${n}</div>`).join("")}</div>
+    ${drafts}${body}
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px">
+      ${st<3?`<button class="btn" id="next" ${can?"":"disabled"}>${st===1?(R.photo?"下一步：選標籤":"先拍一張照片"):(can?"下一步：確認送出":"選標籤和星等")}</button>`:`<button class="btn" id="submit">立即送出　+${reward} 點</button>`}
+      <div class="foot2">${st>1?`<button class="btn ghost" id="prev" style="flex:1">上一步</button>`:""}<button class="btn ghost" id="saveDraft" style="flex:2">暫存並稍後繼續</button></div>
+    </div>`;
+  const sb=$("#shootBtn");if(sb)sb.onclick=()=>{R.photo=true;drawC3();$(".photo").classList.add("flash")};
+  const rs=$("#reshoot");if(rs)rs.onclick=()=>{R.photo=false;drawC3()};
+  $$("#tags button").forEach(b=>b.onclick=()=>{const t=b.textContent;R.tags.has(t)?R.tags.delete(t):R.tags.add(t);drawC3()});
+  $$("#stars button").forEach(b=>b.onclick=()=>{R.stars=+b.dataset.v;drawC3()});
+  const nx=$("#next");if(nx)nx.onclick=()=>{if(nx.disabled)return;R.step++;drawC3()};
+  const pv=$("#prev");if(pv)pv.onclick=()=>{R.step--;drawC3()};
+  $("#saveDraft").onclick=()=>{if(!R.photo&&st===1&&!R.tags.size){toast("還沒有內容可以暫存");return}S.drafts.push(R);R=null;toast("已存到草稿箱，隨時可以回來繼續");go("C1")};
+  $("#c3close").onclick=()=>{R=null;go("C1")};
+  const od=$("#openDraft");if(od)od.onclick=()=>{startReport({draft:S.drafts.length-1})};
+  const sm=$("#submit");if(sm)sm.onclick=()=>submitReport(reward);
+}
+function submitReport(reward){
+  const v=R.verify?S.hot.find(x=>x.id===R.verify):null;
+  const id="C-"+(nextId++);
+  let badgeGot=null,questDone=null;
+  if(v){v.ver++;}
+  else{const spots=[[205,160],[120,320],[300,300],[40,260]];const sp=spots[S.hot.filter(h=>h.mine).length%spots.length];
+    S.hot.push({id:"n"+id,x:sp[0],y:sp[1],type:"bad",title:R.place,tags:[...R.tags],ver:1,by:id,gov:"未通報",mine:true,new:true})}
+  const q=R.quest?S.quests.find(x=>x.id===R.quest):(v?S.quests[0]:null);
+  if(q&&q.n<q.max){q.n++;if(q.n>=q.max){questDone=q;S.pts+=q.pts;if(q.badge){const b=S.badges.find(x=>x[0]===q.badge);if(b){b[2]=true;badgeGot=q.badge}}}}
+  S.pts+=reward;S.exp+=50;if(S.exp>=500){S.exp-=500;S.lv++}S.km=+(S.km+0.3).toFixed(1);
+  S.history.unshift({d:"12/09",t:`${R.place}・${[...R.tags].join("、")||"路況"}`,s:v&&v.ver>=3?"已驗證":"驗證中 1/3"});
+  // B 端連動
+  S.B.valid++;S.B.spent+=reward*1;S.B.months[5]++;S.B.ledger.unshift(["12/09",q&&q.fromB?q.t:(q&&q.tab==="mrt"?"淡水捷運周邊無障礙":"淡水老街探路月"),reward,id,v&&v.ver>=3?"ok":"wait","開立中"]);S.B.ledger[0].fresh=true;
+  if(v&&v.ver>=3)S.B.acc=Math.min(99,+(S.B.acc+0.1).toFixed(1));
+  tut("report");R.sent=true;R=null;refreshPts();
+  celebrate(reward,questDone,badgeGot,v);
+}
+function celebrate(reward,qd,badge,v){
+  const col=["#d9653f","#f0b429","#3fa66b","#3b6fd1"];
+  $("#cbox").innerHTML=Array.from({length:24},(_,i)=>`<i class="conf" style="left:${Math.random()*100}%;background:${col[i%4]};animation-delay:${Math.random()*.5}s"></i>`).join("")+
+   `<div class="medal">${ic(badge?"medal":"check")}</div><div class="ttl">${badge?`解鎖「${badge}」徽章！`:v?"驗證完成！":"回報送出！"}</div>
+    <div class="gain"><div>+${reward}${qd?`＋${qd.pts}`:""} 點</div><div class="exp">+50 EXP</div></div>
+    <div style="width:100%"><div class="row sub" style="margin-bottom:4px"><span class="sp">Lv.${S.lv}</span><span>${S.exp}/500</span></div><div class="prog"><i style="width:${S.exp/5}%"></i></div></div>
+    <p class="sub">${qd?`任務「${qd.t}」完成！`:v?`這個點已有 ${v.ver} 人驗證${v.ver>=3?"，已正式更新到地圖":""}`:"等另外 2 位玩家驗證後就會更新到地圖"}</p>
+    <button class="btn" id="celeOk">太好了</button>${badge?`<button class="btn ghost" id="celeShare">生成分享圖卡</button>`:""}`;
+  $("#cele").classList.add("on");
+  $("#celeOk").onclick=()=>{$("#cele").classList.remove("on");go("C1")};
+  const cs=$("#celeShare");if(cs)cs.onclick=()=>{$("#cele").classList.remove("on");go("C5");shareCard()};
+}
+function photoSvg(tag){
+  const stairs=`<g fill="#a8987d">${[0,1,2,3].map(i=>`<rect x="${120+i*28}" y="${150-i*22}" width="${210-i*28}" height="22"/>`).join("")}</g>`;
+  const slope=`<path d="M0 170 L330 90 L330 190 L0 190Z" fill="#b8a98d"/>`;
+  const cons=`<g>${[0,1,2,3,4].map(i=>`<rect x="${60+i*44}" y="90" width="36" height="70" fill="${i%2?"#f0b429":"#e0523f"}"/>`).join("")}</g>`;
+  const elev=`<rect x="120" y="40" width="90" height="130" rx="6" fill="#9aa7ad"/><path d="M165 40 V170" stroke="#6f7c82" stroke-width="3"/>`;
+  const pick={"階梯落差":stairs,"無斜坡":stairs,"坡度過陡":slope,"施工阻礙":cons,"友善電梯":elev}[tag]||stairs;
+  return `<svg viewBox="0 0 330 190" preserveAspectRatio="xMidYMid slice"><rect width="330" height="190" fill="#d9cfbd"/><rect width="330" height="70" fill="#bcae96"/><rect x="30" y="12" width="50" height="50" fill="#8a7d66"/><rect x="250" y="12" width="40" height="50" fill="#8a7d66"/>${pick}</svg>`;
+}
+ 
+/* =================== C-4 =================== */
+let ptab="near";
+$$("#ptabs button").forEach(b=>b.onclick=()=>{ptab=b.dataset.t;$$("#ptabs button").forEach(x=>x.classList.toggle("on",x===b));drawC4()});
+function drawC4(){
+  const P=$("#party");
+  if(ptab==="near"){
+    P.innerHTML=S.teams.map(t=>{const w=t.m.filter(m=>m[1]==="輪").length,v=t.m.length-w;return `<div class="card">
+      <div class="row"><b style="font-size:15px" class="sp">${t.n}</b>${t.mine?'<span class="tag gold">我發起的</span>':""}</div>
+      <div class="row" style="margin-top:10px"><div class="av">${t.m.map(m=>`<span style="background:${m[2]}">${m[0]}<em>${m[1]}</em></span>`).join("")}</div><span class="sub sp" style="margin-left:6px">輪椅族 ${w}＋志工 ${v}・${t.m.length}/${t.max} 人</span></div>
+      <div class="sub" style="margin-top:8px;line-height:1.8;font-size:13px">${ic("pin",'style="width:13px;height:13px;vertical-align:-2px"')} ${t.at}<br>${ic("clock",'style="width:13px;height:13px;vertical-align:-2px"')} ${t.time}<br>${ic("route",'style="width:13px;height:13px;vertical-align:-2px"')} ${t.route}</div>
+      <div class="row" style="margin-top:10px;gap:8px"><button class="btn ${t.joined?"ghost":""}" style="flex:2;padding:10px" data-join="${t.id}">${t.joined?"已加入（點此退出）":"一鍵加入"}</button><button class="btn ghost" style="flex:1;padding:10px" data-chat="${t.id}">聊天室</button></div></div>`}).join("");
+    $$("[data-join]").forEach(b=>b.onclick=()=>{const t=S.teams.find(x=>x.id===b.dataset.join);if(t.mine)return toast("你是隊長喔");t.joined=!t.joined;
+      if(t.joined){if(t.m.length>=t.max)return(t.joined=false,toast("隊伍已滿"));t.m.push(["我","志","#d9653f"]);S.B.people++;tut("party");toast("已加入！集合前 1 小時會提醒你")}else{t.m=t.m.filter(m=>m[0]!=="我");S.B.people--}drawC4()});
+    $$("[data-chat]").forEach(b=>b.onclick=()=>openChat(b.dataset.chat));
   }
-  if(k==="charge"){repCtx="charge";go("report")}
+  if(ptab==="new"){
+    P.innerHTML=`<div class="card" style="display:flex;flex-direction:column;gap:12px">
+      <label class="field">隊伍名稱<input id="pn" value="週末紅毛城坡道探路隊"></label>
+      <label class="field">集合地點<select id="pa"><option>淡水捷運站 2 號出口</option><option>淡水老街入口</option><option>紅毛城售票口</option></select></label>
+      <div class="field">出發時間<div class="chips" id="ptime">${["週六 10:00","週六 14:00","週日 09:30"].map((t,i)=>`<button class="chip ${i?"":"on"}">${t}</button>`).join("")}</div></div>
+      <div class="field">我的身分<div class="chips" id="prole"><button class="chip on">伴走志工</button><button class="chip">輪椅族</button></div></div>
+      <div class="field">人數上限<div class="chips" id="pmax">${[4,6,8].map((t,i)=>`<button class="chip ${i===1?"on":""}">${t} 人</button>`).join("")}</div></div>
+      <button class="btn" id="pCreate">發起揪團</button></div>`;
+    ["#ptime","#prole","#pmax"].forEach(id=>$$(id+" button").forEach(b=>b.onclick=()=>{$$(id+" button").forEach(x=>x.classList.remove("on"));b.classList.add("on")}));
+    $("#pCreate").onclick=()=>{const role=$("#prole .on").textContent==="輪椅族"?"輪":"志";
+      S.teams.unshift({id:"t"+Date.now(),n:$("#pn").value||"我的探路隊",m:[["我",role,"#d9653f"]],max:parseInt($("#pmax .on").textContent),at:$("#pa").value,time:$("#ptime .on").textContent,route:"由隊伍討論決定",joined:true,mine:true,chat:[["系統","隊伍建立了！附近 12 位玩家已收到邀請"]]});
+      S.B.people++;tut("party");ptab="near";$$("#ptabs button").forEach(x=>x.classList.toggle("on",x.dataset.t==="near"));drawC4();toast("已發起！附近 12 位玩家收到邀請")};
+  }
+  if(ptab==="biz"){
+    P.innerHTML=`<div class="card" style="border-color:var(--blue)"><div class="row"><span class="logo" style="width:36px;height:36px;font-size:13px;border-radius:10px">XX</span><div class="sp"><b style="font-size:15px">XX 企業員工 ESG 伴走日</b><div class="sub">12/20（六）09:30・淡水老街全區</div></div></div>
+      <p style="font-size:13px;line-height:1.7;margin-top:8px">XX 企業 40 位員工將與在地輪椅族一起探路。開放 20 個名額給一般玩家，完成可得聯名徽章與加倍點數。</p>
+      <div class="row" style="margin-top:6px"><div class="prog sp"><i id="bizP" style="width:${S.bizJoin?75:70}%;background:var(--blue)"></i></div><span class="sub">${S.bizJoin?15:14}/20</span></div>
+      <button class="btn blue" style="margin-top:10px" id="bizJoin">${S.bizJoin?"已報名・活動前會通知你":"我要報名"}</button></div>
+      <div class="card" style="opacity:.7"><div class="row"><span class="logo" style="width:36px;height:36px;font-size:13px;border-radius:10px;background:#888">OO</span><div class="sp"><b style="font-size:15px">OO 銀行 社區伴走日</b><div class="sub">2027/01/10・新店溪河濱</div></div></div><p class="sub" style="margin-top:6px">即將開放報名</p></div>`;
+    $("#bizJoin").onclick=()=>{if(S.bizJoin)return;S.bizJoin=true;S.B.people++;tut("party");drawC4();toast("報名成功！")};
+  }
 }
-$$("[data-task]").forEach(c=>c.onclick=()=>openTask(c.dataset.task));
+function openChat(id){
+  const t=S.teams.find(x=>x.id===id);
+  const draw=()=>{modal(`<div class="row"><b class="sp" style="font-size:16px">${t.n}</b><span class="sub">${t.m.length} 人</span></div>
+    <div class="card row" style="padding:8px 10px;background:var(--okSoft)">${ic("pin",'style="width:16px;height:16px;color:var(--ok)"')}<span class="sub" style="color:#1e6b41">集合當天會開啟隊友即時位置分享</span></div>
+    <div class="chat" id="chat">${t.chat.map(([w,m])=>`<div class="msg ${w==="我"?"me":""}"><small>${w}</small>${m}</div>`).join("")}</div>
+    <div class="chatin"><input id="cin" placeholder="輸入訊息…"><button class="btn sm" id="csend">送出</button></div>`);
+    const c=$("#chat");c.scrollTop=c.scrollHeight;
+    const send=()=>{const v=$("#cin").value.trim();if(!v)return;t.chat.push(["我",v]);draw();setTimeout(()=>{if(!$("#modal").classList.contains("on"))return;t.chat.push([t.m[0][0]==="我"?(t.m[1]||["小GO"])[0]:t.m[0][0],"收到！到時候見"]);draw()},1200)};
+    $("#csend").onclick=send;$("#cin").onkeydown=e=>{if(e.key==="Enter")send()};};
+  draw();
+}
  
-/* ===== 3 拍照回報 ===== */
-const FEAT=["高低差","坡度太陡","路面不平","通道狹窄","電梯故障","臨時施工","無障礙廁所","遮雨騎樓","可充電店家"];
-let fon=new Set(),lv=-1,shot=false;
-function prepReport(){
-  fon=new Set();lv=-1;shot=false;
-  const ctx=repCtx||"daily";
-  $("#repTitle").textContent={daily:"回報這個地點",biz:"騎樓路面測試",charge:"標記可充電店家"}[ctx];
-  if(ctx==="charge")fon.add(8);
-  drawPhoto();drawFeat();drawLvl();checkSend();
+/* =================== C-5 =================== */
+function drawC5(){
+  const got=S.badges.filter(b=>b[2]).length;
+  $("#c5").innerHTML=`<div class="prof"><div class="avt">安</div><div class="sp"><b style="font-size:17px">小安</b><div class="sub">探路者 Lv.${S.lv}</div><div class="prog" style="margin-top:5px"><i style="width:${S.exp/5}%;background:var(--blue)"></i></div></div></div>
+    <div class="card assets"><div><b class="pts">${S.pts}</b><span>累積點數</span></div><div><b>${got}</b><span>已解鎖徽章</span></div><div><b>${S.km}</b><span>探路里程 km</span></div></div>
+    <div class="row"><b class="sp" style="font-size:15px">勳章牆</b><span class="sub"><span class="logo">XX</span> 企業聯名</span></div>
+    <div class="badges">${S.badges.map(([n,i,on,co])=>`<div class="badge ${on?"":"lock"}" data-b="${n}"><i>${ic(i)}${co?'<span class="logo">XX</span>':""}</i>${n}</div>`).join("")}</div>
+    <button class="btn" id="shareBtn">${ic("share",'style="width:18px;height:18px;vertical-align:-3px"')} 生成社群分享圖卡</button>
+    <b style="font-size:15px">獎勵兌換商店</b>
+    <div class="shop" style="display:flex;flex-direction:column;gap:8px">${SHOP.map((s,i)=>`<div class="card tap" data-shop="${i}"><div class="ic" style="background:${s[3]}">${ic("gift")}</div><div class="sp"><b style="font-size:14px">${s[0]}</b><div class="sub">${s[1]}</div></div><span class="rw">${s[2]} 點</span></div>`).join("")}</div>
+    <b style="font-size:15px">歷史回報紀錄</b>
+    <div class="card menu">${S.drafts.map((d,i)=>`<div class="item" data-dr="${i}"><span class="tag gold" style="margin:0">草稿</span><div class="sp">${d.place}<small>停在步驟 ${d.step}/3・點此繼續</small></div></div>`).join("")}${S.history.slice(0,5).map(h=>`<div class="item"><span class="sub">${h.d}</span><div class="sp">${h.t}</div><span class="st ${h.s==="已驗證"?"ok":"wait"}">${h.s}</span></div>`).join("")}</div>
+    <div class="card menu">
+      <div class="item" data-go="C6"><div class="ic" style="width:34px;height:34px;background:var(--okSoft);color:var(--ok)">${ic("lock")}</div><div class="sp">隱私與定位設定<small>定位權限、起終點模糊、推播</small></div>›</div>
+      <div class="item" id="pwBtn"><div class="ic" style="width:34px;height:34px">${ic("user")}</div><div class="sp">帳號與密碼修改</div>›</div></div>`;
+  $("#shareBtn").onclick=shareCard;
+  $$("#c5 [data-shop]").forEach(c=>c.onclick=()=>buy(+c.dataset.shop));
+  $$("#c5 [data-dr]").forEach(c=>c.onclick=()=>go("C3",{draft:+c.dataset.dr}));
+  $$("#c5 [data-b]").forEach(c=>c.onclick=()=>{const b=S.badges.find(x=>x[0]===c.dataset.b);toast(b[2]?`「${b[0]}」已解鎖${b[3]?"・XX 企業聯名":""}`:`「${b[0]}」尚未解鎖，去任務中心看看`)});
+  $("#pwBtn").onclick=()=>modal(`<b style="font-size:17px">帳號與密碼</b><label class="field">電子郵件<input value="xiaoan@example.com"></label><label class="field">新密碼<input type="password" value="********"></label><button class="btn" data-close>儲存（示範）</button>`);
 }
-function drawPhoto(){
-  const p=$("#photo");
-  if(!shot){p.innerHTML=`<div class="shot" id="shootBtn"><div class="cir"><i></i></div>點一下拍照</div>`;$("#shootBtn").onclick=()=>{shot=true;drawPhoto();p.classList.remove("flash");void p.offsetWidth;p.classList.add("flash");checkSend()};return}
-  p.innerHTML=`<svg viewBox="0 0 330 190" preserveAspectRatio="xMidYMid slice"><rect width="330" height="190" fill="#d9cfbd"/><rect y="0" width="330" height="80" fill="#bcae96"/><rect x="150" y="80" width="180" height="110" fill="#cfc3ad"/><path d="M0 130 H150 V112 H330" stroke="#6b5f4c" stroke-width="5" fill="none"/>
-    <g fill="#a8987d">${Array.from({length:12},(_,i)=>`<rect x="${160+(i%6)*28}" y="${120+Math.floor(i/6)*30}" width="24" height="12" rx="2"/>`).join("")}</g>
-    <rect x="40" y="20" width="60" height="60" fill="#8a7d66"/><rect x="200" y="20" width="40" height="60" fill="#8a7d66"/>
-    <rect x="138" y="100" width="30" height="40" rx="6" fill="none" stroke="#e0523f" stroke-width="3" stroke-dasharray="6 4"/></svg>
-    <div class="gps">捷運市政府站 2 號出口旁・自動定位</div><button class="retake" id="retake">重拍</button>`;
-  $("#retake").onclick=()=>{shot=false;drawPhoto();checkSend()};
+const SHOP=[["超商 50 元禮券","XX 企業公益資金支付","500","var(--priSoft)"],["咖啡兌換券","淡水友善店家・河堤咖啡","150","var(--accSoft)"],["友善店家 9 折券","老街 12 家合作店家通用","60","var(--okSoft)"]];
+function buy(i){
+  const [n,d,c]=SHOP[i];const cost=+c;
+  if(S.pts<cost){modal(`<b style="font-size:17px">${n}</b><p style="font-size:14px">需要 ${cost} 點，你現在有 ${S.pts} 點，還差 <b style="color:var(--pri)">${cost-S.pts}</b> 點。</p><button class="btn" data-go="C2">去任務中心賺點數</button>`);return}
+  modal(`<div class="row"><div class="ic">${ic("gift")}</div><div class="sp"><b style="font-size:17px">${n}</b><div class="sub">${d}</div></div></div><p style="font-size:14px">將扣除 ${cost} 點（剩 ${S.pts-cost} 點）。</p><button class="btn" id="buyOk">確認兌換</button><button class="btn ghost" data-close>取消</button>`);
+  $("#buyOk").onclick=()=>{S.pts-=cost;S.B.ledger.unshift(["12/09","禮券兌換："+n,cost,"兌換","ok","開立中"]);S.B.ledger[0].fresh=true;refreshPts();closeModal();drawC5();toast(`兌換成功！票券已存到「我的票券」`)};
 }
-function drawFeat(){$("#feat").innerHTML=FEAT.map((f,i)=>`<button class="chip ${fon.has(i)?"on":""}" data-f="${i}">${f}</button>`).join("");
-  $$("#feat button").forEach(b=>b.onclick=()=>{const i=+b.dataset.f;fon.has(i)?fon.delete(i):fon.add(i);drawFeat();checkSend()})}
-function drawLvl(){$$("#lvl button").forEach(b=>{b.classList.toggle("on",+b.dataset.v===lv);b.onclick=()=>{lv=+b.dataset.v;drawLvl();checkSend()}})}
-function checkSend(){
-  const ok=shot&&lv>=0,b=$("#sendBtn");b.disabled=!ok;
-  b.textContent=ok?`送出回報　+${{daily:30,biz:60,charge:40}[repCtx||"daily"]} 點`:(!shot?"先拍一張照片":"選一下路況程度");
+function shareCard(){
+  const got=S.badges.filter(b=>b[2]).length;
+  modal(`<div class="sharecard"><span class="co"><span class="logo">XX</span>XX 企業 × 這裡好難GO！</span><span style="font-size:13px;opacity:.9;margin-top:18px">小安的探路成就</span><div class="big">${S.km} km</div>
+    <div class="row" style="font-size:13px;gap:16px"><span>徽章 <b>${got}</b> 枚</span><span>回報 <b>${S.history.length+10}</b> 筆</span><span>Lv.<b>${S.lv}</b></span></div>
+    <div style="font-size:12px;opacity:.9">我的回報讓更多輪椅族朋友出門更順利</div></div>
+    <div class="row" style="gap:8px"><button class="btn" style="flex:1;background:#c13584" data-sh="Instagram">分享到 IG</button><button class="btn" style="flex:1;background:#1877f2" data-sh="Facebook">分享到 FB</button></div><button class="btn ghost" data-close>先不要</button>`);
+  $$("#mbox [data-sh]").forEach(b=>b.onclick=()=>{S.shares++;S.B.exposure+=180;tut("share");closeModal();toast(`已分享到 ${b.dataset.sh}（示範）・企業曝光 +180`)});
 }
-$("#sendBtn").onclick=()=>{
-  if($("#sendBtn").disabled)return;
-  const ctx=repCtx||"daily",n={daily:30,biz:60,charge:40}[ctx];
-  const why={daily:"回報新地點",biz:"騎樓路面測試（企業）",charge:"標記可充電店家（企業）"}[ctx];
-  if(ctx==="biz"){S.bizDone=true;S.biz++}
-  if(S.rep<1)S.rep=1;
-  S.repCount++;S.helped+=lv===2?9:5;S.bars[5]=Math.min(100,S.bars[5]+5);
-  const spots=[[120,330],[240,200],[140,120],[260,340]];const sp=spots[S.extraMarks.length%spots.length];
-  S.extraMarks.push({x:sp[0],y:sp[1],lv,feat:[...fon].map(i=>FEAT[i]).join("、")||"路況回報"});
-  addPts(n,why);drawMap();repCtx=null;
-  $("#donePlus").textContent=`+${n} 點`;
-  $("#doneText").textContent=ctx==="biz"?"這筆資料會去識別化後提供給 OO 輔具，幫助改良輪組設計。":"等另外 2 位使用者驗證後，這個地點就會更新到地圖上。";
-  go("done");
+ 
+/* =================== C-6 =================== */
+function drawC6(){
+  S.loc=S.loc||"use";S.precise=S.precise??true;S.blurR=S.blurR||300;S.pushOn=S.pushOn??true;
+  $("#c6").innerHTML=`<div class="row"><button class="back" data-go="C5">${ic("back")}我的</button></div>
+    <div class="ttl">隱私與定位設定</div>
+    <b style="font-size:14px">定位權限</b>
+    <div class="radio" id="locR">${[["use","僅在使用 App 時允許"],["never","永遠不允許（地圖只能手動選位置）"]].map(([k,n])=>`<label class="${S.loc===k?"on":""}"><input type="radio" name="loc" value="${k}" ${S.loc===k?"checked":""}>${n}</label>`).join("")}</div>
+    <div class="card row"><div class="sp"><b style="font-size:14px">精確定位</b><div class="sub">關閉時只回傳約 1 公里範圍</div></div><div class="sw ${S.precise?"on":""}" id="swP"></div></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px"><b style="font-size:14px">足跡去識別化：起終點模糊</b><div class="sub">家和公司附近的軌跡會自動切掉，不會出現在任何資料裡</div>
+      <div class="row" style="font-size:13px"><span class="sp">${ic("pin",'style="width:14px;height:14px;vertical-align:-2px"')} 家（Home）・${ic("pin",'style="width:14px;height:14px;vertical-align:-2px"')} 公司（Work）</span><b id="rTxt">${S.blurR} 公尺</b></div>
+      <input type="range" min="100" max="800" step="50" value="${S.blurR}" id="blurR">
+      <div class="blur" id="blurViz"></div></div>
+    <div class="card row"><div class="sp"><b style="font-size:14px">推播通知</b><div class="sub">附近任務、隊伍提醒、驗證結果</div></div><div class="sw ${S.pushOn?"on":""}" id="swN"></div></div>
+    <div class="card" style="background:var(--okSoft);border:none;font-size:13px;line-height:1.7;color:#1e6b41"><b>企業會拿到什麼？</b><br>只有「哪個地點有什麼障礙、幾人驗證」這類去識別化資料，不含你的身分、暱稱或行走軌跡。</div>`;
+  const viz=()=>{const r=S.blurR/800*55+10;$("#blurViz").innerHTML=`<svg viewBox="0 0 320 120"><path d="M0 60 H320 M100 0 V120 M230 0 V120" stroke="#fff" stroke-width="10"/><path d="M20 100 C80 70 140 70 170 60 S260 30 300 20" stroke="var(--pri)" stroke-width="4" fill="none" stroke-dasharray="5 5"/><circle cx="20" cy="100" r="${r}" fill="var(--ink)" opacity=".18"/><circle cx="300" cy="20" r="${r}" fill="var(--ink)" opacity=".18"/><text x="20" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">家</text><text x="300" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">公司</text></svg>`};viz();
+  $$("#locR input").forEach(i=>i.onchange=()=>{S.loc=i.value;drawC6();toast(S.loc==="never"?"已關閉定位":"僅在使用 App 時定位")});
+  $("#swP").onclick=()=>{S.precise=!S.precise;drawC6()};$("#swN").onclick=()=>{S.pushOn=!S.pushOn;drawC6()};
+  $("#blurR").oninput=e=>{S.blurR=+e.target.value;$("#rTxt").textContent=S.blurR+" 公尺";viz()};
+}
+ 
+function refreshPts(){$$(".pts").forEach(e=>e.textContent=S.pts)}
+ 
+/* =================== B-1 =================== */
+function drawB1(){
+  const B=S.B;
+  $("#b1kpi").innerHTML=[["公益投入總金額","NT$ "+fmt(B.invest),"2026/07 起累計"],["有效路況回報數",fmt(B.valid)+" 筆","累計至 12 月"],["公益參與總人數",fmt(B.people)+" 人","含伴走與員工參與"],["已確認改善地點",B.fixed+" 處","政府／商家完成修繕"]].map(([l,n,d])=>`<div class="card kpi"><div class="l">${l}</div><div class="n">${n}</div><div class="d">${d}</div></div>`).join("");
+  const M=["7月","8月","9月","10月","11月","12月"],v=B.months,mx=Math.max(...v)*1.15;
+  const pts=v.map((y,i)=>[40+i*(500/5),180-y/mx*160]);
+  $("#b1line").innerHTML=`<svg viewBox="0 0 560 210" style="width:100%;height:100%">${[0,1,2,3].map(i=>`<line x1="40" x2="540" y1="${20+i*53}" y2="${20+i*53}" stroke="#eee5d3"/>`).join("")}
+    <path d="M${pts.map(p=>p.join(" ")).join(" L")} L540 180 L40 180Z" fill="var(--blue)" opacity=".1"/><path d="M${pts.map(p=>p.join(" ")).join(" L")}" stroke="var(--blue)" stroke-width="3" fill="none"/>
+    ${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="var(--blue)" stroke-width="2.5"/><text x="${p[0]}" y="${p[1]-10}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">${v[i]}</text><text x="${p[0]}" y="200" text-anchor="middle" font-size="11" fill="#857c6e">${M[i]}</text>`).join("")}</svg>`;
+  const pj=[["捷運周邊",85],["老街區",62],["河岸步道",34]];
+  $("#b1prog").innerHTML=pj.map(([n,p])=>`<div class="pbar"><div class="row"><span class="sp">${n}</span><b>${p}%</b></div><div class="prog" style="height:10px"><i style="width:${p}%;background:var(--blue)"></i></div></div>`).join("")+`<p class="sub" style="margin-top:8px">進度＝有效回報數 ÷ 專案目標數</p>`;
+  const used=Math.round(B.spent/B.budget*100);
+  $("#b1budget").innerHTML=`${ic("money",'style="width:24px;height:24px;color:#8a5a00"')}<div><b>剩餘預算 NT$ ${fmt(B.budget-B.spent)}</b><div class="sub">預算使用率 ${used}%</div></div><div class="prog"><i style="width:${used}%"></i></div><button class="btn sm" id="topup">快速撥補預算</button>`;
+  $("#topup").onclick=()=>{bmodal(`<h2 style="font-family:var(--head)">快速撥補預算</h2><div class="chips" id="tu">${[50000,100000,200000].map((n,i)=>`<button class="chip ${i?"":"on"}" data-n="${n}">NT$ ${fmt(n)}</button>`).join("")}</div><p class="sub">由已綁定的企業信用卡扣款，並自動開立可抵稅公益發票。</p><div class="row" style="justify-content:flex-end;gap:8px"><button class="btn sm ghost" data-bclose>取消</button><button class="btn sm blue" id="tuOk">確認撥補</button></div>`);
+    $$("#tu button").forEach(b=>b.onclick=()=>{$$("#tu button").forEach(x=>x.classList.remove("on"));b.classList.add("on")});
+    $("#tuOk").onclick=()=>{const n=+$("#tu .on").dataset.n;S.B.budget+=n;S.B.invest+=n;closeB();drawB1();btoast(`已撥補 NT$ ${fmt(n)}`)}};
+}
+$("#dlEsg").onclick=()=>{goB("B5");btoast("已切到 ESG 報告頁，可選範本後匯出")};
+ 
+/* =================== B-2 =================== */
+let poly=[];
+function drawB2(){
+  const pl=poly.length?`<polygon points="${poly.map(p=>p.join(",")).join(" ")}" fill="var(--blue)" fill-opacity=".18" stroke="var(--blue)" stroke-width="3" stroke-dasharray="${poly.length<3?"6 5":"0"}"/>${poly.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#fff" stroke="var(--blue)" stroke-width="3"/>`).join("")}`:"";
+  $("#b2map").innerHTML=baseMap({hot:S.hot,friendly:false,poly:pl,id:"b2svg"});
+  const svg=$("#b2svg");
+  svg.onclick=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());poly.push([Math.round(p.x),Math.round(p.y)]);drawB2()};
+  $("#b2list").innerHTML=S.B.missions.map((m,i)=>`<tr><td><b>${m.n}</b></td><td>${m.area}</td><td>${m.p}</td><td>${m.done}/${m.goal}</td><td><span class="st ${m.st==="進行中"?"ok":m.st==="已暫停"?"wait":"no"}">${m.st}</span></td><td style="white-space:nowrap">${m.st==="已歸檔"?"":`<button class="btn sm ghost" data-ps="${i}">${m.st==="已暫停"?"恢復":"暫停"}</button> <button class="btn sm ghost" data-ar="${i}">下架歸檔</button>`}</td></tr>`).join("");
+  $$("[data-ps]").forEach(b=>b.onclick=()=>{const m=S.B.missions[+b.dataset.ps];m.st=m.st==="已暫停"?"進行中":"已暫停";drawB2();btoast(`「${m.n}」${m.st}`)});
+  $$("[data-ar]").forEach(b=>b.onclick=()=>{const m=S.B.missions[+b.dataset.ar];m.st="已歸檔";drawB2();btoast("已下架並歸檔")});
+}
+$("#polyClear").onclick=()=>{poly=[];drawB2()};
+$$("#f_goal button").forEach(b=>b.onclick=()=>{$$("#f_goal button").forEach(x=>x.classList.remove("on"));b.classList.add("on")});
+$("#f_file").onchange=e=>{const f=e.target.files[0];if(!f)return;$("#f_fileN").textContent=f.name;const url=URL.createObjectURL(f);$("#f_badgeIc").innerHTML=`<img src="${url}" style="width:100%;height:100%;object-fit:cover;border-radius:50%"><span class="logo">XX</span>`};
+$("#pubBtn").onclick=()=>{
+  if(poly.length<3){btoast("請先在右邊地圖點 3 個以上的點，圈出懸賞區域");return}
+  const name=$("#f_name").value||"新懸賞任務",p=+$("#f_pts").value||40,goal=$("#f_goal .on").textContent;
+  S.B.missions.unshift({n:name,area:"自訂圈選區域",p,done:0,goal:Math.round((+$("#f_budget").value||80000)/(p*1)/10)*1||200,st:"進行中"});
+  const tab={"路況驗證":"com","坡度量測":"mrt","友善店家":"old"}[goal];
+  S.quests.unshift({id:"qb"+Date.now(),tab,t:name,d:`在指定區域完成 3 筆${goal}`,n:0,max:3,pts:p*3,badge:"河岸守護者",biz:true,fromB:true});
+  poly=[];drawB2();
+  btoast("任務已發布，已推播給附近玩家");
+  setTimeout(()=>{push("XX 企業發布新懸賞任務",`${name}・每筆 +${p} 點`,()=>{setSide("C");qtab=tab;go("C2");$$("#qtabs button").forEach(x=>x.classList.toggle("on",x.dataset.t===tab));drawQuests()})},400);
+  bmodal(`<h2 style="font-family:var(--head)">已發布！</h2><p style="font-size:14px;line-height:1.7">「${name}」已同步到玩家 App 的任務中心（${{"com":"社區路況","mrt":"捷運周邊","old":"老街主題"}[tab]}分頁），玩家手機也收到推播。</p><div class="row" style="justify-content:flex-end;gap:8px"><button class="btn sm ghost" data-bclose>留在後台</button><button class="btn sm blue" id="seeC">切到玩家 App 看看</button></div>`);
+  $("#seeC").onclick=()=>{closeB();setSide("C");qtab=tab;go("C2");$$("#qtabs button").forEach(x=>x.classList.toggle("on",x.dataset.t===tab));drawQuests();setTimeout(()=>push("XX 企業發布新懸賞任務",`${name}・每筆 +${p} 點`),300)};
 };
  
-/* ===== 4 任務 ===== */
-const tb=$$("#tabs button"),tps=$$(".tp");
-tb.forEach((b,i)=>b.onclick=()=>{tb.forEach(x=>x.classList.remove("on"));tps.forEach(x=>x.classList.remove("on"));b.classList.add("on");tps[i].classList.add("on")});
-$("#tRep").onclick=()=>{if(S.rep)return toast("今天的回報任務完成了，還是可以繼續回報喔");repCtx="daily";go("report")};
-$("#tVer").onclick=()=>{
-  if(S.ver>=3)return toast("今天的驗證任務完成了");
-  modal(`<b style="font-size:17px">驗證這筆路況</b><p class="sub">別人回報的：松仁路 58 號前・坡道太陡（推推車）</p>
-    <div class="photo" style="height:140px"><svg viewBox="0 0 330 140" preserveAspectRatio="xMidYMid slice"><rect width="330" height="140" fill="#d6cdb9"/><path d="M0 110 L330 60 L330 140 L0 140Z" fill="#b8a98d"/><path d="M0 110 L330 60" stroke="#6b5f4c" stroke-width="4"/><rect x="60" y="20" width="50" height="50" fill="#8a7d66"/></svg><div class="gps">回報者：一位使用者・35 分鐘前</div></div>
-    <p style="font-size:14px;font-weight:700">你看到的也是這樣嗎？</p>
-    <div class="row"><button class="btn ok" data-v="1" style="flex:1">是，屬實</button><button class="btn ghost" data-v="0" style="flex:1">不太一樣</button></div>`);
-  $$("#mbox [data-v]").forEach(b=>b.onclick=()=>{closeModal();S.ver++;S.verCount++;S.helped+=3;addPts(20,"驗證路況");toast(+b.dataset.v?"已驗證，這筆路況更新到地圖了　+20 點":"謝謝回饋，會再請其他人確認　+20 點")});
-};
-$("#joinBtn").onclick=()=>{
-  S.joined=!S.joined;
-  if(S.joined){$("#team").insertAdjacentHTML("beforeend",`<span style="background:var(--pri)" id="meAv">小</span>`);$("#teamN").textContent="5／6 人";$("#joinBtn").textContent="已加入・週六見！（點此退出）";$("#joinBtn").classList.add("ghost");toast("已加入隊伍，出發前一天會提醒你")}
-  else{$("#meAv")?.remove();$("#teamN").textContent="4／6 人";$("#joinBtn").textContent="加入隊伍";$("#joinBtn").classList.remove("ghost")}
-};
-$("#newTeam").onclick=()=>{modal(`<b style="font-size:17px">發起我的探勘隊</b><p class="sub">選一段想探勘的路線</p>
-  <div class="feat" id="routes">${["市府站 → 松山文創","國父紀念館周邊","信義商圈騎樓","象山步道入口"].map((r,i)=>`<button class="chip ${i?"":"on"}">${r}</button>`).join("")}</div>
-  <p style="font-size:14px;font-weight:700">什麼時候？</p><div class="feat" id="when">${["本週六上午","本週六下午","下週日"].map((r,i)=>`<button class="chip ${i?"":"on"}">${r}</button>`).join("")}</div>
-  <button class="btn" id="mkTeam">發起並邀請附近玩家</button>`);
-  ["#routes","#when"].forEach(id=>$$(id+" button").forEach(b=>b.onclick=()=>{$$(id+" button").forEach(x=>x.classList.remove("on"));b.classList.add("on")}));
-  $("#mkTeam").onclick=()=>{closeModal();toast("已發起！附近 12 位玩家會收到邀請")};
-};
- 
-/* ===== 5 點數 ===== */
-const RED=[["提領現金",300,"300 點起"],["乘車金",100,"100 點 ＝ 10 元"],["友善店家折價券",80,"80 點起"],["庇護工場商品",150,"150 點起"]];
-function drawPoints(){
-  const need=Math.max(0,300-S.pts);
-  $("#wBar").style.width=Math.min(100,S.pts/300*100)+"%";
-  $("#wTxt").textContent=need?`再 ${need} 點就能提領現金（門檻 300 點）`:`已達提領門檻，可以提領 ${Math.floor(S.pts/10)} 元`;
-  $("#bars").innerHTML=S.bars.map((h,i)=>`<i style="height:${h}%" class="${i===5?"on":""}"></i>`).join("");
-  $("#redeem").innerHTML=RED.map(([n,c,d],i)=>`<div class="card tap" data-r="${i}" style="${S.pts<c?"opacity:.55":""}"><b>${n}</b><span>${d}</span></div>`).join("");
-  $$("#redeem [data-r]").forEach(el=>el.onclick=()=>redeem(+el.dataset.r));
-  $("#hist").innerHTML=S.hist.slice(0,6).map(([w,n])=>`<div><span>${w}</span><span class="${n>0?"pos":"neg"}">${n>0?"+":""}${n}</span></div>`).join("");
+/* =================== B-3 =================== */
+function drawB3(){
+  const B=S.B,paid=B.spent,avg=Math.round(B.spent/B.valid);
+  $("#b3kpi").innerHTML=[["總預算池","NT$ "+fmt(B.budget)],["已發放獎勵金","NT$ "+fmt(paid)],["剩餘可用預算","NT$ "+fmt(B.budget-paid)],["每筆有效資訊平均成本","NT$ "+avg]].map(([l,n])=>`<div class="card kpi"><div class="l">${l}</div><div class="n" style="font-size:22px">${n}</div></div>`).join("");
+  const pct=Math.round(paid/B.budget*100);$("#b3pct").textContent=pct+"%";$("#b3bar").style.width=pct+"%";$("#b3bar").style.background="var(--blue)";
+  $("#ledger").innerHTML=B.ledger.map(r=>`<tr class="${r.fresh?"new":""}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]} 點</td><td><code>${r[3]}</code></td><td><span class="st ${r[4]}">${r[4]==="ok"?"已通過":"驗證中"}</span></td><td>${r[5]}</td></tr>`).join("");
+  B.ledger.forEach(r=>delete r.fresh);
 }
-function redeem(i){
-  const [n,c]=RED[i];
-  if(S.pts<c){modal(`<b style="font-size:17px">${n}</b><p style="font-size:14px;line-height:1.7">需要 ${c} 點，你現在有 ${S.pts} 點，還差 <b style="color:var(--pri)">${c-S.pts} 點</b>。</p><p class="sub">回報一個新地點 +30、驗證路況 +20、企業任務 +60 起。</p><button class="btn" id="toTasks">去做任務</button>`);$("#toTasks").onclick=()=>{closeModal();go("tasks")};return}
-  const opts=i===0?[[300,"30 元"],[S.pts-S.pts%100,`${(S.pts-S.pts%100)/10} 元`]]:i===1?[[100,"10 元乘車金"],[200,"20 元乘車金"]]:i===2?[[80,"咖啡館 9 折券"],[120,"麵包店 20 元折價"]]:[[150,"手工皂"],[200,"手作餅乾禮盒"]];
-  const uniq=opts.filter((o,j)=>o[0]<=S.pts&&opts.findIndex(x=>x[0]===o[0])===j);
-  modal(`<div class="row"><div class="ic" data-i="gift"></div><div class="sp"><b style="font-size:17px">${n}</b><div class="sub">你有 ${S.pts} 點</div></div></div>
-    <div class="feat" id="ropt">${uniq.map((o,j)=>`<button class="chip ${j?"":"on"}" data-c="${o[0]}">${o[1]}（${o[0]} 點）</button>`).join("")}</div>
-    ${i===0?'<p class="sub" style="font-size:12px">提領到綁定的銀行帳戶，1–3 個工作天入帳。</p>':""}
-    <button class="btn" id="rGo">確認兌換</button><button class="btn ghost" data-close>取消</button>`);
-  let pick=uniq[0];
-  $$("#ropt button").forEach((b,j)=>b.onclick=()=>{$$("#ropt button").forEach(x=>x.classList.remove("on"));b.classList.add("on");pick=uniq[j]});
-  $("#rGo").onclick=()=>{closeModal();addPts(-pick[0],`兌換${n}・${pick[1]}`);drawPoints();toast(`兌換成功：${pick[1]}`)};
+$("#csvBtn").onclick=()=>{const rows=[["日期","專案名稱","發放點數","C端驗證編號","交叉驗證","發票"],...S.B.ledger.map(r=>[r[0],r[1],r[2],r[3],r[4]==="ok"?"已通過":"驗證中",r[5]])];
+  const blob=new Blob(["﻿"+rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="資金發放明細.csv";a.click();btoast("已下載 CSV")};
+$("#xlsBtn").onclick=()=>btoast("示範版先提供 CSV，Excel 可以直接開啟");
+$("#invBtn").onclick=()=>bmodal(`<h2 style="font-family:var(--head)">發票抬頭與劃撥設定</h2><label class="field">發票抬頭<input value="XX 企業股份有限公司"></label><label class="field">統一編號<input value="12345678"></label>
+  <div class="field">撥款方式<div class="chips" id="payM"><button class="chip on">信用卡自動扣款</button><button class="chip">銀行劃撥</button></div></div><label class="field">信用卡<input value="**** **** **** 4242"></label><div class="row" style="justify-content:flex-end;gap:8px"><button class="btn sm ghost" data-bclose>取消</button><button class="btn sm blue" data-bclose>儲存（示範）</button></div>`);
+ 
+/* =================== B-4 =================== */
+let LAY={bad:true,route:true,fixed:true,cov:false},b4sel="h1";
+function drawB4(){
+  $("#layers").innerHTML=[["bad","障礙熱點"],["route","已驗證路線"],["fixed","已改善地點"],["cov","資訊覆蓋率"]].map(([k,n])=>`<button class="chip ${LAY[k]?"on":""}" data-l="${k}">${n}</button>`).join("");
+  $$("#layers button").forEach(b=>b.onclick=()=>{LAY[b.dataset.l]=!LAY[b.dataset.l];drawB4()});
+  const hs=S.hot.filter(h=>(h.type==="bad"&&LAY.bad)||(h.type==="fixed"&&LAY.fixed));
+  $("#b4map").innerHTML=baseMap({hot:hs,friendly:LAY.route,coverage:LAY.cov,sel:b4sel});
+  $$("#b4map [data-hot]").forEach(g=>g.onclick=()=>{b4sel=g.dataset.hot;drawB4()});
+  const h=S.hot.find(x=>x.id===b4sel)||S.hot[0];
+  $("#b4detail").innerHTML=`<div class="row"><span class="st ${h.type==="bad"?"no":"ok"}">${h.type==="bad"?"待改善":"已改善"}</span><b class="sp" style="font-size:16px">${h.title}</b></div>
+    <div class="photo" style="height:150px">${photoSvg(h.tags[0])}<div class="gps">玩家回報照片・${h.by}</div></div>
+    <div style="font-size:14px;line-height:1.8">標籤：${h.tags.join("、")}<br>交叉驗證：<b style="color:${h.ver>=3?"var(--ok)":"#8a5a00"}">${h.ver} 人驗證${h.ver>=3?"通過":"中"}</b></div>
+    <label class="field">通報地方政府／商家・公文進度<select id="gov">${["未通報","已發文","處理中","已改善"].map(s=>`<option ${h.gov===s?"selected":""}>${s}</option>`).join("")}</select></label>
+    <p class="sub">${h.new?"這是剛剛從玩家 App 送進來的回報":"點地圖上其他的點看詳情"}</p>`;
+  $("#gov").onchange=e=>{const was=h.type;h.gov=e.target.value;if(h.gov==="已改善"&&was==="bad"){h.type="fixed";S.B.fixed++;btoast("已標記為改善地點，玩家地圖也會顯示綠點")}else if(h.gov!=="已改善"&&was==="fixed"){h.type="bad";S.B.fixed--}else btoast("公文進度已更新");drawB4()};
 }
  
-/* ===== 6 我的 ===== */
-function drawMe(){
-  $("#meModeIc").innerHTML=ic(S.mode);$("#stRep").textContent=S.repCount;$("#stVer").textContent=S.verCount;
-  const B=[["star","第一次回報",true],["check","驗證達人",S.verCount>=30],["wheel","輪行專家",S.mode==="wheel"],["group","探勘隊員",S.joined],["heart","幫助 200 人",S.helped>=200]];
-  $("#badges").innerHTML=B.map(([i,n,on])=>`<div class="badge ${on?"":"lock"}"><i>${ic(i)}</i>${n}</div>`).join("");
+/* =================== B-5 =================== */
+let STD="GRI";
+$$("#stdSel button").forEach(b=>b.onclick=()=>{STD=b.textContent;$$("#stdSel button").forEach(x=>x.classList.toggle("on",x===b));$$(".stdName").forEach(x=>x.textContent=STD);drawB5()});
+function drawB5(){
+  const B=S.B,bad=S.hot.filter(h=>h.type==="bad").length+214,fixed=B.fixed;
+  const code={GRI:["GRI 413-1","GRI 203-1","GRI 413-2","GRI 2-29"],SASB:["SASB SV-PS","SASB SV-PS","SASB IF-RE","SASB SV-ME"],"SDG 11":["SDG 11.2","SDG 11.7","SDG 11.3","SDG 17.17"]}[STD];
+  $("#b5kpi").innerHTML=`
+    <div class="card"><div class="row"><b class="sp">社會共融：無障礙地圖受益查詢人次</b><span class="tag biz">${code[0]}</span></div><div class="kpi"><div class="n">${fmt(B.queries)} 人次</div></div><div class="sub">發現的障礙類型分布</div><div class="mbars">${[60,45,30,22,15].map(h=>`<i style="height:${h}%"></i>`).join("")}</div><div class="row sub" style="font-size:10px;justify-content:space-between"><span>階梯落差</span><span>無斜坡</span><span>坡度過陡</span><span>施工</span><span>其他</span></div></div>
+    <div class="card"><div class="row"><b class="sp">資訊品質：交叉驗證正確率</b><span class="tag biz">${code[1]}</span></div><div class="row" style="margin-top:8px"><svg viewBox="0 0 100 100" style="width:110px;height:110px"><circle cx="50" cy="50" r="40" stroke="#eee5d3" stroke-width="12" fill="none"/><circle cx="50" cy="50" r="40" stroke="var(--ok)" stroke-width="12" fill="none" stroke-dasharray="${B.acc*2.513} 999" transform="rotate(-90 50 50)" stroke-linecap="round"/><text x="50" y="56" text-anchor="middle" font-size="18" font-weight="900" fill="var(--ink)">${B.acc}%</text></svg><p class="sub sp">每筆回報需 3 位玩家交叉驗證，通過才計入有效資料與預算撥付。</p></div></div>
+    <div class="card"><div class="row"><b class="sp">實質環境改善：發現 vs 改善</b><span class="tag biz">${code[2]}</span></div><div class="vs" style="margin-top:8px"><div style="background:var(--badSoft);color:var(--bad)"><span class="sub">發現障礙</span><b>${bad}</b></div><div style="background:var(--okSoft);color:var(--ok)"><span class="sub">實際改善</span><b>${fixed}</b></div></div><p class="sub" style="margin-top:6px">改善率 ${Math.round(fixed/bad*100)}%</p></div>
+    <div class="card"><div class="row"><b class="sp">品牌影響力：聯名成就卡曝光</b><span class="tag biz">${code[3]}</span></div><div class="kpi"><div class="n">${fmt(B.exposure)} 次</div></div><p class="sub">來自玩家在 IG／FB 分享的聯名成就圖卡（App 裡分享一次就會增加）</p></div>`;
 }
-["#swPriv","#swNear"].forEach(id=>$(id).onclick=()=>{const s=$(id+" .sw");s.classList.toggle("on");toast(s.classList.contains("on")?"已開啟":"已關閉")});
+$("#slideBtn").onclick=()=>{const B=S.B;bmodal(`<div class="row"><span class="logo" style="width:30px;height:30px;font-size:12px">XX</span><b class="sp">2026 下半年 ESG 公益成果簡報（預覽）</b><button class="btn sm ghost" data-bclose>關閉</button></div>
+  <div style="background:linear-gradient(135deg,#3b6fd1,#5aa0d8);color:#fff;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;opacity:.9">依 ${STD} 框架</span><b style="font-size:26px;font-family:var(--head)">讓 ${fmt(B.queries)} 人次出門更順利</b><span>投入 NT$ ${fmt(B.invest)}・${fmt(B.valid)} 筆有效回報・${B.fixed} 處實際改善</span></div>
+  <p class="sub">示範：正式版會產生可分享連結的多頁視覺化簡報。</p>`)};
+$("#pdfBtn").onclick=()=>{btoast(`示範：會產生含 XX 企業 Logo、浮水印與數位簽章的 ${STD} 報告 PDF`)};
  
-$("#resetBtn").onclick=()=>{S=FRESH();if(S.joined===false){$("#meAv")?.remove();$("#teamN").textContent="4／6 人";$("#joinBtn").textContent="加入隊伍";$("#joinBtn").classList.remove("ghost")}drawModes();drawMap();refresh();go("onb");toast("示範資料已重設")};
- 
-drawModes();drawMap();refresh();go("onb");
+/* =================== 啟動 =================== */
+$("#resetBtn").onclick=()=>{S=FRESH();R=null;poly=[];b4sel="h1";setSide("C");go("C1");toast("示範資料已重設")};
+$("#introBtn").onclick=()=>$("#intro").classList.remove("hidden");
+$("#introGo").onclick=()=>$("#intro").classList.add("hidden");
+$("#helpBtn").onclick=()=>$("#help").classList.toggle("show");
+paint();setSide("C");
 </script>
 </body>
 </html>
