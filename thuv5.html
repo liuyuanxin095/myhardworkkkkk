@@ -19,7 +19,7 @@
 html,body{height:100%}
 body{background:var(--land);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow:hidden;line-height:1.55}
 button{font:inherit;cursor:pointer;color:inherit;border:none;background:none}
-
+ 
 /* ===== 地圖 ===== */
 #viewport{position:fixed;inset:0;overflow:hidden}
 #world{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform 1.4s cubic-bezier(.6,.05,.3,1),filter 1s}
@@ -40,12 +40,12 @@ body.overview .links{opacity:1}
 @keyframes drop{from{transform:translateY(-40px);opacity:0}}
 .pulse{animation:pulse 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse{from{transform:scale(.6);opacity:.6}to{transform:scale(1.6);opacity:0}}
-
+ 
 /* 小GO 對話 */
 #bubble{position:fixed;z-index:6;max-width:300px;background:var(--card);border-radius:16px;padding:10px 16px;font-size:17px;font-weight:700;opacity:0;transform:translate(-10%,-100%) scale(.9);transition:opacity .3s,transform .3s;pointer-events:none;box-shadow:var(--sh2)}
 #bubble.on{opacity:1;transform:translate(-10%,-100%) scale(1)}
 #bubble::after{content:"";position:absolute;left:24px;bottom:-9px;border:9px solid transparent;border-top-color:var(--card);border-bottom:0}
-
+ 
 /* ===== 共用元件 ===== */
 .card{background:var(--card);border:var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
 .row{display:flex;gap:12px;align-items:center}
@@ -71,7 +71,7 @@ body.overview .links{opacity:1}
 .hl{background:linear-gradient(transparent 60%,var(--accSoft) 60%);padding:0 2px}
 .strike{text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:2px;color:var(--soft)}
 .soft{color:var(--soft)}.pri{color:var(--pri)}.okc{color:var(--ok)}.badc{color:var(--bad)}.bizc{color:var(--biz)}
-
+ 
 /* ===== 面板 ===== */
 .deck{position:fixed;top:78px;right:20px;bottom:86px;width:52%;z-index:5;transition:all .5s}
 .slide{position:absolute;inset:0;padding:22px 26px;display:flex;flex-direction:column;gap:12px;background:var(--bg);border-radius:26px;box-shadow:var(--sh2);
@@ -114,11 +114,11 @@ ul.dot li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;heig
 .url{font-family:Consolas,ui-monospace,monospace;font-size:12px;word-break:break-all;background:var(--card);border:var(--line);padding:5px 9px;border-radius:10px}
 .cover{margin:auto;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;background:var(--card);border-radius:32px;padding:34px 60px;box-shadow:var(--sh2)}
 .logo-mark{display:inline-flex;align-items:center;gap:8px;font-weight:900;color:var(--pri)}
-
+ 
 /* 內嵌手機（縮小） */
 .mini{width:234px;height:486px;flex:none;position:relative}
 .mini .phone{transform:scale(.65);transform-origin:0 0;position:absolute;left:0;top:0}
-
+ 
 /* ===== 頁首／導覽 ===== */
 .hud{position:fixed;top:14px;left:20px;right:20px;height:50px;display:flex;align-items:center;gap:16px;padding:0 20px;background:var(--card);border-radius:16px;z-index:10;box-shadow:var(--sh2)}
 .hud .logo{font-family:var(--head);font-weight:700;font-size:21px;white-space:nowrap}
@@ -132,7 +132,7 @@ ul.dot li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;heig
 .nbtn.pri{background:var(--pri);color:#fff}
 .nbtn.tiny{font-size:12px;padding:5px 10px}
 .pg{font-size:14px;min-width:56px;text-align:center;color:var(--soft);font-weight:700}
-
+ 
 /* ===== APP 手機畫面 ===== */
 .phone{width:360px;height:740px;border-radius:44px;border:10px solid #1f1f1f;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.16);color:var(--ink);text-align:left}
 .status{height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:13px;font-weight:700}
@@ -172,14 +172,14 @@ ul.dot li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;heig
 .toast{position:absolute;left:16px;right:16px;bottom:86px;background:#2e2a25;color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;z-index:9;animation:drop .4s}
 .slotbig{width:150px;height:150px;border-radius:50%;margin:10px auto;display:flex;align-items:center;justify-content:center;background:var(--accSoft);color:var(--ink);transition:background .2s}
 .slotbig svg{width:76px;height:76px}
-
+ 
 /* ===== 手機模式（聽眾） ===== */
 body.phonemode{overflow:auto;background:var(--bg)}
 body.phonemode #viewport,body.phonemode .hud,body.phonemode .nav,body.phonemode .deck,body.phonemode #bubble{display:none}
 #phoneApp{display:none}
 body.phonemode #phoneApp{display:block}
 body.phonemode #phoneApp .phone{width:100%;max-width:480px;height:100vh;height:100dvh;border:none;border-radius:0;margin:0 auto;box-shadow:none}
-
+ 
 .tile .vis{opacity:0;transition:opacity .5s}.tile.visited .vis{opacity:1}
 .tile.here .sc{stroke:var(--pri);stroke-width:8}
 .tile.deco{cursor:default}
@@ -260,7 +260,7 @@ h2.tq{font-size:32px}
 .psheet{position:absolute;inset:0;background:var(--bg);z-index:8;padding:44px 16px 20px;display:flex;flex-direction:column;gap:12px;overflow:auto;animation:drop .3s}
 .guess{text-align:center;font-weight:700}.guess b{font-size:46px;color:var(--pri)}.guess input{width:100%;margin-top:10px;accent-color:var(--pri);height:30px}
 .lvl button.on{background:var(--priSoft)}
-
+ 
 .kicker .land{color:var(--soft);font-weight:700;margin-right:8px}
 .qmeta{gap:10px}
 .tgrid{display:grid;grid-template-columns:44% 1fr;gap:12px;align-items:stretch}
@@ -310,11 +310,11 @@ body.fullmode #repFeed,body.overview #repFeed{display:none}
 .appmini{padding:6px 10px;border-radius:12px;background:var(--okSoft);color:var(--ok);font-weight:900;font-size:13px;text-decoration:none;white-space:nowrap}
 .nbtn.onb{background:var(--okSoft);color:var(--ok)}
 body:not(.appon) #repFeed{display:none!important}
-
+ 
 </style>
 </head>
 <body>
-
+ 
 <!-- ================= 地圖 ================= -->
 <div id="viewport"><svg id="world" width="3000" height="1900" viewBox="0 0 3000 1900" style="overflow:visible">
   <defs><filter id="ds" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#503c1e" flood-opacity=".18"/></filter></defs>
@@ -328,8 +328,8 @@ body:not(.appon) #repFeed{display:none!important}
     <text x="0" y="-66" text-anchor="middle" font-size="16" font-weight="900" fill="#d9653f" font-family="Arial">GO</text></g></g>
 </svg></div>
 <div id="bubble"></div>
-
-
+ 
+ 
 <!-- ================= 頁首 ================= -->
 <div class="hud">
   <div class="logo">這裡好難<span class="pri">GO</span>！</div>
@@ -337,11 +337,11 @@ body:not(.appon) #repFeed{display:none!important}
   <div class="track"><i id="prog"></i></div>
   <div class="players"><span class="tag live">即時</span>地圖上有 <b id="hudPlayers" class="pri">0</b> 位玩家</div>
 </div>
-
+ 
 <!-- ================= 面板 ================= -->
-
+ 
 <main class="deck">
-
+ 
 <section class="slide full" data-stop="overview" data-title="開場" data-say="嗨，我是小GO！今天繞大安森林公園一圈，邊玩邊看企劃。">
   <div class="cover">
     <span class="tag team" style="font-size:13px">第 15 屆 TBSA・生活好朋友・團隊「不要難過」</span>
@@ -352,7 +352,7 @@ body:not(.appon) #repFeed{display:none!important}
     <p class="hint">→ 擲骰前進　｜　A 開關 APP　｜　C 抽卡　｜　L 閃電任務　｜　O 全覽　｜　F 全螢幕</p>
   </div>
 </section>
-
+ 
 <section class="slide" data-stop="plaza" data-title="怎麼玩" data-say="掃碼、取暱稱、抽角色，你就是一顆棋子！">
   <div class="kicker">怎麼玩</div>
   <h2>三步驟，一起玩這份企劃</h2>
@@ -370,7 +370,7 @@ body:not(.appon) #repFeed{display:none!important}
     </div>
   </div>
 </section>
-
+ 
 <section class="slide" data-stop="purpose" data-title="企劃目的" data-say="出門卡關，不只是樓梯，還有資訊。">
   <div class="kicker">企劃目的</div>
   <h2>困難不只在路上，也在資訊裡</h2>
@@ -382,9 +382,9 @@ body:not(.appon) #repFeed{display:none!important}
   <div class="card big1">施工、電梯故障、人潮，加上<b class="pri">資訊找不到、沒更新</b>，讓外出多了時間和不確定。我們用<b class="pri">群眾回報＋企業資金</b>，做一張持續更新的無障礙地圖。</div>
   <p class="hint">資料來源：衛生福利部，2025 年底統計</p>
 </section>
-
+ 
 <section class="slide" data-stop="purpose" data-task="t1" data-title="任務一・情境複選" data-say="換你們！輪椅族出門，最怕遇到什麼？"></section>
-
+ 
 <section class="slide" data-stop="compete" data-title="競爭分析" data-say="已經有人做地圖了，我們哪裡不一樣？">
   <div class="kicker">競爭分析</div>
   <h2>點開看看，我們差在哪</h2>
@@ -395,7 +395,7 @@ body:not(.appon) #repFeed{display:none!important}
   </div>
   <div class="card big1">我們的差異：<b class="pri">在地微觀資訊</b>＋<b class="pri">企業公益資金</b>＋<b class="pri">資料有效期限，過期就重新勘查</b>。</div>
 </section>
-
+ 
 <section class="slide" data-stop="core" data-app="map" data-title="三方價值交換" data-say="三方都有付出，也都有收穫。">
   <div class="kicker">核心概念</div>
   <h2>三方價值交換</h2>
@@ -411,7 +411,7 @@ body:not(.appon) #repFeed{display:none!important}
   </div>
   <p class="hint">右邊是我們的 APP，可以直接操作。</p>
 </section>
-
+ 
 <section class="slide" data-stop="stp" data-title="目標族群" data-say="公園入口：三種人，三種需求。">
   <div class="kicker">STP</div>
   <h2>三個族群，一個平台</h2>
@@ -422,7 +422,7 @@ body:not(.appon) #repFeed{display:none!important}
   </div>
   <div class="card big1">定位：<b class="pri">把企業公益預算，轉成輪椅族能長期使用的資訊</b>。之後延伸到高齡者、推車家長。</div>
 </section>
-
+ 
 <section class="slide" data-stop="map" data-app="map" data-title="動態無障礙地圖" data-say="同一段路，換一種移動方式，就是不同的顏色。">
   <div class="kicker">功能一</div>
   <h2>動態無障礙地圖</h2>
@@ -434,9 +434,9 @@ body:not(.appon) #repFeed{display:none!important}
   </div>
   <p class="hint">右邊 APP：點路段看路況，切換移動方式比較。</p>
 </section>
-
+ 
 <section class="slide" data-stop="map" data-task="t2" data-title="任務二・路況判斷" data-say="踩到落差格！這段騎樓，你過得去嗎？"></section>
-
+ 
 <section class="slide" data-stop="bounty" data-app="tasks" data-apptime="1" data-title="公益懸賞任務" data-say="APP 試玩時間！拿出手機，回報一段路況。">
   <div class="kicker">功能二</div>
   <h2>公益懸賞任務</h2>
@@ -451,7 +451,7 @@ body:not(.appon) #repFeed{display:none!important}
     </div>
   </div>
 </section>
-
+ 
 <section class="slide" data-stop="verify" data-app="map" data-title="資訊驗證" data-say="資料會過期，所以要一直驗證。">
   <div class="kicker">功能三</div>
   <h2>資訊驗證與更新</h2>
@@ -463,9 +463,9 @@ body:not(.appon) #repFeed{display:none!important}
   </div>
   <div class="card big1">涉及通行安全的資訊，要有獨立佐證或人工確認才發布。目標：資料抽查正確率 <b class="pri">90% 以上</b>。</div>
 </section>
-
+ 
 <section class="slide" data-stop="verify" data-task="t3" data-title="任務三・資訊驗證" data-say="兩條路，你會走哪一條？"></section>
-
+ 
 <section class="slide" data-stop="biz" data-title="企業方案" data-say="大安森林公園站：企業怎麼付錢？">
   <div class="kicker">企業方案</div>
   <h2>民眾與輪椅族免費，企業付費</h2>
@@ -476,9 +476,9 @@ body:not(.appon) #repFeed{display:none!important}
   </div>
   <div class="card big1">付款：簽約 40%・期中 40%・結案 20%。企業買到的是<b class="pri">障礙熱點分析、員工公益參與、社會影響力報告</b>。</div>
 </section>
-
+ 
 <section class="slide" data-stop="biz" data-task="t4" data-title="任務四・企業視角" data-say="換你當企業！你最想拿到什麼？"></section>
-
+ 
 <section class="slide" data-stop="cocreate" data-app="party" data-title="輪椅族共創" data-say="輪椅族不是被照顧的人，是專家。">
   <div class="kicker">功能四</div>
   <h2>輪椅族是共同創造者</h2>
@@ -489,9 +489,9 @@ body:not(.appon) #repFeed{display:none!important}
   </div>
   <div class="card big1">所有實地活動以自願、安全為原則，<b class="pri">不用距離或次數當獎勵標準</b>。右邊 APP 的「同行」，就是揪團一起探路。</div>
 </section>
-
+ 
 <section class="slide" data-stop="cocreate" data-task="t5" data-title="任務五・現場投票" data-say="共同勘查日，你想怎麼參加？"></section>
-
+ 
 <section class="slide" data-stop="reward" data-app="me" data-title="回饋機制" data-say="做了好事，要看得到成果。">
   <div class="kicker">功能五</div>
   <h2>實質回饋＋情緒回饋</h2>
@@ -502,9 +502,9 @@ body:not(.appon) #repFeed{display:none!important}
   </div>
   <div class="card big1">單純下載或註冊不給錢，<b class="pri">只獎勵有效貢獻</b>，並設獎勵上限防止灌水。</div>
 </section>
-
+ 
 <section class="slide" data-stop="reward" data-task="t6" data-title="任務六・猜猜看" data-say="猜猜看！一筆有效資訊值多少？"></section>
-
+ 
 <section class="slide" data-stop="swot" data-title="SWOT 策略" data-say="大安站，轉個彎看看優勢和風險。">
   <div class="kicker">SWOT 與策略</div>
   <h2>點每一格看策略</h2>
@@ -515,7 +515,7 @@ body:not(.appon) #repFeed{display:none!important}
     <div class="card reveal"><h3>T 威脅</h3><p class="soft">資料錯誤的責任、大平台、灌水回報</p><div class="back"><p>S×T：標示來源與確認時間；只獎勵有效貢獻；專注在地微觀資料。</p></div></div>
   </div>
 </section>
-
+ 
 <section class="slide" data-stop="obstacle" data-title="關鍵障礙" data-say="復興南路上，三個最大的關卡。">
   <div class="kicker">關鍵障礙與對策</div>
   <h2>前三大關卡</h2>
@@ -526,7 +526,7 @@ body:not(.appon) #repFeed{display:none!important}
   </div>
   <p class="hint">另有：營運成本、持續參與與獎勵管理、成果衡量與合規。</p>
 </section>
-
+ 
 <section class="slide" data-stop="goals" data-title="目標與行銷" data-say="一區一區，把地圖解鎖。">
   <div class="kicker">三階段目標</div>
   <h2>從一個捷運站，到雙北</h2>
@@ -544,7 +544,7 @@ body:not(.appon) #repFeed{display:none!important}
   </div>
   <p class="hint">行銷預算共 12 萬元。你剛剛試玩的，就是 I 階段的 Web App。</p>
 </section>
-
+ 
 <section class="slide" data-stop="budget" data-title="所需經費" data-say="最後一格，看看錢夠不夠。">
   <div class="kicker">所需經費</div>
   <h2>第二年收支平衡</h2>
@@ -561,7 +561,7 @@ body:not(.appon) #repFeed{display:none!important}
     <div class="card"><p class="big2">6 人</p><p class="soft">核心團隊</p></div>
   </div>
 </section>
-
+ 
 <section class="slide full" data-stop="overview" data-final="1" data-title="全場成果" data-say="繞完一圈！你的順手，是別人的順路。">
   <div class="cover" style="gap:12px">
     <h2 style="font-size:32px">今天這張棋盤上，我們一起完成了</h2>
@@ -576,11 +576,11 @@ body:not(.appon) #repFeed{display:none!important}
     <p class="soft" style="font-size:18px">謝謝聆聽・Q&amp;A</p>
   </div>
 </section>
-
+ 
 </main>
-
-
-
+ 
+ 
+ 
 <nav class="nav">
   <button class="nbtn" id="prevBtn">上一格</button>
   <span class="pg" id="pg"></span>
@@ -593,24 +593,24 @@ body:not(.appon) #repFeed{display:none!important}
   <button class="nbtn" id="fsBtn">全螢幕</button>
   <button class="nbtn tiny" id="simBtn" title="排練或沒網路時，用假資料示範">模擬 30 位聽眾</button>
 </nav>
-
+ 
 <div id="cardModal"><div class="flip" id="flip"><div class="fb" id="fBack"></div><div class="ff" id="fFront"></div></div></div>
 <div id="quizPanel"></div>
 <div id="dice"><div class="face" id="diceFace"></div><p id="diceTxt"></p></div>
-
+ 
 <!-- ================= 內嵌 APP（真的合併版 APP，可直接操作） ================= -->
 <div id="appDock"><div class="adh"><span class="tag live">真的 APP</span><b>可直接操作</b><span class="sp"></span><span class="hint">場次 <b data-room></b></span></div><div class="aframe"><iframe id="appFrame" allow="geolocation" title="這裡好難GO APP"></iframe></div></div>
 <div id="repFeed"><div class="rh"><span class="tag live">APP 即時回報</span><b data-count="rep">0</b></div><div id="repList"></div></div>
-
+ 
 <!-- ================= 聽眾手機 ================= -->
 <div id="phoneApp"><div class="phone" id="pa"></div></div>
-
+ 
 <script>
 /* ===== 可修改的設定 ===== */
 const RELAY="https://ntfy.sh/";   // 免帳號的免費即時中繼服務：手機送出匿名作答，大螢幕即時接收
 const HELP_PER_REPORT=37;        // 每筆回報預估幫助人數（假設值）
-const APP_URL="../app-ui/這裡好難GO_合併版APP.html"; // 合併版 APP 的位置（相對於這個檔案）；上線時兩個資料夾一起放
-
+const APP_URL="https://liuyuanxin095.github.io/myhardworkkkkk/app.html"; // 合併版 APP 的網址（GitHub Pages）
+ 
 const ICON={
   walk:'<circle cx="12" cy="4.5" r="1.6"/><path d="M11 8l-2 5 3 2 1 5M11 8l3 3 3 1M9 13l-3 6"/>',
   lug:'<rect x="9" y="9" width="8" height="10" rx="2"/><path d="M11 9V6h4v3M5 5v14"/>',
@@ -649,7 +649,7 @@ const M1={opts:["好走","有點吃力","需要繞路"],pts:30};
 const M2={q:"哪一種路況最消耗你的力氣？",opts:["坡道","不平的磚面","狹窄通道","電梯排隊或故障"],pts:40};
 const M3={q:"週末由輪行專家帶隊探勘新路段，全隊一起回報、共享加成點數。你想？",opts:["當隊長帶路","跟隊一起探勘","我自己走就好"],pts:30};
 const COL={0:"#3fa66b",1:"#f0b429",2:"#e0523f"};
-
+ 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const NS="http://www.w3.org/2000/svg";
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -658,7 +658,7 @@ function send(room,data){if(!room)return;fetch(RELAY+room,{method:"POST",body:JS
 function count(el,to){let n=0;const s=Math.max(1,Math.ceil(to/40));const t=setInterval(()=>{n=Math.min(to,n+s);el.textContent=n.toLocaleString();if(n>=to)clearInterval(t)},30)}
 function svg(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
 function fillIcons(root=document){$$("[data-i]",root).forEach(e=>{if(!e.dataset.done){e.innerHTML=ICON[e.dataset.i]?ic(e.dataset.i):e.innerHTML;e.dataset.done=1}})}
-
+ 
 /* ================= APP 畫面（簡報內嵌與聽眾手機共用） ================= */
 const SEG=[{d:"M60 380 L60 260",s:{walk:0,lug:0,cart:0,wheel:0}},{d:"M60 260 L170 250",s:{walk:0,lug:1,cart:1,wheel:2}},{d:"M170 250 L180 150",s:{walk:0,lug:0,cart:1,wheel:1}},{d:"M180 150 L300 120",s:{walk:0,lug:0,cart:0,wheel:0}},{d:"M60 260 L70 160 L180 150",s:{walk:1,lug:1,cart:0,wheel:0},alt:1}];
 function mk(x,y,c,inner){return `<g transform="translate(${x} ${y})"><circle r="13" fill="${c}" stroke="#fff" stroke-width="3"/>${inner}</g>`}
@@ -708,7 +708,7 @@ function curbPhoto(){return `<div class="photo"><svg viewBox="0 0 330 170" prese
   <g fill="#a8987d">${Array.from({length:12},(_,i)=>`<rect x="${160+(i%6)*28}" y="${110+Math.floor(i/6)*28}" width="24" height="12" rx="2"/>`).join("")}</g>
   <rect x="40" y="14" width="60" height="56" fill="#8a7d66"/><rect x="200" y="14" width="40" height="56" fill="#8a7d66"/>
   <rect x="136" y="88" width="30" height="42" rx="6" fill="none" stroke="#e0523f" stroke-width="3" stroke-dasharray="6 4"/></svg><div class="gps">敦化和平路口騎樓・5 公分落差（示意）</div></div>`}
-
+ 
 /* 簡報內嵌的小手機 */
 function renderMinis(){
   $$(".mini").forEach(m=>{
@@ -718,7 +718,7 @@ function renderMinis(){
     draw();
   });
 }
-
+ 
 /* ================= 大富翁棋盤（北教大→大安森林公園） ================= */
 function charSVG(k){
   const m=MODES.find(x=>x.k===k)||{c:"#f0b429"},c=m.c,S='stroke="#2e2a25" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
@@ -736,7 +736,7 @@ function charSVG(k){
   return sh+body(0,-46);
 }
 const charBox=(k,w=120)=>`<svg viewBox="-60 -98 136 106" width="${w}" height="${w*106/136}">${charSVG(k)}</svg>`;
-
+ 
 /* 20 格：一圈＝和平東路→建國南路→信義路→復興南路（合併版 APP 的真實範圍）；主標＝企劃段落，副標＝真實地標 */
 const TILES=[
   {title:"怎麼玩",n:"捷運科技大樓站",k:"plaza",i:"flag",c:"#d9653f",corner:1},
@@ -854,7 +854,7 @@ function drawWorld(){
   });
 }
 function drawRoute(){return []}
-
+ 
 function freeLeft(){const w=innerWidth;let l=w*(document.body.classList.contains("appon")?.6:.48)-20;
   if(document.body.classList.contains("appon")){const s=appScale();l-=16+390*s+8}return Math.max(260,l)}
 function appScale(){return Math.max(.5,Math.min(.9,(innerHeight-78-86-56)/844))}
@@ -901,7 +901,7 @@ const ARTS={
     <rect x="140" y="90" width="160" height="34" rx="10" fill="#fde3d6"/><text x="220" y="113" text-anchor="middle" font-size="14" font-weight="900" fill="#d9653f">獎勵入帳＋公益紀錄</text>`,"一筆有效資訊 → 多少獎勵？")
 };
 const taskArt=id=>ARTS[id]?ARTS[id]():"";
-
+ 
 let appLoaded=null;
 /* APP 的路段（和合併版 APP 相同），用來顯示回報位置 */
 const APP_NODES={p1:"北教大",p2:"胖肚肚燒肉",p3:"科技大樓站",p4:"台北科技大樓",p5:"Ling Day Sofa",p6:"雙月食品社",p7:"公園入口",p8:"建國南路高架",p9:"2J CAFE",p10:"青山日和",p11:"大安森林公園",p12:"大安公園站"};
@@ -915,7 +915,7 @@ function busSend(room,ch,data){if(!room)return;data.mid=data.mid||rid(10);data.t
 function busListen(room,ch,cb,since){if(!room)return;const h=d=>{if(!d||!d.mid||seen.has(d.mid))return;seen.add(d.mid);cb(d)};
   try{const bc=new BroadcastChannel("hg-"+room+ch);bc.onmessage=e=>h(e.data)}catch(_){}
   try{const es=new EventSource(RELAY+room+ch+"/sse?since="+(since||"10m"));es.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event==="message")h(JSON.parse(m.message))}catch(_){}}}catch(_){}}
-
+ 
 /* ================= 卡片翻牌 ================= */
 function cardFaces(kind,c,mine){const col=kind==="chance"?"#f0b429":"#d9653f",name=kind==="chance"?"機會":"命運",list=c.up||c.down;
   const back=`<div class="cardface" style="background:${col}"><span>${name}</span><small>這裡好難GO！</small></div>`;
@@ -926,7 +926,7 @@ function cardFaces(kind,c,mine){const col=kind==="chance"?"#f0b429":"#d9653f",na
   return{back,front}}
 function showFlip(root,kind,c,mine){const f=cardFaces(kind,c,mine);$(".fb",root).innerHTML=f.back;$(".ff",root).innerHTML=f.front;
   const fl=$(".flip",root);fl.classList.remove("go");void fl.offsetWidth;fl.classList.add("go");root.classList.add("on")}
-
+ 
 /* 統一題目卡（手機） */
 function qSheet({tag,tagc,secs,q,hint,art,opts,type,btn}){
   const G=arguments[0].g||{min:0,max:100,unit:"人"},mid=Math.round((G.min+G.max)/2);const body=type==="guess"?`<div class="guess"><b id="gv">${mid}</b> ${G.unit}<input type="range" id="gr" min="${G.min}" max="${G.max}" value="${mid}"></div>`
@@ -934,7 +934,7 @@ function qSheet({tag,tagc,secs,q,hint,art,opts,type,btn}){
   return `<div class="psheet"><div class="row"><span class="tag ${tagc||"live"}">${tag}</span><span class="sp"></span><span class="timer" id="tl">${secs} 秒</span></div>
     <div class="ttl" style="font-size:21px">${esc(q)}</div>${hint?`<p class="sub">${hint}</p>`:""}${art||""}${body}
     <button class="btn" id="sub" disabled style="opacity:.4">${btn}</button></div>`}
-
+ 
 /* ================= 聽眾手機 ================= */
 function PhoneApp(room){
   const el=$("#pa");
@@ -1024,7 +1024,7 @@ function PhoneApp(room){
   busListen(room,"c",onCtl,"all");
   if(me){play();busSend(room,"a",{t:"join",id,nick:me.nick,mode:me.mode});busSend(room,"a",{t:"hello",id})}else join();
 }
-
+ 
 /* ================= 大螢幕：玩家、題目、閃電任務 ================= */
 function Presenter(){
   let room=localStorage.getItem("hg-room");if(!room){room="hardgo-"+rid(8);localStorage.setItem("hg-room",room)}
@@ -1129,7 +1129,7 @@ function Presenter(){
   setupJoin();busListen(room,"a",handle,"all");listenApp();render();
   return{setState,card,render,simAnswer,flash,simReps,get room(){return code()},get busy(){return !!quiz}};
 }
-
+ 
 /* ================= 簡報流程 ================= */
 function Deck(P){
   const slides=$$(".slide");let ci=0,ov=false,tt,flashT,lastFlash=-3,flashes=0;
@@ -1220,8 +1220,8 @@ function Deck(P){
   addEventListener("resize",()=>ov?camOverview():go(ci));
   world.style.transition="none";go(0);requestAnimationFrame(()=>requestAnimationFrame(()=>world.style.transition=""));
 }
-
-
+ 
+ 
 /* ================= 啟動 ================= */
 fillIcons();
 const h=location.hash;
@@ -1230,3 +1230,4 @@ else{drawWorld();renderMinis();Deck(Presenter())}
 </script>
 </body>
 </html>
+ 
