@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="好難GO">
-<title>這裡好難GO！</title>
+<title>這裡好難GO！示範版APP介面</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23d9653f'/%3E%3Cpath d='M30 70 L50 28 L70 70' stroke='%23fff' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='62' r='6' fill='%23f0b429'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23d9653f'/%3E%3Cpath d='M30 70 L50 28 L70 70' stroke='%23fff' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='62' r='6' fill='%23f0b429'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,17 +16,18 @@
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--bg:#fbf6ec;--card:#fffdf8;--ink:#2e2a25;--soft:#857c6e;--pri:#d9653f;--priSoft:#fde3d6;--acc:#f0b429;--accSoft:#fdecc4;--ok:#3fa66b;--okSoft:#e4f0e6;--bad:#e0523f;--badSoft:#fbe1dc;--blue:#3b6fd1;--blueSoft:#e3ebfb;--line:1px solid #eee5d3;--r:16px;--sh:0 2px 8px rgba(80,60,30,.07);--head:"LXGW WenKai TC","Microsoft JhengHei",sans-serif;--land:#f3ecdd;--block:#ebe1cc}
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--bg:#fbf6ec;--card:#fffdf8;--ink:#2e2a25;--soft:#857c6e;--pri:#d9653f;--priSoft:#fde3d6;--acc:#f0b429;--accSoft:#fdecc4;--ok:#3fa66b;--okSoft:#e4f0e6;--bad:#e0523f;--badSoft:#fbe1dc;--blue:#3b6fd1;--blueSoft:#e3ebfb;--line:1px solid #eee5d3;--r:16px;--sh:0 2px 8px rgba(80,60,30,.07);--head:"LXGW WenKai TC","Microsoft JhengHei",sans-serif;--land:#f3ecdd;--block:#ebe1cc}
 html,body{height:100%}
 body{background:#eceae4;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink);overscroll-behavior:none}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:none;background:none}
 .top{display:flex;align-items:center;gap:12px;padding:14px 24px}
 .top h1{font-family:var(--head);font-size:22px}
+.top .dev{font-size:12px;color:var(--soft);font-weight:700;background:#fff;border:1px solid #ddd6c8;border-radius:999px;padding:3px 10px}
 .top .sp{flex:1}
 .top button{font-size:13px;padding:7px 12px;border-radius:999px;background:#fff;border:1px solid #ddd6c8;font-weight:700}
 .stage{display:flex;justify-content:center;align-items:flex-start;gap:28px;padding:4px 24px 40px}
-
+ 
 /* 操作說明 */
 .help{width:330px;flex:none;background:#fff;border-radius:18px;border:1px solid #e0dbd0;padding:18px;display:flex;flex-direction:column;gap:12px;position:sticky;top:12px}
 .help .code{display:inline-block;font-size:12px;font-weight:900;padding:2px 8px;border-radius:6px;background:var(--priSoft);color:var(--pri)}
@@ -37,32 +38,31 @@ button{cursor:pointer;border:none;background:none}
 .help .box{background:#faf7f0;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.7}
 .help .from{border-left:4px solid var(--blue)}
 .help .x{display:none;position:absolute;right:14px;top:12px;font-size:22px;color:var(--soft)}
-
+ 
 /* 手機外框 */
-.phone{width:390px;height:820px;border-radius:46px;border:10px solid #1f1f1f;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18);flex:none}
-.status{position:absolute;top:0;left:0;right:0;height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:13px;font-weight:700;z-index:25;background:transparent;pointer-events:none}
+/* iPhone 17 Pro：402 × 874 pt，安全區上 62、下 34 */
+.phone{--sat:62px;--sab:34px;width:402px;height:874px;box-sizing:content-box;border-radius:68px;border:12px solid #1c1c1e;outline:2px solid #8c8a86;outline-offset:-1px;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 0 0 1px #3a3a3c inset,0 24px 50px rgba(0,0,0,.22);flex:none;transform-origin:top center}
+.phone::after{content:"";position:absolute;left:50%;bottom:8px;width:136px;height:5px;margin-left:-68px;border-radius:3px;background:#1c1c1e;z-index:90;pointer-events:none}
+.island{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000;z-index:95;pointer-events:none}
+.status{position:absolute;top:0;left:0;right:0;height:54px;display:flex;justify-content:space-between;align-items:center;padding:4px 34px 0 46px;font-size:13px;font-weight:700;z-index:25;background:transparent;pointer-events:none}
 .app{position:absolute;inset:0}
-.screen{position:absolute;top:34px;left:0;right:0;bottom:74px;display:none;flex-direction:column;overflow:hidden}
+.screen{position:absolute;top:var(--sat);left:0;right:0;bottom:calc(74px + var(--sab));display:none;flex-direction:column;overflow:hidden}
 .screen.on{display:flex;animation:fade .22s ease}
 .screen.full{bottom:0}
 .screen.mapscr{top:0}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .scroll{flex:1;overflow:auto;padding:8px 16px 24px;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch}
 .scroll::-webkit-scrollbar{display:none}
-
+ 
 @media (max-width:860px){
   body{background:var(--bg)}
   .top{display:none}.stage{padding:0;gap:0;display:block}
   .help{display:none;position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;z-index:80;border-radius:20px 20px 0 0;max-height:72vh;overflow:auto;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
   .help.show{display:flex}.help .x{display:block}
-  .phone{width:100vw;height:100vh;height:100dvh;border:none;border-radius:0;box-shadow:none;margin:0}
-  .status{display:none}
-  .screen{top:env(safe-area-inset-top,0px)}
-  .screen.mapscr{top:0}
-  .nav{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));height:calc(74px + env(safe-area-inset-bottom,0px))!important}
-  .screen{bottom:calc(74px + env(safe-area-inset-bottom,0px))}.screen.full{bottom:0}
+  .phone{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);width:100vw;height:100vh;height:100dvh;border:none;outline:none;border-radius:0;box-shadow:none;margin:0;transform:none!important}
+  .phone::after,.island,.status{display:none}
 }
-
+ 
 /* 共用元件 */
 .ttl{font-family:var(--head);font-size:22px;font-weight:700}
 .sub{font-size:12px;color:var(--soft)}
@@ -108,9 +108,9 @@ button{cursor:pointer;border:none;background:none}
 .field input,.field select{padding:10px 12px;border-radius:12px;border:var(--line);background:#fff;font-weight:400;font-size:14px}
 .note{font-size:12px;color:var(--soft);line-height:1.6}
 .warnbox{background:var(--accSoft);color:#6b4a00;border-radius:12px;padding:9px 12px;font-size:12px;line-height:1.6}
-
+ 
 /* 底部導覽 */
-.nav{position:absolute;left:0;right:0;bottom:0;height:74px;background:var(--card);border-top:var(--line);display:flex;justify-content:space-around;align-items:center;z-index:20;padding-bottom:6px}
+.nav{position:absolute;left:0;right:0;bottom:0;height:calc(74px + var(--sab));padding-bottom:calc(6px + var(--sab))!important;background:var(--card);border-top:var(--line);display:flex;justify-content:space-around;align-items:center;z-index:20;padding-bottom:6px}
 .nav.hide{display:none}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--soft);font-weight:700;width:60px;position:relative}
 .nav svg{width:22px;height:22px}
@@ -118,7 +118,7 @@ button{cursor:pointer;border:none;background:none}
 .nav .fab{width:62px;height:62px;border-radius:21px;background:var(--pri);margin-top:-30px;color:#fff;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.2);border:4px solid var(--bg)}
 .nav .fab.walking{background:var(--ok)}
 .nav .dot{position:absolute;top:-2px;right:12px;width:8px;height:8px;border-radius:50%;background:var(--bad)}
-
+ 
 /* 開場 */
 .onb{flex:1;display:flex;flex-direction:column;padding:30px 22px 26px;gap:14px}
 .onb .hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
@@ -138,7 +138,7 @@ button{cursor:pointer;border:none;background:none}
 .mode .big svg{width:28px;height:28px}
 .mode.on{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri)}
 .mode.on .big{background:var(--pri);color:#fff}
-
+ 
 /* 地圖 */
 .mapbox{position:absolute;inset:0;overflow:hidden;background:var(--land);touch-action:none;cursor:grab}
 .tiles{position:absolute;inset:0;filter:sepia(.28) saturate(.75) brightness(1.04) contrast(.95)}
@@ -156,14 +156,14 @@ button{cursor:pointer;border:none;background:none}
 .nl{position:absolute;transform:translate(-50%,14px);font-size:11px;font-weight:700;background:rgba(255,253,248,.92);padding:1px 6px;border-radius:6px;white-space:nowrap;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .bmk{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--acc);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;pointer-events:auto;border:3px solid #fff;box-shadow:0 0 0 0 rgba(240,180,41,.6);animation:pulse 1.8s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(240,180,41,.6)}70%{box-shadow:0 0 0 14px rgba(240,180,41,0)}100%{box-shadow:0 0 0 0 rgba(240,180,41,0)}}
-.maptop{position:absolute;left:12px;right:12px;top:calc(40px + env(safe-area-inset-top,0px));z-index:4;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.maptop{position:absolute;left:12px;right:12px;top:calc(var(--sat) + 6px);z-index:4;display:flex;flex-direction:column;gap:8px;pointer-events:none}
 .maptop>*{pointer-events:auto}
-@media (max-width:860px){.maptop{top:calc(10px + env(safe-area-inset-top,0px))}}
+ 
 .hello{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:8px 10px;box-shadow:0 3px 12px rgba(0,0,0,.1)}
 .hello img{width:36px;height:36px;border-radius:50%}
 #clock{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 .modechips{display:flex;gap:6px;overflow-x:auto}.modechips::-webkit-scrollbar{display:none}
-.mapctl{position:absolute;right:12px;top:150px;z-index:4;display:flex;flex-direction:column;gap:6px}
+.mapctl{position:absolute;right:12px;top:calc(var(--sat) + 140px);z-index:4;display:flex;flex-direction:column;gap:6px}
 .mapctl button{width:38px;height:38px;border-radius:12px;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.12);font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center}
 .mapctl button svg{width:19px;height:19px}
 .mapctl button.on{background:var(--ink);color:#fff}
@@ -227,7 +227,7 @@ button{cursor:pointer;border:none;background:none}
 .thumbs div{position:relative}
 .thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px}
 .thumbs button{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;line-height:20px}
-
+ 
 /* 任務 */
 .carousel{position:relative;height:132px;border-radius:18px;overflow:hidden;flex:none}
 .slide{position:absolute;inset:0;padding:14px 16px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;opacity:0;transition:opacity .5s;cursor:pointer;pointer-events:none}
@@ -253,7 +253,7 @@ button{cursor:pointer;border:none;background:none}
 .bingo button.line{box-shadow:0 0 0 3px var(--acc)}
 .mrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:var(--line);font-size:13px}
 .mrow:last-child{border:none}
-
+ 
 /* 同行 */
 .avg{display:flex}
 .avg img,.avg span{width:32px;height:32px;border-radius:50%;border:2px solid var(--card);margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff}
@@ -265,7 +265,7 @@ button{cursor:pointer;border:none;background:none}
 .msg small{display:block;font-size:10px;opacity:.7;margin-bottom:2px}
 .chatin{display:flex;gap:8px}
 .chatin input{flex:1;padding:10px 12px;border-radius:12px;border:var(--line);background:#fff}
-
+ 
 /* 我的 */
 .prof{display:flex;align-items:center;gap:12px}
 .prof img{width:64px;height:64px;border-radius:50%;border:3px solid var(--card);box-shadow:var(--sh)}
@@ -291,11 +291,11 @@ button{cursor:pointer;border:none;background:none}
 .blur svg{width:100%;height:100%}
 .log{font-size:12px;color:var(--soft);padding:5px 0;border-bottom:var(--line)}
 .log:last-child{border:none}
-
+ 
 /* 彈窗 */
 .modal{position:absolute;inset:0;z-index:40;background:rgba(30,25,20,.4);display:none;align-items:flex-end}
 .modal.on{display:flex}
-.modal .box{width:100%;background:var(--card);border-radius:24px 24px 0 0;padding:12px 18px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;animation:up .25s ease;max-height:88%;overflow:auto}
+.modal .box{width:100%;background:var(--card);border-radius:24px 24px 0 0;padding:12px 18px calc(22px + var(--sab));display:flex;flex-direction:column;gap:12px;animation:up .25s ease;max-height:88%;overflow:auto}
 .modal .grab{width:40px;height:5px;border-radius:3px;background:#d6d2c8;margin:0 auto}
 @keyframes up{from{transform:translateY(100%)}}
 .celebrate{position:absolute;inset:0;z-index:45;background:rgba(30,25,20,.55);display:none;align-items:center;justify-content:center;padding:24px}
@@ -306,29 +306,44 @@ button{cursor:pointer;border:none;background:none}
 .cbox .medal svg{width:44px;height:44px}
 .conf{position:absolute;width:8px;height:12px;top:-12px;animation:fall 1.6s linear forwards}
 @keyframes fall{to{transform:translateY(440px) rotate(540deg)}}
-.toast{position:absolute;left:50%;top:calc(150px + env(safe-area-inset-top,0px));transform:translate(-50%,-14px);background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:14px;z-index:60;opacity:0;transition:.25s;pointer-events:none;max-width:88%;text-align:center;line-height:1.5}
+.toast{position:absolute;left:50%;top:calc(140px + var(--sat));transform:translate(-50%,-14px);background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:14px;z-index:60;opacity:0;transition:.25s;pointer-events:none;max-width:88%;text-align:center;line-height:1.5}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .embed .helpFab,.embed #help{display:none!important}
+.howto{display:flex;flex-direction:column;gap:8px;text-align:left}
+.howto ol{padding-left:20px;font-size:13.5px;line-height:1.65;display:flex;flex-direction:column;gap:4px}
+.howto ol li::marker{font-weight:900;color:var(--pri)}
+.qmark{display:inline-flex;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;align-items:center;justify-content:center;vertical-align:1px}
+.tour{position:absolute;inset:0;z-index:85;display:none}
+.tour.on{display:block}
+.tour .spot{position:absolute;border-radius:16px;box-shadow:0 0 0 3px #fff,0 0 0 2000px rgba(30,24,20,.62);transition:all .3s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tour .tip{position:absolute;left:14px;right:14px;background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:6px;transition:top .3s}
+.tour .tip b{font-size:16px;font-family:var(--head)}
+.tour .tip p{font-size:13.5px;line-height:1.65;color:#5d564c}
+.tour .tip .row{gap:8px;margin-top:4px}
+.helpFab.onbq{top:calc(var(--sat) + 10px)!important}
+.helpFab.low{top:auto!important;bottom:calc(88px + var(--sab))}
 .helpFab{position:absolute;right:12px;z-index:30;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;font-size:16px;display:none;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.25)}
-@media (max-width:860px){.helpFab{display:flex;top:calc(140px + env(safe-area-inset-top,0px));right:13px}.mapctl{top:calc(186px + env(safe-area-inset-top,0px))}#zin,#zout{display:none}}
+@media (max-width:860px){.helpFab{display:flex;top:calc(134px + var(--sat));right:13px}.mapctl{top:calc(180px + var(--sat))}}
+#zin,#zout{display:none}
 .hidden{display:none!important}
 </style>
 </head>
 <body>
-
+ 
 <div class="top">
-  <h1>這裡好難GO！示範版APP</h1><span class="sp"></span>
+  <h1>這裡好難GO！示範版APP介面</h1><span class="dev">依 iPhone 17 Pro 尺寸（402 × 874）</span><span class="sp"></span>
   <button id="resetTop">重設示範資料</button>
 </div>
-
+ 
 <div class="stage">
 <div class="phone" id="phone">
-  <div class="status"><span>9:41</span><span>5G　100%</span></div>
+  <div class="island"></div>
+  <div class="status"><span style="font-size:16px;font-weight:700">9:41</span><span style="display:flex;gap:6px;align-items:center"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5l2.3-2.6a3.3 3.3 0 0 0-4.6 0zM3.6 6.8a6.3 6.3 0 0 1 8.8 0l1.5-1.6a8.5 8.5 0 0 0-11.8 0zM.6 3.6a10.6 10.6 0 0 1 14.8 0L16 3A11.6 11.6 0 0 0 0 3z" fill="currentColor"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4a2 2 0 0 0 0-4z" fill="currentColor" opacity=".4"/></svg></span></div>
   <div class="app">
-
+ 
   <!-- 開場 -->
   <section class="screen full" data-s="onb"><div class="onb" id="onb"></div></section>
-
+ 
   <!-- 地圖 -->
   <section class="screen mapscr" data-s="map">
     <div class="mapbox" id="mapbox"><div class="tiles" id="tiles"></div><svg class="ov" id="ov"></svg><div class="mks" id="mks"></div></div>
@@ -341,7 +356,7 @@ button{cursor:pointer;border:none;background:none}
     <div class="attr" id="attr">© OpenStreetMap 貢獻者</div>
     <div class="sheet" id="sheet"><div class="handle" id="grab" aria-label="拖曳調整面板"><div class="grab"></div></div><div class="body" id="sheetBody"></div></div>
   </section>
-
+ 
   <!-- 任務 -->
   <section class="screen" data-s="tasks"><div class="scroll" id="tasks"></div></section>
   <!-- 商家任務內頁 -->
@@ -352,25 +367,26 @@ button{cursor:pointer;border:none;background:none}
   <section class="screen" data-s="me"><div class="scroll" id="me"></div></section>
   <!-- 隱私 -->
   <section class="screen" data-s="privacy"><div class="scroll" id="privacy"></div></section>
-
+ 
   <nav class="nav" id="nav"></nav>
   <button class="helpFab" id="helpFab" aria-label="操作說明">?</button>
   <div class="modal" id="modal"><div class="box" id="mbox"></div></div>
   <div class="celebrate" id="cele"><div class="cbox" id="cbox"></div></div>
   <div class="toast" id="toast"></div>
+  <div class="tour" id="tour"><div class="spot" id="tourSpot"></div><div class="tip" id="tourTip"></div></div>
   <input type="file" id="photoIn" accept="image/*" capture="environment" hidden>
   </div>
 </div>
-
+ 
 <aside class="help" id="help"></aside>
 </div>
-
+ 
 <script>
 (function(){
 "use strict";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-
+ 
 /* ================= 圖示（不用 emoji） ================= */
 const ICON={
   map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',
@@ -418,7 +434,7 @@ const ICON={
 };
 const ic=(k,a="")=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${a}>${ICON[k]||""}</svg>`;
 function paint(r=document){r.querySelectorAll("[data-i]").forEach(e=>{e.innerHTML=ic(e.dataset.i)})}
-
+ 
 /* ================= 真實地點與路段（組員草稿） ================= */
 const NODES={
  p1:{n:"北教大",i:"school",lat:25.0231766,lon:121.5457687,full:"國立臺北教育大學"},
@@ -486,7 +502,7 @@ const MCHK=[["greet","店員有主動問候"],["order","點餐流程清楚順暢
 const BING=["找到試用品區","看到促銷標示","找到自有品牌商品","看到寬敞好走的走道","找到結帳櫃台","看到會員活動海報","找到保養品區","找到服務鈴或詢問台","拍到一個貨架標價"];
 const BLINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 const TAGS=["階梯落差","坡度過陡","無斜坡","機車占用","施工阻礙","友善電梯"];
-
+ 
 /* 大頭貼（組員草稿的 5 款插畫） */
 const AVS=[["小探險家","#2563eb","#ffd9b0","#ffd23f"],["咖啡巡禮員","#ffd23f","#f2b98a","#8b5a2b"],["公園隊長","#ffe58a","#d99a6c","#2563eb"],["街角偵探","#1e3a8a","#ffe0c4","#6b7280"],["散步達人","#7db4ff","#c68642","#ff8a4c"]];
 const AVX=['<ellipse cx="50" cy="36" rx="35" ry="7" fill="#c98b2b"/><path d="M30 36 Q50 6 70 36Z" fill="#e0a43c"/><rect x="30" y="31" width="40" height="5" fill="#7a4b12"/>',
@@ -495,9 +511,10 @@ const AVX=['<ellipse cx="50" cy="36" rx="35" ry="7" fill="#c98b2b"/><path d="M30
  '<path d="M28 39 Q50 13 72 39Z" fill="#9ca3af"/><rect x="25" y="38" width="50" height="5" rx="2" fill="#6b7280"/><circle cx="74" cy="72" r="9" fill="rgba(255,255,255,.55)" stroke="#ffc928" stroke-width="3"/><path d="M80 79l9 9" stroke="#ffc928" stroke-width="4" stroke-linecap="round"/>',
  '<path d="M26 52 Q26 22 50 22 Q74 22 74 52" fill="none" stroke="#2563eb" stroke-width="5"/><rect x="21" y="46" width="9" height="17" rx="4" fill="#ffc928"/><rect x="70" y="46" width="9" height="17" rx="4" fill="#ffc928"/>'];
 function avUrl(i){const a=AVS[i]||AVS[0];return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="'+a[1]+'"/><path d="M10 100 Q50 62 90 100Z" fill="'+a[3]+'"/><circle cx="50" cy="52" r="25" fill="'+a[2]+'"/><circle cx="41" cy="53" r="3" fill="#222"/><circle cx="59" cy="53" r="3" fill="#222"/><path d="M41 62 Q50 70 59 62" stroke="#222" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="35" cy="61" r="4" fill="#ff9aa2" opacity=".6"/><circle cx="65" cy="61" r="4" fill="#ff9aa2" opacity=".6"/>'+AVX[i]+'</svg>');}
-
+ 
 /* ================= 狀態 ================= */
-const KEY="hardgo-merged-v1";
+// 簡報嵌入用另一份存檔，避免和同一台電腦開的 APP 互相蓋掉暱稱與進度
+const KEY="hardgo-merged-v1"+(new URLSearchParams(location.search).get("embed")==="1"?"-embed":"");
 let seed=7;const rnd01=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 function fresh(){
@@ -575,7 +592,7 @@ const fmtM=m=>m>=1000?(m/1000).toFixed(2)+" 公里":Math.round(m)+" 公尺";
 const ago=h=>{const a=S.hour-h;return a<1?"剛剛":a>=150?"很久以前":a+" 小時前"};
 const myName=()=>S.settings.name==="anon"?"匿名探路人":(S.nick&&S.nick.trim()?S.nick.trim():AVS[S.avatar][0]);
 function gmap(a,b){const A=NODES[a],B=NODES[b];return `https://www.google.com/maps/dir/?api=1${A?`&origin=${A.lat},${A.lon}`:""}&destination=${B.lat},${B.lon}&travelmode=${MP[S.mode].gm}`}// 起點是「我的位置」時不帶 origin，Google 會用手機目前位置
-
+ 
 /* 路線規劃（組員草稿的演算法） */
 function plan(from,to,mode,ban){
   if(from==="me")from=S.me?nearestNode(S.me):"p1";
@@ -596,7 +613,7 @@ function plan(from,to,mode,ban){
   let okc=0,len=0,secs=0,narrow=0;edges.forEach(k=>{if(stat(k,b)==="ok")okc++;len+=edgeLen(k,mode);secs+=eSecs(k,mode);if(S.edges[k].shown==="狹窄可通過")narrow++});
   return {path,edges,conf:Math.round(okc/edges.length*100),len,secs,narrow};
 }
-
+ 
 function nearestNode(p){let best=null,bd=1e12;Object.keys(NODES).forEach(k=>{const d=hav([p.lat,p.lon],[NODES[k].lat,NODES[k].lon]);if(d<bd){bd=d;best=k}});return best}
 let meLeg=null,meLegKey="";
 async function updateMeLeg(){if(!S.me||S.route.from!=="me")return;const n=nearestNode(S.me),key=S.me.lat.toFixed(5)+","+S.me.lon.toFixed(5)+">"+n;if(key===meLegKey)return;meLegKey=key;
@@ -612,7 +629,7 @@ function locate(auto){
     meLegKey="";updateMeLeg();if(far<=3000)fit([[S.me.lat,S.me.lon],[NODES[S.route.to].lat,NODES[S.route.to].lon]]);else rerender()},
    err=>toast(err.code===1?"沒有取得定位權限，可以到瀏覽器設定開啟":"定位失敗，請稍後再試"),{enableHighAccuracy:true,timeout:10000,maximumAge:30000});
 }
-
+ 
 /* ================= 介面骨架 ================= */
 let cur="map",prevScr="map",sheetState="mid";
 const NAV=[["map","map","地圖"],["tasks","quest","任務"],["walk","compass","探路"],["party","group","同行"],["me","user","我的"]];
@@ -626,6 +643,7 @@ function go(k){
   if(k!==cur&&!["mission","privacy"].includes(cur))prevScr=cur;
   cur=k;
   $$(".screen").forEach(s=>s.classList.toggle("on",s.dataset.s===k));
+  $("#helpFab").classList.toggle("low",k!=="map"&&k!=="onb");$("#helpFab").classList.toggle("onbq",k==="onb");$("#toast").classList.toggle("on",false);
   $("#nav").classList.toggle("hide",k==="onb");
   closeModal();
   ({onb:drawOnb,map:drawMapScreen,tasks:drawTasks,mission:drawMission,party:drawParty,me:drawMe,privacy:drawPrivacy})[k]();
@@ -640,27 +658,35 @@ $("#modal").addEventListener("click",e=>{if(e.target.id==="modal"||e.target.clos
 function bumpPts(){$$(".pts").forEach(e=>e.textContent=S.pts);$$(".pill").forEach(p=>{p.classList.remove("bump");void p.offsetWidth;p.classList.add("bump")})}
 function vib(){try{navigator.vibrate&&navigator.vibrate(18)}catch(e){}}
 document.addEventListener("click",e=>{if(e.target.closest("button"))vib()},true);
-
+ 
 /* ================= 開場（大頭貼＋移動方式） ================= */
-let onbStep=0;
+let onbStep=0;const EMBED_=new URLSearchParams(location.search).get("embed")==="1";
 function drawOnb(){
   const O=$("#onb");
   const dots=`<div class="dots">${[0,1,2].map(i=>`<i class="${i===onbStep?"on":""}"></i>`).join("")}</div>`;
-  if(onbStep===0)O.innerHTML=`<div class="hero"><div class="mark"><svg viewBox="0 0 100 100"><path d="M26 74 L50 24 L74 74" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="64" r="7" fill="#f0b429"/></svg></div><h1>這裡好難GO！</h1><p style="font-size:15px;color:var(--soft);line-height:1.7">找得到、走得過的路，一起探出來。<br>示範區：北教大到大安森林公園</p></div>${dots}<button class="btn" id="o1">開始</button>`;
+  if(onbStep===0)O.innerHTML=`<div class="hero"><div class="mark"><svg viewBox="0 0 100 100"><path d="M26 74 L50 24 L74 74" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="64" r="7" fill="#f0b429"/></svg></div><h1>這裡好難GO！</h1><p style="font-size:15px;color:var(--soft);line-height:1.7">找得到、走得過的路，一起探出來。<br>示範區：北教大到大安森林公園</p></div>
+    <div class="card howto"><b style="font-size:15px">3 分鐘試玩，這樣玩</b><ol>
+      <li><b>選身分和移動方式</b>：步行、輪行、推車、自行車，路線會跟著變。</li>
+      <li><b>看地圖挑路線</b>：下方面板選起點終點，看要走幾分鐘、資料新不新。</li>
+      <li><b>按中間的「探路」出發</b>：每走一段，點「暢通／狹窄／過不去」回報，就拿點數。</li>
+      <li><b>到「任務」玩一個</b>：主題路線、商家任務、企業懸賞。</li>
+      <li><b>到「我的」產生分享卡</b>，看你幫了多少人。</li></ol>
+      <p class="sub">看不懂哪一頁，就按畫面上的 <b class="qmark">?</b>。路況是模擬資料，不會讀取或上傳你的位置，除非你自己按定位。</p></div>
+    ${dots}<button class="btn" id="o1">開始</button>`;
   if(onbStep===1)O.innerHTML=`<div><div class="ttl">挑一個大頭貼身分</div><p class="sub" style="margin-top:4px">五款都是內建插畫，不用上傳照片，之後可以在「我的」更換。</p></div>
     <div class="avs" id="oav">${AVS.map((a,i)=>`<button class="av ${S.avatar===i?"on":""}" data-a="${i}"><img alt="" src="${avUrl(i)}">${a[0]}</button>`).join("")}</div>
-    <label class="field">暱稱（選填，最多 12 字）<input id="onick" maxlength="12" placeholder="${esc(AVS[S.avatar][0])}" value="${esc(S.nick)}"></label>
+    <label class="field">暱稱（選填，最多 12 字）<input id="onick" maxlength="12" placeholder="例如：小翔" value="${esc(S.nick)}"></label><p class="sub" style="margin-top:-4px">其他玩家會看到：<b id="nkPrev" style="color:var(--pri)">${esc(myName())}</b>（不填就用身分名稱）</p>
     <span style="flex:1"></span>${dots}<button class="btn" id="o1">下一步</button>`;
   if(onbStep===2)O.innerHTML=`<div><div class="ttl">你今天怎麼移動？</div><p class="sub" style="margin-top:4px">這不是身分，只是這一趟的條件。路線和路況顏色會依它計算，隨時可以換，不會公開。</p></div>
     <div class="modes" id="omode">${Object.keys(MODES).map(k=>`<button class="mode ${S.mode===k?"on":""}" data-m="${k}"><div class="big">${ic(MODES[k][1])}</div><div><b style="font-size:16px">${MODES[k][0]}</b><div class="sub">${MODES[k][2]}</div></div></button>`).join("")}</div>
     <div class="card row"><div class="ic g">${ic("star")}</div><p class="sub" style="font-size:13px">每一種移動方式的判斷，都會變成別人的路線參考。你就是這張地圖的專家。</p></div>
     <span style="flex:1"></span>${dots}<button class="btn" id="o1">開始探路</button>`;
   $$("#oav [data-a]").forEach(b=>b.onclick=()=>{S.avatar=+b.dataset.a;drawOnb()});
-  const on=$("#onick");if(on)on.oninput=e=>{S.nick=e.target.value.slice(0,12)};
+  const on=$("#onick");if(on){const sync=()=>{S.nick=on.value.slice(0,12);const pv=$("#nkPrev");if(pv)pv.textContent=myName()};on.oninput=sync;on.addEventListener("compositionend",sync);on.addEventListener("change",sync)}
   $$("#omode [data-m]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;drawOnb()});
-  $("#o1").onclick=()=>{if(onbStep<2){onbStep++;drawOnb();drawHelp()}else{S.onb=1;save();go("map");setTimeout(fitAll,30);toast(`以「${MODES[S.mode][0]}」的條件顯示路況`)}};
+  $("#o1").onclick=()=>{const nk=$("#onick");if(nk)S.nick=nk.value.trim().slice(0,12);if(onbStep<2){onbStep++;drawOnb();drawHelp()}else{S.onb=1;save();go("map");setTimeout(fitAll,30);if(!S.tut.tour&&!EMBED_&&!/notour/.test(location.search))setTimeout(startTour,500);else toast(`以「${MODES[S.mode][0]}」的條件顯示路況`)}};
 }
-
+ 
 /* ================= 地圖引擎（組員草稿，改成 App 內） ================= */
 const TS=256,LAYERS={osm:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",sat:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"};
 const box=$("#mapbox"),tilesEl=$("#tiles"),ov=$("#ov"),mks=$("#mks");
@@ -758,14 +784,14 @@ box.addEventListener("pointermove",e=>{
   if(!ptrs[e.pointerId])return;ptrs[e.pointerId]={x:e.clientX,y:e.clientY};const ids=Object.keys(ptrs);
   if(downAt&&Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)>6){if(!moved){moved=true;try{box.setPointerCapture(e.pointerId)}catch(x){}}}
   if(ids.length===2&&pinch){const a=ptrs[ids[0]],b=ptrs[ids[1]],d=Math.hypot(a.x-b.x,a.y-b.y),r=d/pinch.d,rc=box.getBoundingClientRect();
-    if(r>1.25||r<.8){zoomAt(r>1?1:-1,(a.x+b.x)/2-rc.left,(a.y+b.y)/2-rc.top);pinch.d=d}return}
-  if(drag&&moved){panX+=e.clientX-drag.x;panY+=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};
+    if(r>1.25||r<.8){zoomAt(r>1?1:-1,((a.x+b.x)/2-rc.left)/PS,((a.y+b.y)/2-rc.top)/PS);pinch.d=d}return}
+  if(drag&&moved){panX+=(e.clientX-drag.x)/PS;panY+=(e.clientY-drag.y)/PS;drag={x:e.clientX,y:e.clientY};
     if(Math.abs(panX)>200||Math.abs(panY)>200)commitPan();else if(!panRaf)panRaf=requestAnimationFrame(()=>{panRaf=0;const t=`translate3d(${panX}px,${panY}px,0)`;tilesEl.style.transform=ov.style.transform=mks.style.transform=t})}
   else if(drag)drag={x:drag.x,y:drag.y};
 });
 function up(e){delete ptrs[e.pointerId];commitPan();if(Object.keys(ptrs).length<2)pinch=null;if(!Object.keys(ptrs).length){drag=null;setTimeout(()=>moved=false,0)}}
 box.addEventListener("pointerup",up);box.addEventListener("pointercancel",up);
-let wl=0;box.addEventListener("wheel",e=>{e.preventDefault();const t=Date.now();if(t-wl<220)return;wl=t;const rc=box.getBoundingClientRect();zoomAt(e.deltaY<0?1:-1,e.clientX-rc.left,e.clientY-rc.top)},{passive:false});
+let wl=0;box.addEventListener("wheel",e=>{e.preventDefault();const t=Date.now();if(t-wl<220)return;wl=t;const rc=box.getBoundingClientRect();zoomAt(e.deltaY<0?1:-1,(e.clientX-rc.left)/PS,(e.clientY-rc.top)/PS)},{passive:false});
 $("#zin").onclick=()=>zoomAt(1,W/2,H/2);$("#zout").onclick=()=>zoomAt(-1,W/2,H/2);$("#fitBtn").onclick=fitAll;
 $("#satBtn").onclick=()=>{layer=layer==="osm"?"sat":"osm";$("#satBtn").classList.toggle("on",layer==="sat");tilesEl.classList.toggle("sat",layer==="sat");$("#attr").textContent=layer==="osm"?"© OpenStreetMap 貢獻者":"影像 © Esri";Object.keys(tileMap).forEach(k=>tileMap[k].remove());tileMap={};drawMap()};
 $("#locBtn").onclick=()=>locate();
@@ -784,7 +810,7 @@ $("#clock").onclick=()=>{const c=cal();modal(`<b style="font-size:17px;font-fami
   $("#dNext").onclick=()=>{closeModal();advance(24);save();rerender();toast("時間快轉一天：路況資料變舊了，有些路段需要重新驗證")}};
 $("#clock").setAttribute("role","button");$("#clock").title="調整示範時間";
 window.addEventListener("resize",()=>{if(cur==="map")drawMap()});
-
+ 
 /* ================= 地圖畫面與底部面板 ================= */
 function drawMapScreen(){
   const c=cal();
@@ -812,7 +838,7 @@ function setSheet(st,quiet){sheetState=st;const H=sheetHeights(),h=H[st];sheetTo
 (function(){
   const sh=$("#sheet"),hd=$("#grab");let y0=null,h0=0,movedS=false,raf=0,lastH=0;
   const start=e=>{y0=e.clientY;h0=sheetH;movedS=false;sh.classList.add("dragging");try{e.target.setPointerCapture(e.pointerId)}catch(x){}};
-  const move=e=>{if(y0===null)return;const dy=e.clientY-y0;if(Math.abs(dy)>4)movedS=true;const H=sheetHeights();const h=Math.max(H.min,Math.min(H.full,h0-dy));if(!raf)raf=requestAnimationFrame(()=>{raf=0;sheetTo(h)});lastH=h};
+  const move=e=>{if(y0===null)return;const dy=(e.clientY-y0)/PS;if(Math.abs(dy)>4)movedS=true;const H=sheetHeights();const h=Math.max(H.min,Math.min(H.full,h0-dy));if(!raf)raf=requestAnimationFrame(()=>{raf=0;sheetTo(h)});lastH=h};
   const end=e=>{if(y0===null)return;sh.classList.remove("dragging");if(raf){cancelAnimationFrame(raf);raf=0}const H=sheetHeights(),h=movedS?lastH:sheetH;
     let st;if(!movedS)st=sheetState==="min"?"mid":"min";else{const v=e.clientY-y0;st=Object.keys(H).sort((a,b)=>Math.abs(H[a]-h)-Math.abs(H[b]-h))[0];if(Math.abs(v)>40&&st===sheetState)st=v<0?(sheetState==="min"?"mid":"full"):(sheetState==="full"?"mid":"min")}
     y0=null;setSheet(st)};
@@ -899,7 +925,7 @@ function nodeTap(k){
   setSheet("mid");rerender();toast(`目的地：${NODES[k].n}`);
 }
 function focusLeg(){const w=S.walk;if(!w)return;const lg=w.legs[w.idx];focusNodes([lg.from,lg.to])}
-
+ 
 /* 照片（只存在本頁記憶體，不上傳） */
 const PHOTOS={};let camKey=null;
 function thumbs(k){const a=PHOTOS[k]||[];return a.length?`<div class="thumbs">${a.map((u,i)=>`<div><img alt="回報照片" src="${u}"><button data-del="${k}|${i}" aria-label="刪除">×</button></div>`).join("")}</div>`:""}
@@ -910,7 +936,7 @@ $("#photoIn").onchange=e=>{
     toast(`已加入照片（${a.length}/3），會附在這筆回報`);rerender()};
   im.src=u;
 };
-
+ 
 /* ================= 探路流程（組員草稿） ================= */
 function startWalk(stops,o){
   const legs=[];for(let i=0;i<stops.length-1;i++)legs.push({from:stops[i],to:stops[i+1],k:edgeId(stops[i],stops[i+1])});
@@ -944,6 +970,7 @@ function rate(r){
     addLog(`驗證 ${eName(lg.k)}：${SSHORT[r]}（+${pts}）`);S.tut.verify=true;
   }else{S.rejected++;S.pts+=5;w.earned+=5;msg="謝謝回報！你看到的跟最近的資料不同，已請下一位經過的人幫忙確認。先給 +5 參與點，確認後再補發";addLog(`待確認 ${eName(lg.k)}：你回報${SSHORT[r]}（+5）`)}
   if((PHOTOS[lg.k]||[]).length){addLog(`附 ${PHOTOS[lg.k].length} 張照片：${eName(lg.k)}`);delete PHOTOS[lg.k]}
+  (S.myEdges=S.myEdges||{})[lg.k]=1;
   if(w.theme)TH(w.theme).done[lg.k]=1;
   if(w.bounty||BOUNTY.stops.includes(lg.from)&&BOUNTY.stops.includes(lg.to))S.bounty.done[lg.k]=1;
   w.chat=w.party.map(id=>{const bd=BUDDIES.find(x=>x.id===id);return bd.n+"："+({"暢通":"這段很順，繼續走～","狹窄可通過":"有點窄，我們慢慢來。","施工阻斷":"過不去，繞路吧！"})[e.shown]});
@@ -976,7 +1003,7 @@ function celebrate(title,sub,pts,badge){
   $("#celeOk").onclick=()=>{$("#cele").classList.remove("on");go("map")};
   const cs=$("#celeShare");if(cs)cs.onclick=()=>{$("#cele").classList.remove("on");go("me");shareCard(badge)};
 }
-
+ 
 /* ================= 任務 ================= */
 const SLIDES=[["和平東路人行道大檢查","XX 企業懸賞・走完 3 段拿聯名徽章","linear-gradient(135deg,#3b6fd1,#5aa0d8)","bounty",true],["公園旁咖啡散步","主題路線・本月走完拿「咖啡探路者」","linear-gradient(135deg,#d9653f,#e89a3a)","cafe",false],["優鮮主義神秘客","商家任務・懸賞 NT$180","linear-gradient(135deg,#3fa66b,#88bf5a)","m2",false]];
 let slideI=0,slideT=null,ttab="theme";
@@ -1028,7 +1055,7 @@ function bountyCard(){
   modal(`<div class="row"><span class="logo" style="width:40px;height:40px;font-size:14px;border-radius:12px">XX</span><div class="sp"><b style="font-size:17px">${BOUNTY.t}</b><div class="sub">XX 企業懸賞・${d}/3 段</div></div><span class="rw">+${BOUNTY.pts}</span></div><p style="font-size:14px;line-height:1.7">${BOUNTY.desc}</p><button class="btn blue" id="bGo2">出發</button>`);
   $("#bGo2").onclick=()=>{closeModal();startWalk(BOUNTY.stops,{bounty:true})};
 }
-
+ 
 /* 商家任務內頁（組員草稿的三種玩法） */
 let curMission="m1",navShop=null,mapShop=null;
 const hasXY=sh=>sh.lat!==null&&sh.lon!==null;
@@ -1099,7 +1126,7 @@ function drawMission(){
     celebrate("商家任務完成！",`已領到「${d.coupon}」，放在「我的」票券裡`,0,bn);
   };
 }
-
+ 
 /* ================= 同行 ================= */
 let ptab="near";
 function allTeams(){
@@ -1164,7 +1191,7 @@ function openChat(id){
   chatOpen=id;draw();
 }
 let chatOpen=null;
-
+ 
 /* ================= 即時連線（跟互動簡報同一套：ntfy.sh 免費中繼＋同機分頁同步） ================= */
 const REMOTE_TEAMS={},TEAM_JOIN={},PEERS={};
 function me(){return {u:S.uid,n:myName(),av:S.avatar,m:S.settings.showMode==="on"?S.mode:null,showMode:S.settings.showMode==="on"}}
@@ -1205,7 +1232,7 @@ const net=(()=>{
   function send(d){if(!S.online)return;d={...d,id:S.uid+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),u:S.uid,at:Date.now()};seen.add(d.id);
     try{bc&&bc.postMessage(d)}catch(e){}
     fetch(RELAY+topic(),{method:"POST",body:JSON.stringify(d)}).catch(()=>{})}
-  function hello(){const w=S.walk&&!S.walk.min?S.walk:null;send({t:"hi",...me(),node:w?w.legs[w.idx].from:null,walking:!!w})}
+  function hello(){const w=S.walk&&!S.walk.min?S.walk:null;send({t:"hi",...me(),node:w?(w.legs[w.idx]?w.legs[w.idx].from:w.legs[w.legs.length-1].to):null,walking:!!w})}
   setInterval(()=>{if(S.online&&document.visibilityState!=="hidden")hello();const now=Date.now();let ch=false;Object.keys(PEERS).forEach(k=>{if(now-PEERS[k].seenAt>75000){delete PEERS[k];ch=true}});if(ch)refreshLive()},25000);
   window.addEventListener("pagehide",()=>{try{navigator.sendBeacon&&navigator.sendBeacon(RELAY+topic(),JSON.stringify({t:"bye",id:S.uid+"-bye"+Date.now(),u:S.uid,at:Date.now()}))}catch(e){}});
   return {connect,send,hello,status:()=>status,peerCount:()=>Object.keys(PEERS).length,topic,relay:RELAY};
@@ -1234,7 +1261,7 @@ function netModal(){
   $("#roomShare").onclick=copyInvite;
   $("#swOnline").onclick=()=>{S.online=!S.online;save();net.connect();netModal()};
 }
-
+ 
 /* ================= 我的 ================= */
 const BADGES=[["大安綠肺行者","park",0],["咖啡探路者","cafe",0],["公園一圈達人","route",0],["和平東路守護者","road",1],["第一次探路","compass",0],["試吃評審","cake",0],["神秘客","eye",0],["賓果達人","bag",0]];
 function drawMe(){
@@ -1269,21 +1296,90 @@ function drawMe(){
 function avatarModal(){
   modal(`<b style="font-size:17px">我的大頭貼身分</b><div class="avs" id="mav">${AVS.map((a,i)=>`<button class="av ${S.avatar===i?"on":""}" data-a="${i}"><img alt="" src="${avUrl(i)}">${a[0]}</button>`).join("")}</div><label class="field">暱稱（最多 12 字，留空就用身分名稱）<input id="mnick" maxlength="12" value="${esc(S.nick)}" placeholder="${esc(AVS[S.avatar][0])}"></label><button class="btn" id="avOk">完成</button>`);
   $$("#mav [data-a]").forEach(b=>b.onclick=()=>{S.avatar=+b.dataset.a;$$("#mav .av").forEach(x=>x.classList.toggle("on",x===b))});
-  $("#avOk").onclick=()=>{S.nick=$("#mnick").value.slice(0,12);save();closeModal();drawMe()};
+  $("#avOk").onclick=()=>{S.nick=$("#mnick").value.trim().slice(0,12);save();closeModal();drawMe();try{net.hello()}catch(e){}toast("已改成「"+myName()+"」")};
 }
 function shareText(t){return `我在《這裡好難GO！》${t?`拿到「${t}」，`:""}已幫大家驗證 ${S.legs} 段路。你的順手，是別人的順路。 #這裡好難GO`}
-function shareCard(badge){
+/* 分享卡：貼紙風「探路護照」，畫成 1080×1350 圖片（IG 貼文比例），可直接分享或存檔 */
+function helpEst(){const my=Object.keys(S.myEdges||{});return my.length?my.reduce((a,k)=>a+(S.edges[k].wheelN+S.edges[k].walkN+2)*6,0):S.legs*8}
+function rrect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+async function drawShareCanvas(title){
+  const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const BF='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',HF='"LXGW WenKai TC","Noto Sans TC",serif';
+  const INK="#3b2a1e",BROWN="#6e4b32",CREAM="#fffaf0",TAN="#e9cfa5",PRI="#d9653f",GOLD="#f0b429";
+  try{await Promise.all([document.fonts.load('900 60px "Noto Sans TC"',"探路護照本月成績0123"),document.fonts.load('700 60px "LXGW WenKai TC"',"這裡好難")])}catch(e){}
+  let sd=S.legs*13+S.pts;const rn=()=>{sd=(sd*16807+11)%2147483647;return sd/2147483647};
+  const hard=(fn,dx=12,dy=12)=>{x.save();x.translate(dx,dy);x.fillStyle=INK;fn();x.fill();x.restore()};
+  // 背景：奶茶色＋圓點＋彩紙
+  x.fillStyle=TAN;x.fillRect(0,0,W,H);x.fillStyle="rgba(110,75,50,.13)";
+  for(let i=0;i<24;i++)for(let j=0;j<30;j++){x.beginPath();x.arc(i*48+(j%2?24:0),j*48,4.5,0,7);x.fill()}
+  for(let k=0;k<36;k++){const px=rn()*W,py=rn()*H;if(px>80&&px<1000&&py>150&&py<1170)continue;x.save();x.translate(px,py);x.rotate(rn()*6.28);
+    x.fillStyle=[INK,PRI,CREAM,BROWN,GOLD][k%5];if(k%3===0)x.fillRect(-12,-4,24,8);else if(k%3===1){x.beginPath();x.arc(0,0,6,0,7);x.fill()}else{x.beginPath();for(let t=0;t<8;t++){const r=t%2?4:13,a=t*Math.PI/4;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill()}x.restore()}
+  // 主卡（微微歪、硬陰影、粗框）
+  x.save();x.translate(W/2,660);x.rotate(-0.03);
+  const CW=840,CH=900,cx0=-CW/2,cy0=-CH/2;
+  hard(()=>rrect(x,cx0,cy0,CW,CH,44),16,16);
+  rrect(x,cx0,cy0,CW,CH,44);x.fillStyle=CREAM;x.fill();
+  x.save();rrect(x,cx0,cy0,CW,CH,44);x.clip();x.fillStyle=BROWN;x.fillRect(cx0,cy0,CW,118);
+  x.strokeStyle="rgba(255,250,240,.35)";x.setLineDash([2,12]);x.lineWidth=5;x.beginPath();x.moveTo(cx0+30,cy0+118);x.lineTo(cx0+CW-30,cy0+118);x.stroke();x.setLineDash([]);x.restore();
+  rrect(x,cx0,cy0,CW,CH,44);x.strokeStyle=INK;x.lineWidth=8;x.stroke();
+  // 標題列
+  const compass=(px,py,r,col,bg)=>{x.beginPath();x.arc(px,py,r,0,7);x.fillStyle=bg;x.fill();x.lineWidth=r*.16;x.strokeStyle=col;x.stroke();x.beginPath();x.moveTo(px+r*.42,py-r*.42);x.lineTo(px-r*.12,py-r*.12);x.lineTo(px-r*.42,py+r*.42);x.lineTo(px+r*.12,py+r*.12);x.closePath();x.fillStyle=col;x.fill()};
+  compass(cx0+78,cy0+60,30,CREAM,"rgba(255,255,255,.08)");
+  x.fillStyle=CREAM;x.font=`900 50px ${BF}`;x.textBaseline="middle";x.fillText("探路護照",cx0+124,cy0+62);
+  x.textAlign="right";x.font=`900 30px ${BF}`;x.fillStyle="rgba(255,250,240,.75)";x.fillText("NO."+String(1000+S.legs*7+S.badges.length*31),cx0+CW-44,cy0+62);x.textAlign="left";
+  // 頭像＋對話框
+  const av=await loadImg(avUrl(S.avatar)),ax=cx0+150,ay=cy0+250;
+  x.beginPath();x.arc(ax+8,ay+8,96,0,7);x.fillStyle=INK;x.fill();
+  x.save();x.beginPath();x.arc(ax,ay,90,0,7);x.clip();if(av)x.drawImage(av,ax-90,ay-90,180,180);x.restore();
+  x.beginPath();x.arc(ax,ay,92,0,7);x.strokeStyle=INK;x.lineWidth=8;x.stroke();
+  const bx=cx0+272,by=cy0+176,bw=CW-272-40,bh=148;
+  hard(()=>rrect(x,bx,by,bw,bh,34),10,10);rrect(x,bx,by,bw,bh,34);x.fillStyle="#fff";x.fill();x.strokeStyle=INK;x.lineWidth=7;x.stroke();
+  x.beginPath();x.moveTo(bx+3,by+62);x.lineTo(bx-30,by+84);x.lineTo(bx+3,by+100);x.fillStyle="#fff";x.fill();x.beginPath();x.moveTo(bx,by+58);x.lineTo(bx-30,by+84);x.lineTo(bx,by+104);x.stroke();
+  x.fillStyle=INK;x.font=`900 54px ${BF}`;const nm=myName();x.fillText(nm.length>9?nm.slice(0,9)+"…":nm,bx+36,by+52);
+  x.fillStyle=BROWN;x.font=`700 32px ${BF}`;x.fillText("我幫大家把路探好啦！",bx+36,by+108);
+  // 成績橫幅
+  x.save();x.translate(0,cy0+470);x.rotate(.025);const fw=CW-90,fh=190;
+  hard(()=>rrect(x,-fw/2,-fh/2,fw,fh,30),12,12);rrect(x,-fw/2,-fh/2,fw,fh,30);x.fillStyle=BROWN;x.fill();x.strokeStyle=INK;x.lineWidth=7;x.stroke();
+  compass(-fw/2+100,0,52,CREAM,"rgba(255,255,255,.06)");
+  const tt=title.length>8?title.slice(0,8)+"…":title;x.fillStyle=CREAM;x.font=`900 ${tt.length>6?54:64}px ${BF}`;x.fillText(tt,-fw/2+186,-24);
+  x.font=`700 32px ${BF}`;x.fillStyle="rgba(255,250,240,.82)";x.fillText(`一起把路探出來・預估幫助 ${helpEst()} 人`,-fw/2+188,44);x.restore();
+  // 虛線小路＋圖示
+  const ry=cy0+640;x.setLineDash([3,18]);x.lineCap="round";x.lineWidth=8;x.strokeStyle=INK;x.beginPath();x.moveTo(cx0+110,ry);x.bezierCurveTo(cx0+300,ry+34,cx0+520,ry-34,cx0+CW-110,ry);x.stroke();x.setLineDash([]);
+  const pin=(px,py)=>{x.beginPath();x.moveTo(px,py+26);x.bezierCurveTo(px-30,py-4,px-24,py-34,px,py-34);x.bezierCurveTo(px+24,py-34,px+30,py-4,px,py+26);x.fillStyle=PRI;x.fill();x.strokeStyle=INK;x.lineWidth=5;x.stroke();x.beginPath();x.arc(px,py-10,9,0,7);x.fillStyle=CREAM;x.fill()};
+  const cup=(px,py)=>{rrect(x,px-24,py-22,40,44,8);x.fillStyle=CREAM;x.fill();x.strokeStyle=INK;x.lineWidth=5;x.stroke();x.beginPath();x.arc(px+18,py-2,10,-1.4,1.4);x.stroke();x.beginPath();x.moveTo(px-10,py-34);x.quadraticCurveTo(px-2,py-42,px-6,py-50);x.moveTo(px+4,py-34);x.quadraticCurveTo(px+12,py-42,px+8,py-50);x.stroke()};
+  const tree=(px,py)=>{x.beginPath();x.moveTo(px,py-40);x.lineTo(px+28,py+6);x.lineTo(px-28,py+6);x.closePath();x.fillStyle="#3fa66b";x.fill();x.strokeStyle=INK;x.lineWidth=5;x.stroke();x.beginPath();x.moveTo(px,py+6);x.lineTo(px,py+26);x.stroke()};
+  pin(cx0+96,ry-6);cup(cx0+CW/2,ry-10);tree(cx0+CW-96,ry-6);
+  // 三顆數字章
+  const st=[[S.legs,"驗證路段",PRI,"#fff",false],[S.badges.length,"徽章","#fff",INK,true],[S.pts,"點數",TAN,INK,true]];
+  st.forEach((v,i)=>{const px=cx0+170+i*250,py=cy0+760,r=88;x.beginPath();x.arc(px+8,py+8,r,0,7);x.fillStyle=INK;x.fill();
+    x.beginPath();x.arc(px,py,r,0,7);x.fillStyle=v[2];x.fill();x.strokeStyle=INK;x.lineWidth=7;x.stroke();
+    if(v[4]){x.setLineDash([10,9]);x.lineWidth=4;x.beginPath();x.arc(px,py,r-16,0,7);x.stroke();x.setLineDash([])}else{x.strokeStyle="rgba(255,255,255,.55)";x.lineWidth=4;x.beginPath();x.arc(px,py,r-16,0,7);x.stroke()}
+    x.fillStyle=v[3];x.textAlign="center";x.font=`900 ${String(v[0]).length>3?58:76}px ${BF}`;x.fillText(v[0],px,py-12);x.font=`900 26px ${BF}`;x.fillText(v[1],px,py+46);x.textAlign="left"});
+  // 等級緞帶
+  x.save();x.translate(0,cy0+CH+6);x.rotate(.02);const lw=360,lh=84;hard(()=>rrect(x,-lw/2,-lh/2,lw,lh,42),8,8);rrect(x,-lw/2,-lh/2,lw,lh,42);x.fillStyle="#fff";x.fill();x.strokeStyle=INK;x.lineWidth=7;x.stroke();
+  const star5=(px,py,R)=>{x.beginPath();for(let t=0;t<10;t++){const r=t%2?R*.45:R,a=t*Math.PI/5-Math.PI/2;x.lineTo(px+Math.cos(a)*r,py+Math.sin(a)*r)}x.closePath();x.fillStyle=GOLD;x.fill();x.strokeStyle=INK;x.lineWidth=4;x.stroke()};
+  star5(-lw/2+46,0,20);star5(lw/2-46,0,20);x.fillStyle=INK;x.textAlign="center";x.font=`900 40px ${BF}`;x.fillText(level(),0,2);x.textAlign="left";x.restore();
+  x.restore();
+  // 底部標題
+  x.textAlign="center";x.fillStyle=INK;x.font=`900 64px ${BF}`;x.fillText("這裡好難 GO！",W/2,1236);
+  x.font=`700 28px ${BF}`;x.fillStyle=BROWN;x.fillText("你的順手，是別人的順路　#這裡好難GO",W/2,1292);x.textAlign="left";
+  return c;
+}
+async function shareCard(badge){
   const t=badge||S.badges[S.badges.length-1]||"本月探路成績";
-  modal(`<div class="sharecard"><div class="row"><img src="${avUrl(S.avatar)}" alt=""><div class="sp"><b>${esc(myName())}</b><div style="font-size:11px;opacity:.9">${level()}</div></div></div>
-    <div class="big">${esc(t)}</div>
-    <div class="nums"><div><b>${S.legs}</b><span>驗證路段</span></div><div><b>${S.badges.length}</b><span>徽章</span></div><div><b>${S.pts}</b><span>點數</span></div></div>
-    <div class="row" style="font-size:12px"><b class="sp" style="font-family:var(--head);font-size:16px">這裡好難GO！</b><span style="opacity:.9">你的順手，是別人的順路</span></div></div>
-    <p class="note">分享卡只有成就與數字，不含你的位置或移動方式。</p>
-    <div class="row" style="gap:8px"><button class="btn" id="shOs" style="flex:1">${ic("share")}分享</button><button class="btn ghost" id="shCp" style="flex:1">複製文字</button></div>`);
-  $("#shOs").onclick=()=>{S.tut.share=true;save();if(navigator.share){navigator.share({text:shareText(t)}).catch(()=>{})}else{try{navigator.clipboard.writeText(shareText(t))}catch(e){}toast("這個瀏覽器不支援直接分享，文字已複製")}};
+  modal(`<b style="font-size:17px;font-family:var(--head)">分享卡</b><div id="shWrap" style="border-radius:16px;overflow:hidden;background:#e9cfa5;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;color:#6e4b32;font-size:13px;font-weight:700">產生中…</div>
+    <p class="note">卡片只有成就和數字，不含你的位置與移動方式。</p>
+    <div class="row" style="gap:8px"><button class="btn" id="shOs" style="flex:1.4">${ic("share")}分享圖片</button><button class="btn ghost" id="shDl" style="flex:1">存圖片</button><button class="btn ghost" id="shCp" style="flex:1">複製文字</button></div>`);
+  const c=await drawShareCanvas(t),blob=await new Promise(r=>c.toBlob(r,"image/png")),url=URL.createObjectURL(blob);
+  const w=$("#shWrap");if(w)w.innerHTML=`<img src="${url}" alt="分享卡" style="width:100%;display:block">`;
+  const file=()=>new File([blob],"這裡好難GO_探路護照.png",{type:"image/png"});
+  const dl=msg=>{const a=document.createElement("a");a.href=url;a.download="這裡好難GO_探路護照.png";a.click();toast(msg)};
+  $("#shOs").onclick=async()=>{S.tut.share=true;save();try{if(navigator.canShare&&navigator.canShare({files:[file()]})){await navigator.share({files:[file()],text:shareText(t)});return}}catch(e){if(e&&e.name==="AbortError")return}dl("這個瀏覽器不能直接分享，已幫你存成圖片")};
+  $("#shDl").onclick=()=>{S.tut.share=true;save();dl("已存成圖片")};
   $("#shCp").onclick=()=>{S.tut.share=true;save();try{navigator.clipboard.writeText(shareText(t))}catch(e){}toast("文字已複製，可以貼到 IG／FB")};
 }
-
+ 
 /* ================= 隱私與定位 ================= */
 function drawPrivacy(){
   const st=S.settings;
@@ -1304,29 +1400,84 @@ function drawPrivacy(){
   $("#blurR").oninput=e=>{S.settings.blur=+e.target.value;$("#rTxt").textContent=S.settings.blur+" 公尺";viz();save()};
   $("#swPush").onclick=()=>{S.settings.push=!S.settings.push;save();drawPrivacy()};
 }
-
+ 
+/* ================= 新手導覽（開場後在地圖上一步步說明） ================= */
+const TOUR=[
+  ["#modeChips","先選移動方式","步行、輪行、推車・行李、自行車，路線、時間和路況顏色都會跟著變。"],
+  ["#mapbox","地圖上的線就是路況","綠色暢通、黃色狹窄、紅色過不去；虛線是資料舊了，最需要有人去確認。點一段路可以看幾個人驗證過。"],
+  ["#sheet","在這裡選路線","選起點和終點，看要走幾分鐘、資料可不可信。這個面板可以上下拖曳。"],
+  ['#nav [data-nav="walk"]',"按這裡出發探路","每走完一段，點「暢通／狹窄／過不去」回報，就拿點數，地圖也會立刻更新。"],
+  ['#nav [data-nav="tasks"]',"還有任務可以玩","主題路線、商家任務、企業懸賞，完成可以拿徽章和優惠。"],
+  ["#netSlot","大家一起玩","同一場次的人會即時出現在你的地圖上，他們的回報也會改變路況顏色。"],
+  ["#helpFab","看不懂就按問號","每一頁都有詳細說明，也可以在這裡重看這段導覽。"]];
+let tourI=0;
+function startTour(){if(cur!=="map")go("map");setSheet("mid");tourI=0;$("#tour").classList.add("on");setTimeout(tourStep,80)}
+function endTour(){$("#tour").classList.toggle("on",false);S.tut.tour=true;save()}
+function tourStep(){
+  let el=null;
+  while(tourI<TOUR.length){el=$(TOUR[tourI][0]);if(el&&el.offsetParent!==null&&getComputedStyle(el).display!=="none")break;tourI++}
+  if(tourI>=TOUR.length){endTour();return}
+  const sel=TOUR[tourI][0],t=TOUR[tourI][1],d=TOUR[tourI][2],phE=$("#phone"),ph=phE.getBoundingClientRect(),r=el.getBoundingClientRect(),PH=phE.clientHeight;
+  const bd=parseFloat(getComputedStyle(phE).borderTopWidth)||0;
+  let x=(r.left-ph.left)/PS-bd-6,y=(r.top-ph.top)/PS-bd-6,w=r.width/PS+12,h=r.height/PS+12;
+  if(sel==="#mapbox"){y+=150;h=Math.min(h,PH*.28)}
+  if(sel==="#sheet")h=Math.min(h,170);
+  const sp=$("#tourSpot");Object.assign(sp.style,{left:x+"px",top:y+"px",width:w+"px",height:h+"px"});
+  const tip=$("#tourTip");
+  tip.innerHTML=`<div class="row"><b style="font-size:12px;color:var(--pri);font-family:inherit">${tourI+1}／${TOUR.length}</b><span class="sp"></span><button class="sub" id="tourSkip">略過導覽</button></div><b>${t}</b><p>${d}</p><div class="row"><span class="sp"></span><button class="btn sm" id="tourNext">${tourI===TOUR.length-1?"開始玩":"下一步"}</button></div>`;
+  const below=y+h+12,th=tip.offsetHeight||170;
+  tip.style.top=(below+th<PH-10?below:Math.max(10,y-th-12))+"px";
+  $("#tourNext").onclick=()=>{tourI++;tourStep()};
+  $("#tourSkip").onclick=endTour;
+}
 /* ================= 操作說明 ================= */
 const GUIDE={
-  onb:{name:"開場設定",tag:"第一次打開",try:["按「開始」","挑一個大頭貼身分、輸入暱稱（選填）","選這一趟的移動方式（步行／輪行／推車・行李），不是身分"],from:"大頭貼與「移動方式不是身分」來自組員草稿；畫面風格沿用 A 溫暖簡約。"},
-  map:{name:"地圖・路線",tag:"主畫面",try:["上方切換<b>步行／輪行／推車・行李／自行車</b>，路線、時間和顏色會跟著變","點地圖上的<b>地點圖示</b>設成目的地，或在下方選起點、終點","看<b>路線可信度</b>和<b>備案路線</b>","點任一<b>路段</b>看幾個人驗證過，按「去驗證這段」","金色 <b>$</b> 是 XX 企業懸賞；黃色方塊是<b>任務店家</b>（放大地圖才會出現）","中間的<b>探路</b>鈕會直接照目前路線出發","右側按鈕可以<b>定位我</b>、打開 <b>YouBike 站點</b>","點左上的<b>示範時間</b>可以快轉一天或回到前一天","右上「<b>線上 N 人</b>」：其他玩家的頭像會出現在地圖上，他們回報的路況會即時改顏色；點它可以換場次、複製邀請連結","<b>下方面板可以上下拖曳</b>，點一下橫條收合"],from:"真實地圖、路線可信度、備案路線、路段驗證人數都來自組員草稿；自行車、YouBike 站點、內建街道路線、回到前一天來自組員最終版；底部面板、移動方式切換來自你的版本。"},
-  walk:{name:"邊走邊驗證",tag:"探路中",try:["走完一段，直接點<b>暢通／狹窄／過不去</b>回報，會自動跳下一段","不確定時看「現場所見」提示","可以加標籤、<b>拍照</b>（手機會開相機，照片不上傳）","中途可以按<b>暫停</b>，之後從下方「探路中」接續","走完整條會跳出點數與徽章"],from:"逐段驗證、補資料加成、同行加成、和真實狀況比對的「待複核」都來自組員草稿。"},
-  tasks:{name:"任務",tag:"三種任務",try:["<b>主題路線</b>：一個月內走完一條拿徽章，可以分次走","<b>商家任務</b>：試吃、神秘客、店內賓果三種玩法","<b>企業懸賞</b>：XX 企業贊助的路段檢查","上方輪播會自動換，記得領<b>每日登入</b>"],from:"主題路線與三個商家任務完整保留組員的設計；企業懸賞、每日登入、新手任務來自設計指引。"},
-  mission:{name:"商家任務",tag:"到店體驗",try:["照畫面一步步完成：勾選、評分、回答「有／沒有」","賓果連成一條線就能送出","送出後拿到兌換碼，放在「我的」票券","中途離開，進度會保留"],from:"三種玩法（試吃、神秘客、賓果）與檢核規則都來自組員草稿。"},
-  party:{name:"同行",tag:"Party Walk",try:["同場次的人<b>即時</b>看到彼此發起的隊伍和聊天","<b>附近隊伍</b>：一鍵加入或進聊天","<b>我的夥伴</b>：最多邀 2 位，每段多 +5 點","複製<b>邀請碼</b>傳給朋友","<b>發起揪團</b>：選集合點、時間、路線"],from:"夥伴加成、邀請碼、附近隊伍來自組員草稿；隊伍卡片和聊天室來自你的版本。"},
-  me:{name:"我的",tag:"成就與兌換",try:["按<b>更換</b>改大頭貼和暱稱","看<b>勳章牆</b>（藍色 XX 是企業聯名）","<b>產生分享卡</b>，手機上可直接分享到 IG／FB","用點數<b>兌換</b>合作店家優惠","「加到手機主畫面」說明怎麼像 App 一樣使用"],from:"大頭貼、分享卡文案、兌換券來自組員草稿；勳章牆與版面來自你的版本。"},
-  privacy:{name:"隱私與定位",tag:"設定",try:["選<b>定位方式</b>與<b>軌跡保存</b>天數","選公開<b>暱稱</b>或<b>匿名</b>","拉滑桿設定<b>起終點模糊</b>範圍"],from:"定位、軌跡、公開名稱、移動方式顯示來自組員草稿；起終點模糊、推播來自設計指引。"}
+  onb:{name:"開場設定",tag:"第一次打開",what:"這是一個「大家一起把路況探出來」的 APP。你走過的每一段路，都會變成別人出門前的參考。",
+    try:["按「開始」","挑一個大頭貼，輸入暱稱（不填就用身分名稱）","選這一趟怎麼移動：步行、輪行、推車・行李或自行車"],
+    tip:"移動方式不是身分，只是這一趟的條件，隨時可以換，不會公開給別人看。"},
+  map:{name:"地圖・路線",tag:"主畫面",what:"線的顏色就是路況：綠色暢通、黃色狹窄、紅色過不去；虛線代表資料舊了，需要有人去確認。",
+    try:["上方切換<b>步行／輪行／推車・行李／自行車</b>，時間和建議路線會跟著變","下方面板選<b>起點、終點</b>，看要走幾分鐘、可信度多少","四種移動方式的時間會並排比較，點一下就能切換","按中間的<b>探路</b>鈕，照這條路線出發","點地圖上任一段<b>路</b>，看幾個人驗證過","右側按鈕：看全區、衛星圖、<b>定位我</b>、<b>YouBike 站點</b>","點左上的<b>示範時間</b>，可以快轉一天看資料怎麼過期","右上「<b>線上 N 人</b>」：同場次的人回報的路況會即時出現在你的地圖上"],
+    tip:"下方面板可以上下拖曳；金色 $ 是企業懸賞路段；放大地圖會看到黃色方塊的任務店家。"},
+  walk:{name:"邊走邊驗證",tag:"探路中",what:"一次走一段。走完就回報這段好不好走，地圖會立刻更新，你也會拿到點數。",
+    try:["看綠色閃動的那一段，走過去","點<b>暢通／狹窄／過不去</b>回報，自動跳下一段","想加說明可以先點標籤或<b>拍照</b>（照片只存在你的手機）","臨時有事按<b>暫停</b>，之後從中間的「探路中」接續"],
+    tip:"補上資料過期的路段多 +10 點；和夥伴一起走每段再多 +5 點。回報和最近資料不同也沒關係，會請下一位經過的人確認。"},
+  tasks:{name:"任務",tag:"三種任務",what:"除了自由探路，也可以挑任務來玩，拿徽章和懸賞。",
+    try:["<b>主題路線</b>：一個月內走完一條拿徽章，可以分好幾次走","<b>商家任務</b>：豆漿蛋糕試吃、飲品神秘客、屈臣氏店內賓果","<b>企業懸賞</b>：企業想知道某段路好不好走，走完就有獎勵","記得領上方的<b>每日登入</b>點數"],
+    tip:"「看地圖」會把路線畫在地圖上；「出發」會直接開始探路。"},
+  mission:{name:"商家任務",tag:"到店體驗",what:"先用「前往店家」導航到店，再照畫面完成任務，送出就拿到兌換碼。",
+    try:["屈臣氏可以先選要去哪一間分店","按 <b>Google 地圖導航</b> 走過去","到店後照步驟勾選、評分、回答「有／沒有」","賓果連成一條線就能送出"],
+    tip:"進度會自動保留，可以中途離開再回來。兌換碼放在「我的」票券。"},
+  party:{name:"同行",tag:"一起走",what:"約朋友或附近的人一起走，每段多 +5 點，也比較安心。",
+    try:["<b>附近隊伍</b>：一鍵加入，或先進聊天室問問","<b>我的夥伴</b>：最多邀 2 位一起探路","<b>發起揪團</b>：選集合點、時間和路線","同一個場次的人會即時看到彼此的隊伍與聊天"],
+    tip:"邀請朋友：在「我的」→ 線上連線，複製邀請連結傳給他，就會在同一個場次。"},
+  me:{name:"我的",tag:"成就與兌換",what:"看你幫了多少忙、拿了哪些徽章，也可以換優惠。",
+    try:["按<b>更換</b>改大頭貼和暱稱","<b>產生分享卡</b>：生成一張探路護照圖片，可以直接分享到 IG","用點數<b>兌換</b>合作店家優惠","「隱私與定位設定」可以改成匿名"],
+    tip:"想重新體驗一次，可以在最下面按「重新開始示範」。"},
+  privacy:{name:"隱私與定位",tag:"設定",what:"你可以決定別人看到什麼。示範版不會上傳你的位置。",
+    try:["選<b>定位方式</b>與<b>軌跡保存</b>天數","選公開<b>暱稱</b>或<b>匿名</b>","拉滑桿設定<b>起終點模糊</b>範圍"],
+    tip:"家和公司附近的軌跡會自動切掉，企業只拿得到去識別化的路況資料。"}
 };
 function drawHelp(){
   let k=cur;if(k==="map"&&S.walk&&!S.walk.min)k="walk";
   const g=GUIDE[k];if(!g)return;
   $("#help").innerHTML=`<button class="x" id="helpX" aria-label="關閉">×</button><div><span class="code">${g.tag}</span><h2>${g.name}</h2></div>
+    <p style="font-size:14px;line-height:1.75">${g.what}</p>
     <div><h3>可以試試看</h3><ol>${g.try.map(t=>`<li>${t}</li>`).join("")}</ol></div>
-    <div class="box from"><b>合併來源</b><br>${g.from}</div>
+    <div class="box from"><b>小提示</b><br>${g.tip}</div>
+    ${S.onb?`<button class="btn ghost sm" id="tourAgain">重看新手導覽</button>`:""}
     <div class="box" style="font-size:12px">地點是真實的（北教大到大安森林公園）；路況是模擬資料，會隨時間變動。進度存在這台裝置的瀏覽器裡。</div>`;
-  $("#helpX").onclick=()=>$("#help").classList.remove("show");
+  $("#helpX").onclick=()=>$("#help").classList.toggle("show",false);
+  const ta=$("#tourAgain");if(ta)ta.onclick=()=>{$("#help").classList.toggle("show",false);startTour()};
 }
 $("#helpFab").onclick=()=>$("#help").classList.toggle("show");
-
+ 
+/* 同一台裝置另一個分頁改了資料（例如暱稱），這裡跟著更新 */
+addEventListener("storage",e=>{if(e.key!==KEY||!e.newValue)return;const ae=document.activeElement;if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return;const keep=S.me;load();S.me=keep;if(S.onb&&cur!=="onb")rerender()});
+/* 桌機螢幕不夠高時，把手機框等比縮小 */
+let PS=1;
+function fitPhone(){const ph=$("#phone");if(innerWidth<=860){PS=1;ph.style.transform="";ph.style.marginBottom="";return}
+  const full=874+24;PS=Math.min(1,(innerHeight-80)/full);ph.style.transform=PS<1?`scale(${PS})`:"";ph.style.marginBottom=PS<1?`${-full*(1-PS)}px`:""}
+fitPhone();addEventListener("resize",()=>{fitPhone();if(cur==="map")setSheet(sheetState)});
 /* ================= 啟動 ================= */
 function resetAll(){try{localStorage.removeItem(KEY)}catch(e){}S=fresh();onbStep=0;closeModal();go("onb")}
 $("#resetTop").onclick=resetAll;
@@ -1349,3 +1500,4 @@ window.__app={get S(){return S}};
 </script>
 </body>
 </html>
+ 
