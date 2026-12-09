@@ -10,7 +10,7 @@
 <style>
 :root{
   --bg:#fbf6ec;--card:#fffdf8;--ink:#2e2a25;--soft:#857c6e;--pri:#d9653f;--priSoft:#fde3d6;--acc:#f0b429;--accSoft:#fdecc4;
-  --ok:#3fa66b;--okSoft:#e4f0e6;--warn:#f0b429;--bad:#e0523f;--biz:#3b52b4;--bizSoft:#e8ecff;
+  --ok:#5e8f55;--okSoft:#e7efe1;--warn:#f0b429;--bad:#c8553a;--biz:#a1662b;--bizSoft:#f3e6d6;
   --line:1px solid #eee5d3;--r:18px;--sh:0 2px 8px rgba(80,60,30,.08);--sh2:0 10px 30px rgba(80,60,30,.14);
   --head:"LXGW WenKai TC","Microsoft JhengHei",sans-serif;
   --land:#f3ecdd;--block:#ebe1cc;--water:#cfe2ec;--park:#dcebd3;
@@ -70,7 +70,7 @@ body.overview .links{opacity:1}
 .prog i{display:block;height:100%;background:var(--pri);border-radius:4px;transition:width 1s}
 .hl{background:linear-gradient(transparent 60%,var(--accSoft) 60%);padding:0 2px}
 .strike{text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:2px;color:var(--soft)}
-.soft{color:var(--soft)}.pri{color:var(--pri)}.okc{color:var(--ok)}.badc{color:var(--bad)}.bizc{color:var(--biz)}
+.soft{color:var(--soft)}.pri{color:var(--pri)}.okc{color:var(--ok)}.badc{color:var(--pri)}.bizc{color:var(--biz)}
 
 /* ===== 面板 ===== */
 .deck{position:fixed;top:78px;right:20px;bottom:86px;width:52%;z-index:5;transition:all .5s}
@@ -334,7 +334,7 @@ p,li{font-size:21px}
 .swot>div{border-radius:14px;padding:10px 14px;background:var(--card);box-shadow:var(--sh)}
 .swot .sc0{background:none;box-shadow:none}
 .swot b{font-size:22px}.swot p{font-size:16px;color:var(--soft);margin-top:2px}
-.swot .sh{border-top:5px solid currentColor}.swot .sv{border-left:5px solid currentColor}
+.swot .sh{border-top:5px solid var(--pri)}.swot .sv{border-left:5px solid var(--pri)}.swot .sh b,.swot .sv b{color:var(--pri)}
 .swot .sx{font-size:19px;line-height:1.5;color:var(--ink)}
 .swot .sx span{display:inline-block;background:var(--pri);color:#fff;font-weight:900;border-radius:8px;padding:0 8px;margin-right:8px;font-size:15px}
 .swot .sx b{font-size:19px;color:var(--pri)}
@@ -393,6 +393,7 @@ body.speakermode #pv{display:flex;flex-direction:column;gap:16px;padding:22px 28
 .pvbtn button{background:#4a443d;color:#fff;border-radius:14px;padding:12px 18px;font-size:18px;font-weight:900}
 .pvbtn button.pri{background:var(--pri)}
 .mpick{grid-template-columns:repeat(4,1fr)}.mpick button{font-size:13px;white-space:nowrap}
+.demo{margin:6px 0 0 22px;display:flex;flex-direction:column;gap:4px}.demo li{font-size:20px}
 </style>
 </head>
 <body>
@@ -430,7 +431,7 @@ body.speakermode #pv{display:flex;flex-direction:column;gap:16px;padding:22px 28
     <p style="font-size:28px;font-weight:700">全民共創無障礙城市資訊與企業永續公益平台</p>
     <p class="pri" style="font-size:26px;font-weight:900;font-family:var(--head)">你的順手，是別人的順路。</p>
     <div class="row" style="gap:6px;justify-content:center" id="coverChars"></div>
-    <p class="hint">→ 擲骰前進　｜　A 開關 APP　｜　S 講者頁　｜　C 抽卡　｜　L 閃電任務　｜　O 全覽　｜　F 全螢幕</p>
+    <p class="hint">→ 擲骰前進　｜　A 開關 APP　｜　P 切到 APP 網頁　｜　S 講者頁　｜　C 抽卡　｜　L 閃電任務　｜　O 全覽　｜　F 全螢幕</p>
   </div>
 </section>
 
@@ -461,8 +462,8 @@ body.speakermode #pv{display:flex;flex-direction:column;gap:16px;padding:22px 28
     <div class="card"><p class="big">2025</p><p>起上市櫃公司</p><p class="hint">全面編製永續報告書</p></div>
   </div>
   <div class="grid g2">
-    <div class="card"><h3 class="badc">輪椅族的痛點</h3><ul class="dot"><li>樓梯、落差、臨時施工</li><li>電梯故障、人潮擁擠</li><li>資訊找不到、更新不及時</li></ul></div>
-    <div class="card"><h3 class="bizc">企業的需求</h3><ul class="dot"><li>永續報告書要揭露社會影響力</li><li>公益活動成果難追蹤</li><li>需要可量化的 ESG 成果</li></ul></div>
+    <div class="card"><h3 class="pri">輪椅族的痛點</h3><ul class="dot"><li>樓梯、落差、臨時施工</li><li>電梯故障、人潮擁擠</li><li>資訊找不到、更新不及時</li></ul></div>
+    <div class="card"><h3 class="pri">企業的需求</h3><ul class="dot"><li>永續報告書要揭露社會影響力</li><li>公益活動成果難追蹤</li><li>需要可量化的 ESG 成果</li></ul></div>
   </div>
   <div class="card big1">我們用<b class="pri">群眾回報＋企業資金</b>，做一張持續更新的無障礙地圖。</div>
 </section>
@@ -485,9 +486,9 @@ body.speakermode #pv{display:flex;flex-direction:column;gap:16px;padding:22px 28
   <div class="kicker">核心概念</div>
   <h2>三方價值交換</h2>
   <div class="flow">
-    <div class="card"><h3 class="bizc">企業</h3><p>出資認養生活圈</p></div><i></i>
-    <div class="card"><h3 class="pri">一般民眾</h3><p>拍照回報、驗證路況</p></div><i></i>
-    <div class="card"><h3 style="color:#8c5aa6">輪椅族</h3><p>免費使用、參與驗證</p></div>
+    <div class="card"><h3 class="pri">企業</h3><p>出資認養生活圈</p></div><i></i>
+    <div class="card"><h3>一般民眾</h3><p>拍照回報、驗證路況</p></div><i></i>
+    <div class="card"><h3 class="bizc">輪椅族</h3><p>免費使用、參與驗證</p></div>
   </div>
   <div class="grid g3">
     <div class="card"><p class="soft">企業得到</p><h3>可量化的公益成果</h3></div>
@@ -508,7 +509,15 @@ body.speakermode #pv{display:flex;flex-direction:column;gap:16px;padding:22px 28
   <div class="card big1">定位：<b class="pri">把企業公益預算，轉成輪椅族能長期使用的資訊</b>。之後延伸到高齡者、推車家長。</div>
 </section>
 
-<section class="slide" data-stop="map" data-app="map" data-sec="45" data-title="動態無障礙地圖" data-say="同一段路，換一種移動方式，就是不同的顏色。" data-notes="第一個功能是動態無障礙地圖。可以依步行、輪行、推車行李、自行車四種方式看路況和時間。每筆資訊都標示照片、最後確認時間和驗證狀態。路況分暢通、狹窄可通過、施工阻斷，過不去時直接給備案路線。右邊 APP 可以直接點給大家看。">
+<section class="slide" data-stop="map" data-app="map" data-demo="1" data-sec="90" data-title="APP 實機展示" data-say="接下來切到 APP，直接操作給大家看！" data-notes="講完「為什麼」和「給誰」，接下來直接看產品。按「切到 APP 網頁」（或 P 鍵）開啟完整的 APP，照下面的路線示範大約一分半，展示完切回簡報視窗按右鍵繼續；後面五頁是功能重點與現場任務，可以講快一點。">
+  <div class="kicker">實機展示</div>
+  <h2>講完為什麼，接下來直接看 APP</h2>
+  <div class="card"><h3>展示路線（約 1 分半）</h3>
+    <ol class="demo"><li>選移動方式，地圖顏色跟著變</li><li>點一段路：照片、最後確認時間、驗證狀態</li><li>任務頁：XX 企業的懸賞任務</li><li>回報一段路況（大螢幕左下角會出現）</li><li>同行：揪團一起探路</li><li>我的：點數與公益紀錄</li></ol></div>
+  <div class="row"><button class="btn" id="openApp">切到 APP 網頁（P）</button><span class="hint">展示完切回這個視窗，按 → 繼續</span></div>
+</section>
+
+<section class="slide" data-stop="map" data-app="map" data-sec="30" data-title="動態無障礙地圖" data-say="同一段路，換一種移動方式，就是不同的顏色。" data-notes="第一個功能是動態無障礙地圖。可以依步行、輪行、推車行李、自行車四種方式看路況和時間。每筆資訊都標示照片、最後確認時間和驗證狀態。路況分暢通、狹窄可通過、施工阻斷，過不去時直接給備案路線。右邊 APP 可以直接點給大家看。">
   <div class="kicker">功能一</div>
   <h2>動態無障礙地圖</h2>
   <div class="grid g2">
@@ -521,7 +530,7 @@ body.speakermode #pv{display:flex;flex-direction:column;gap:16px;padding:22px 28
 
 <section class="slide" data-stop="map" data-task="t2" data-sec="35" data-title="任務二・路況判斷" data-say="踩到落差格！這段騎樓，你過得去嗎？" data-notes="5 公分大約是一張悠遊卡橫放的高度。看看不同移動方式的人，答案差多少。"></section>
 
-<section class="slide" data-stop="bounty" data-app="tasks" data-apptime="1" data-sec="70" data-title="公益懸賞任務" data-say="APP 試玩時間！拿出手機，回報一段路況。" data-notes="第二個功能是公益懸賞任務。企業出資發任務，例如「和平東路人行道大檢查」，民眾完成有效回報、通過審核才拿獎勵。現在請大家在手機上按「打開 APP 試玩」，用剛剛的身分直接進去，回報一段路況，大螢幕左下角會即時出現。">
+<section class="slide" data-stop="bounty" data-app="tasks" data-apptime="1" data-sec="55" data-title="公益懸賞任務" data-say="APP 試玩時間！拿出手機，回報一段路況。" data-notes="第二個功能是公益懸賞任務。企業出資發任務，例如「和平東路人行道大檢查」，民眾完成有效回報、通過審核才拿獎勵。現在請大家在手機上按「打開 APP 試玩」，用剛剛的身分直接進去，回報一段路況，大螢幕左下角會即時出現。">
   <div class="kicker">功能二</div>
   <h2>公益懸賞任務</h2>
   <div class="grid g2">
@@ -539,7 +548,7 @@ body.speakermode #pv{display:flex;flex-direction:column;gap:16px;padding:22px 28
   </div>
 </section>
 
-<section class="slide" data-stop="verify" data-app="map" data-sec="45" data-title="資訊驗證" data-say="資料會過期，所以要一直驗證。" data-notes="第三個功能是資訊驗證。民眾回報後，系統做查重、照片比對、位置確認，再經過群眾交叉驗證和人工審核。每種資訊都有有效期限，過期就標成待確認，重新發布勘查任務。涉及通行安全的資訊，要有獨立佐證或人工確認才發布。第一年目標是資料抽查正確率 90% 以上。">
+<section class="slide" data-stop="verify" data-app="map" data-sec="35" data-title="資訊驗證" data-say="資料會過期，所以要一直驗證。" data-notes="第三個功能是資訊驗證。民眾回報後，系統做查重、照片比對、位置確認，再經過群眾交叉驗證和人工審核。每種資訊都有有效期限，過期就標成待確認，重新發布勘查任務。涉及通行安全的資訊，要有獨立佐證或人工確認才發布。第一年目標是資料抽查正確率 90% 以上。">
   <div class="kicker">功能三</div>
   <h2>資訊驗證與更新</h2>
   <div class="flow">
@@ -552,6 +561,32 @@ body.speakermode #pv{display:flex;flex-direction:column;gap:16px;padding:22px 28
 </section>
 
 <section class="slide" data-stop="verify" data-task="t3" data-sec="35" data-title="任務三・資訊驗證" data-say="兩條路，你會走哪一條？" data-notes="A 比較近但資料是 60 天前的，B 遠一點但昨天剛驗證。這就是為什麼資料要有有效期限。"></section>
+
+<section class="slide" data-stop="cocreate" data-app="party" data-sec="35" data-title="輪椅族共創" data-say="輪椅族不是被照顧的人，是專家。" data-notes="第四個功能是輪椅族共創。有專業價值的驗證任務，給輪椅使用者適當報酬；企業共同勘查日，讓企業員工、民眾和輪椅使用者一起走。第一年至少訪談或邀請 30 位輪椅使用者體驗。所有實地活動以自願、安全為原則，不用距離或次數當獎勵標準。">
+  <div class="kicker">功能四</div>
+  <h2>輪椅族是共同創造者</h2>
+  <div class="grid g3">
+    <div class="card"><h3>專業驗證任務</h3><p class="soft">有專業價值的驗證，給適當報酬</p></div>
+    <div class="card"><h3>企業共同勘查日</h3><p class="soft">員工、民眾、輪椅使用者一起走</p></div>
+    <div class="card"><h3>共同設計</h3><p class="soft">第一年訪談或體驗至少 30 位</p></div>
+  </div>
+  <div class="card big1">實地活動以自願、安全為原則，<b class="pri">不用距離或次數當獎勵標準</b>。APP 的「同行」就是揪團一起探路。</div>
+</section>
+
+<section class="slide" data-stop="cocreate" data-task="t5" data-sec="35" data-title="任務四・現場投票" data-say="共同勘查日，你想怎麼參加？" data-notes="這題沒有標準答案，看看大家最想用哪種方式參與。"></section>
+
+<section class="slide" data-stop="reward" data-app="me" data-sec="35" data-title="回饋機制" data-say="做了好事，要看得到成果。" data-notes="第五個功能是回饋機制，分成實質和情緒兩種。實質回饋是任務獎勵，由企業專案預算支付，平均一筆約 40 元；情緒回饋是公益紀錄，看得到回報被查閱幾次、幫到多少人。輪椅族還有輔具、照護用品、維修的生活資源優惠。單純下載或註冊不給錢，只獎勵有效貢獻，並設上限防止灌水。">
+  <div class="kicker">功能五</div>
+  <h2>實質回饋＋情緒回饋</h2>
+  <div class="grid g3">
+    <div class="card"><h3>任務獎勵</h3><p class="soft">企業專案預算支付<br>平均一筆約 40 元</p></div>
+    <div class="card"><h3>公益紀錄</h3><p class="soft">回報被查閱幾次、幫到多少人</p></div>
+    <div class="card"><h3>生活資源優惠</h3><p class="soft">輔具、照護用品、維修服務</p></div>
+  </div>
+  <div class="card big1">單純下載或註冊不給錢，<b class="pri">只獎勵有效貢獻</b>，並設獎勵上限防止灌水。</div>
+</section>
+
+<section class="slide" data-stop="reward" data-task="t6" data-sec="35" data-title="任務五・猜猜看" data-say="猜猜看！一筆有效資訊值多少？" data-notes="剛剛講過了，記得的人可以搶快。"></section>
 
 <section class="slide" data-stop="biz" data-sec="50" data-title="企業方案" data-say="大安森林公園站：企業怎麼付錢？" data-notes="民眾和輪椅族都免費，由企業付費。試辦方案 10 萬元，三個月 300 筆有效資訊；年度合作 30 萬元，一年 1,000 筆加成果報告；策略合作 60 萬元起，2,000 筆加客製化數據。付款分簽約 40%、期中 40%、結案 20%。以年度方案來看，平均任務獎勵 40 元一筆，直接成本約 9 萬元。">
   <div class="kicker">企業方案</div>
@@ -567,42 +602,16 @@ body.speakermode #pv{display:flex;flex-direction:column;gap:16px;padding:22px 28
   </div>
 </section>
 
-<section class="slide" data-stop="biz" data-task="t4" data-sec="35" data-title="任務四・企業視角" data-say="換你當企業！你最想拿到什麼？" data-notes="從企業的角度想：永續部門最想要哪一種成果？這也是我們設計報告的依據。"></section>
-
-<section class="slide" data-stop="cocreate" data-app="party" data-sec="45" data-title="輪椅族共創" data-say="輪椅族不是被照顧的人，是專家。" data-notes="第四個功能是輪椅族共創。有專業價值的驗證任務，給輪椅使用者適當報酬；企業共同勘查日，讓企業員工、民眾和輪椅使用者一起走。第一年至少訪談或邀請 30 位輪椅使用者體驗。所有實地活動以自願、安全為原則，不用距離或次數當獎勵標準。">
-  <div class="kicker">功能四</div>
-  <h2>輪椅族是共同創造者</h2>
-  <div class="grid g3">
-    <div class="card"><h3>專業驗證任務</h3><p class="soft">有專業價值的驗證，給適當報酬</p></div>
-    <div class="card"><h3>企業共同勘查日</h3><p class="soft">員工、民眾、輪椅使用者一起走</p></div>
-    <div class="card"><h3>共同設計</h3><p class="soft">第一年訪談或體驗至少 30 位</p></div>
-  </div>
-  <div class="card big1">實地活動以自願、安全為原則，<b class="pri">不用距離或次數當獎勵標準</b>。APP 的「同行」就是揪團一起探路。</div>
-</section>
-
-<section class="slide" data-stop="cocreate" data-task="t5" data-sec="35" data-title="任務五・現場投票" data-say="共同勘查日，你想怎麼參加？" data-notes="這題沒有標準答案，看看大家最想用哪種方式參與。"></section>
-
-<section class="slide" data-stop="reward" data-app="me" data-sec="45" data-title="回饋機制" data-say="做了好事，要看得到成果。" data-notes="第五個功能是回饋機制，分成實質和情緒兩種。實質回饋是任務獎勵，由企業專案預算支付，平均一筆約 40 元；情緒回饋是公益紀錄，看得到回報被查閱幾次、幫到多少人。輪椅族還有輔具、照護用品、維修的生活資源優惠。單純下載或註冊不給錢，只獎勵有效貢獻，並設上限防止灌水。">
-  <div class="kicker">功能五</div>
-  <h2>實質回饋＋情緒回饋</h2>
-  <div class="grid g3">
-    <div class="card"><h3>任務獎勵</h3><p class="soft">企業專案預算支付<br>平均一筆約 40 元</p></div>
-    <div class="card"><h3>公益紀錄</h3><p class="soft">回報被查閱幾次、幫到多少人</p></div>
-    <div class="card"><h3>生活資源優惠</h3><p class="soft">輔具、照護用品、維修服務</p></div>
-  </div>
-  <div class="card big1">單純下載或註冊不給錢，<b class="pri">只獎勵有效貢獻</b>，並設獎勵上限防止灌水。</div>
-</section>
-
-<section class="slide" data-stop="reward" data-task="t6" data-sec="35" data-title="任務六・猜猜看" data-say="猜猜看！一筆有效資訊值多少？" data-notes="剛剛講過了，記得的人可以搶快。"></section>
+<section class="slide" data-stop="biz" data-task="t4" data-sec="35" data-title="任務六・企業視角" data-say="換你當企業！你最想拿到什麼？" data-notes="從企業的角度想：永續部門最想要哪一種成果？這也是我們設計報告的依據。"></section>
 
 <section class="slide" data-stop="swot" data-sec="60" data-title="SWOT 策略" data-say="大安站，轉個彎看看優勢和風險。" data-notes="外部有 ESG 揭露、DEI、高齡化和政府開放資料的機會，也有資料錯誤責任、大平台、灌水回報、企業預算縮減的威脅。SO：用 ESG 需求推企業年度方案。WO：先做一個捷運站生活圈示範區，用試辦專案累積實績。ST：所有資訊標示來源和確認時間，只獎勵有效貢獻。WT：分區營運，高風險資訊人工審核，並做好現金流管理。">
   <div class="kicker">SWOT 與策略</div>
   <h2>SWOT 交叉策略</h2>
   <div class="swot">
     <div class="sc0"></div>
-    <div class="sh okc"><b>S 優勢</b><p>三方價值交換・公益任務＋獎勵・資料持續累積</p></div>
-    <div class="sh badc"><b>W 劣勢</b><p>初期資料與用戶少・開發成本高・無企業實績</p></div>
-    <div class="sv bizc"><b>O 機會</b><p>ESG 揭露・DEI・高齡化・政府開放資料</p></div>
+    <div class="sh"><b>S 優勢</b><p>三方價值交換・公益任務＋獎勵・資料持續累積</p></div>
+    <div class="sh"><b>W 劣勢</b><p>初期資料與用戶少・開發成本高・無企業實績</p></div>
+    <div class="sv"><b>O 機會</b><p>ESG 揭露・DEI・高齡化・政府開放資料</p></div>
     <div class="sx"><span>SO</span>以 ESG、DEI 需求推出<b>企業年度公益方案</b>；把資訊採集拆成低門檻任務</div>
     <div class="sx"><span>WO</span>先做<b>一個捷運站生活圈示範區</b>；用付費試辦累積實績</div>
     <div class="sv"><b>T 威脅</b><p>資料錯誤責任・大型地圖平台・灌水回報・企業預算縮減</p></div>
@@ -744,10 +753,10 @@ const ICON={
 };
 const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const MODES=[
-  {k:"walk",name:"步行",ic:"walk",c:"#3fa66b",role:"路況回報員",line:"你走過的路，就是別人的參考。",layer:"walk"},
-  {k:"wm",name:"輪行",ic:"wheel",c:"#8c5aa6",role:"路線鑑定師",line:"你的判斷，就是地圖的標準。",layer:"wheel"},
-  {k:"cart",name:"推車・行李",ic:"cart",c:"#d9653f",role:"坡道偵查員",line:"通道寬度和斜坡，你一眼就看得出來。",layer:"cart"},
-  {k:"bike",name:"自行車",ic:"bike",c:"#c08a00",role:"車道巡查員",line:"車道、車流、停車點，你最在意。",layer:"bike"}
+  {k:"walk",name:"步行",ic:"walk",c:"#d9653f",role:"路況回報員",line:"你走過的路，就是別人的參考。",layer:"walk"},
+  {k:"wm",name:"輪行",ic:"wheel",c:"#a1662b",role:"路線鑑定師",line:"你的判斷，就是地圖的標準。",layer:"wheel"},
+  {k:"cart",name:"推車・行李",ic:"cart",c:"#e0a06a",role:"坡道偵查員",line:"通道寬度和斜坡，你一眼就看得出來。",layer:"cart"},
+  {k:"bike",name:"自行車",ic:"bike",c:"#6b5a4a",role:"車道巡查員",line:"車道、車流、停車點，你最在意。",layer:"bike"}
 ];
 const M1={opts:["好走","有點吃力","需要繞路"],pts:30};
 const M2={q:"哪一種路況最消耗你的力氣？",opts:["坡道","不平的磚面","狹窄通道","電梯排隊或故障"],pts:40};
@@ -862,30 +871,30 @@ function avToken(av,k){const m=modeOf(k),id="avc"+(avSeq++);
 
 /* 20 格：一圈＝和平東路→建國南路→信義路→復興南路（合併版 APP 的真實範圍）；主標＝企劃段落，副標＝真實地標 */
 const TILES=[
-  {title:"怎麼玩",n:"捷運科技大樓站",k:"plaza",i:"flag",c:"#d9653f",corner:1},
-  {title:"企劃目的",n:"Ling Day Sofa",k:"purpose",i:"alert",c:"#e0523f",task:1},
-  {title:"競爭分析",n:"和平東路人行道",k:"compete",i:"eye",c:"#8c5aa6"},
+  {title:"怎麼玩",n:"捷運科技大樓站",k:"plaza",i:"flag",c:"#a1662b",corner:1},
+  {title:"企劃目的",n:"Ling Day Sofa",k:"purpose",i:"alert",c:"#d9653f",task:1},
+  {title:"競爭分析",n:"和平東路人行道",k:"compete",i:"eye",c:"#d9653f"},
   {title:"機會",n:"抽一張卡",t:"chance",i:"star",c:"#f0b429"},
-  {title:"三方價值交換",n:"雙月食品社",k:"core",i:"group",c:"#3fa66b"},
-  {title:"閃電任務",n:"經過就出題",t:"flash",i:"bolt",c:"#3b52b4"},
-  {title:"目標族群",n:"公園入口（和平／建國）",k:"stp",i:"user",c:"#4e74a8",corner:1},
-  {title:"命運",n:"抽一張卡",t:"fate",i:"alert",c:"#d9653f"},
-  {title:"動態無障礙地圖",n:"建國南路高架",k:"map",i:"map",c:"#3fa66b",task:2},
+  {title:"三方價值交換",n:"雙月食品社",k:"core",i:"group",c:"#d9653f"},
+  {title:"閃電任務",n:"經過就出題",t:"flash",i:"bolt",c:"#f0b429"},
+  {title:"目標族群",n:"公園入口（和平／建國）",k:"stp",i:"user",c:"#a1662b",corner:1},
+  {title:"命運",n:"抽一張卡",t:"fate",i:"alert",c:"#f0b429"},
+  {title:"動態無障礙地圖",n:"建國南路高架",k:"map",i:"map",c:"#d9653f",task:2},
   {title:"公益懸賞任務",n:"2J CAFE",k:"bounty",i:"cam",c:"#d9653f"},
-  {title:"閃電任務",n:"經過就出題",t:"flash",i:"bolt",c:"#3b52b4"},
-  {title:"資訊驗證",n:"青山日和 CAFÉ",k:"verify",i:"check",c:"#4e74a8",task:3},
-  {title:"企業方案",n:"捷運大安森林公園站",k:"biz",i:"factory",c:"#3b52b4",corner:1,task:4},
+  {title:"閃電任務",n:"經過就出題",t:"flash",i:"bolt",c:"#f0b429"},
+  {title:"資訊驗證",n:"青山日和 CAFÉ",k:"verify",i:"check",c:"#d9653f",task:3},
+  {title:"輪椅族共創",n:"捷運大安森林公園站",k:"cocreate",i:"heart",c:"#a1662b",corner:1,task:4},
   {title:"機會",n:"抽一張卡",t:"chance",i:"star",c:"#f0b429"},
-  {title:"輪椅族共創",n:"信義路人行道",k:"cocreate",i:"heart",c:"#8c5aa6",task:5},
-  {title:"回饋機制",n:"信義路店家",k:"reward",i:"coin",c:"#f0b429",task:6},
-  {title:"閃電任務",n:"經過就出題",t:"flash",i:"bolt",c:"#3b52b4"},
-  {title:"命運",n:"抽一張卡",t:"fate",i:"alert",c:"#d9653f"},
-  {title:"SWOT 策略",n:"捷運大安站",k:"swot",i:"target",c:"#8c5aa6",corner:1},
-  {title:"關鍵障礙",n:"復興南路",k:"obstacle",i:"alert",c:"#e0523f"},
+  {title:"回饋機制",n:"信義路人行道",k:"reward",i:"coin",c:"#d9653f",task:5},
+  {title:"企業方案",n:"信義路店家",k:"biz",i:"factory",c:"#d9653f",task:6},
+  {title:"閃電任務",n:"經過就出題",t:"flash",i:"bolt",c:"#f0b429"},
+  {title:"命運",n:"抽一張卡",t:"fate",i:"alert",c:"#f0b429"},
+  {title:"SWOT 策略",n:"捷運大安站",k:"swot",i:"target",c:"#a1662b",corner:1},
+  {title:"關鍵障礙",n:"復興南路",k:"obstacle",i:"alert",c:"#d9653f"},
   {title:"機會",n:"抽一張卡",t:"chance",i:"star",c:"#f0b429"},
-  {title:"目標與行銷",n:"台北科技大樓",k:"goals",i:"mega",c:"#4e74a8"},
-  {title:"所需經費",n:"胖肚肚燒肉",k:"budget",i:"lock",c:"#c08a00"},
-  {title:"損益與平衡點",n:"北教大校門",k:"pl",i:"chart",c:"#3fa66b"}
+  {title:"目標與行銷",n:"台北科技大樓",k:"goals",i:"mega",c:"#d9653f"},
+  {title:"所需經費",n:"胖肚肚燒肉",k:"budget",i:"lock",c:"#d9653f"},
+  {title:"損益與平衡點",n:"北教大校門",k:"pl",i:"chart",c:"#d9653f"}
 ];
 TILES.forEach((t,i)=>{
   let x,y;
@@ -1011,7 +1020,7 @@ function drawWorld(){
     txt(gg,{x:x0+76,y:y0+92,"font-size":t.title.length>5?32:t.title.length>4?38:44,"font-weight":900,fill:"#2e2a25","text-anchor":"start","font-family":"LXGW WenKai TC,Microsoft JhengHei"},t.title);
     txt(gg,{x:x0+26,y:y0+H-30,"font-size":22,"font-weight":700,fill:"#9a9080","text-anchor":"start"},(deco?"":"地標・")+t.n);
     if(t.task){const b=svg("g",{transform:`translate(${x0+W-62} ${y0+H-74})`},gg);svg("rect",{x:-34,y:-20,width:80,height:34,rx:17,fill:"#fde3d6"},b);txt(b,{x:6,y:4,"font-size":20,"font-weight":900,fill:"#d9653f"},"任務"+t.task)}
-    if(t.t==="flash"){const z=svg("g",{transform:`translate(${x0+W-92} ${y0+H-96}) scale(2.8)`,fill:"#f0b429",stroke:"#3b52b4","stroke-width":1.4,"stroke-linejoin":"round"},gg);z.innerHTML='<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'}
+    if(t.t==="flash"){const z=svg("g",{transform:`translate(${x0+W-92} ${y0+H-96}) scale(2.8)`,fill:"#f0b429",stroke:"#a1662b","stroke-width":1.4,"stroke-linejoin":"round"},gg);z.innerHTML='<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'}
     if(card)txt(gg,{x:x0+W-56,y:y0+H-26,"font-size":76,"font-weight":900,fill:t.c,"font-family":"LXGW WenKai TC,Microsoft JhengHei"},"?");
     svg("circle",{class:"vis",cx:x0+W-28,cy:y0+40,r:15,fill:"#3fa66b",stroke:"#fff","stroke-width":4},gg);
     svg("path",{class:"vis",d:`M${x0+W-35} ${y0+40} l5 5 l9 -10`,fill:"none",stroke:"#fff","stroke-width":4,"stroke-linecap":"round"},gg);
@@ -1031,11 +1040,11 @@ const TASKS={
   t1:{n:1,type:"multi",label:"情境複選",q:"輪椅族出門，你覺得最大的困難是什麼？",hint:"可以選很多個",opts:["樓梯、落差","電梯故障","臨時施工","人潮擁擠","資訊找不到或過期"],pts:20,take:"實體障礙之外，資訊不足、更新不及時，一樣讓人卡關。"},
   t2:{n:2,type:"level",label:"路況判斷",q:"這段騎樓有 5 公分落差，你過得去嗎？",hint:"5 公分大約是一張悠遊卡橫放的高度",opts:["好走","有點吃力","需要繞路"],pts:30,take:"同一個地點，每種移動方式的難度都不同，所以地圖要附照片、時間與驗證狀態。"},
   t3:{n:3,type:"route",label:"資訊驗證",q:"去大安森林公園，你會走哪一條？",hint:"A 比較近，但資料是 60 天前回報的",opts:["A 近，資料已過期","B 遠 3 分鐘，昨天剛驗證"],pts:20,take:"資訊有有效期限：過期就標「待確認」，並重新發布勘查任務。"},
-  t4:{n:4,type:"choice",label:"企業視角",biz:1,q:"如果你是企業永續部門，最想拿到哪一種成果？",hint:"企業是付費客戶",opts:["障礙熱點地圖","員工公益參與紀錄","永續報告書可用的數據","場域改善建議"],pts:30,take:"企業付費買的是可量化、可追蹤的社會影響力成果。"},
-  t5:{n:5,type:"choice",label:"現場投票",q:"企業共同勘查日，你最想怎麼參加？",hint:"企業員工、民眾、輪椅使用者一起走",opts:["一般民眾一起勘查","企業員工公益假","輪椅使用者帶路驗證","先在線上看成果"],pts:20,take:"輪椅族不是被照顧的人，而是無障礙資訊的共同創造者。"},
-  t6:{n:6,type:"guess",label:"猜猜看",q:"年度方案裡，一筆有效資訊的平均任務獎勵是多少元？",hint:"拉動滑桿",min:0,max:100,ans:40,unit:"元",pts:20,take:"獎勵由企業專案預算支付；另有個人公益紀錄與成果通知，給情緒回饋。"}
+  t4:{n:6,type:"choice",label:"企業視角",biz:1,q:"如果你是企業永續部門，最想拿到哪一種成果？",hint:"企業是付費客戶",opts:["障礙熱點地圖","員工公益參與紀錄","永續報告書可用的數據","場域改善建議"],pts:30,take:"企業付費買的是可量化、可追蹤的社會影響力成果。"},
+  t5:{n:4,type:"choice",label:"現場投票",q:"企業共同勘查日，你最想怎麼參加？",hint:"企業員工、民眾、輪椅使用者一起走",opts:["一般民眾一起勘查","企業員工公益假","輪椅使用者帶路驗證","先在線上看成果"],pts:20,take:"輪椅族不是被照顧的人，而是無障礙資訊的共同創造者。"},
+  t6:{n:5,type:"guess",label:"猜猜看",q:"年度方案裡，一筆有效資訊的平均任務獎勵是多少元？",hint:"拉動滑桿",min:0,max:100,ans:40,unit:"元",pts:20,take:"獎勵由企業專案預算支付；另有個人公益紀錄與成果通知，給情緒回饋。"}
 };
-const PAL=["#d9653f","#f0b429","#4e74a8","#3fa66b","#8c5aa6"];
+const PAL=["#d9653f","#f0b429","#a1662b","#e0a06a","#6b5a4a"];
 const ROUTECOL=["#e0523f","#3fa66b"];
 const NICKS=["小步","阿輪","背包客","推車爸","慢慢走","捷運人","坡道王","電梯控","大安人","北教生","騎樓偵探","公園散步"];
 const ART=(body,cap)=>`<div class="photo"><svg viewBox="0 0 330 170" preserveAspectRatio="xMidYMid meet"><rect width="330" height="170" fill="#f3ecdd"/>${body}</svg><div class="gps">${cap}</div></div>`;
@@ -1048,7 +1057,7 @@ const ARTS={
   t2:()=>ART(`<rect x="0" y="150" width="230" height="20" fill="#cfc3ad"/><rect x="230" y="100" width="100" height="70" fill="#bcae96"/>
     <rect x="232" y="100" width="18" height="50" fill="#fffdf8" stroke="#2e2a25" stroke-width="2"/>${[0,1,2,3,4,5].map(i=>`<path d="M232 ${150-i*10} h${i%5?8:14}" stroke="#2e2a25" stroke-width="2"/>`).join("")}
     <text x="258" y="94" font-size="15" font-weight="900" fill="#e0523f">5 公分</text>
-    <rect x="140" y="96" width="85" height="54" rx="6" fill="#4e74a8"/><text x="182" y="128" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">悠遊卡</text>
+    <rect x="140" y="96" width="85" height="54" rx="6" fill="#a1662b"/><text x="182" y="128" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">悠遊卡</text>
     <circle cx="70" cy="100" r="50" fill="none" stroke="#2e2a25" stroke-width="8"/><circle cx="70" cy="100" r="8" fill="#2e2a25"/><text x="70" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#857c6e">輪椅前輪</text>`,"5 公分 ≈ 一張悠遊卡橫放的高度"),
   t3:()=>ART(`<rect x="200" y="14" width="120" height="60" rx="14" fill="#dcebd3"/><text x="260" y="50" text-anchor="middle" font-size="14" font-weight="900" fill="#4f7a4a">大安森林公園</text>
     <path d="M40 140 L250 60" stroke="#e0523f" stroke-width="7" stroke-dasharray="12 9" fill="none" stroke-linecap="round"/>
@@ -1347,7 +1356,7 @@ function Deck(P){
     next:nx?nx.dataset.title:"（最後一頁）",t0,slideT0,total,due:plan.slice(0,ci+1).reduce((a,b)=>a+b,0),task:s.dataset.task||""})}
   let slideT0=Date.now();setInterval(pvSend,1000);
   if(pvc)pvc.onmessage=e=>{const d=e.data||{};if(d.t!=="cmd")return;
-    if(d.c==="next")go(ci+1);if(d.c==="prev")go(ci-1);if(d.c==="flash")runFlash();if(d.c==="card")drawCard();if(d.c==="app")toggleApp();if(d.c==="hello")pvSend()};
+    if(d.c==="next")go(ci+1);if(d.c==="prev")go(ci-1);if(d.c==="flash")runFlash();if(d.c==="card")drawCard();if(d.c==="app")toggleApp();if(d.c==="openapp")openApp();if(d.c==="hello")pvSend()};
   const bubble=$("#bubble");let bt;
   /* 任務頁：統一版型 */
   slides.forEach(sl=>{const k=sl.dataset.task;if(!k)return;const T=TASKS[k];
@@ -1422,14 +1431,14 @@ function Deck(P){
   function camStop(k){const S=STOPS[k],a=document.body.classList.contains("appon");cam(S.x+(1500-S.x)*(a?.22:.12),S.y+(1000-S.y)*.3,a?.58:.8,true)}
   function toggleOv(){if(ov){go(ci);return}ov=true;document.body.classList.add("overview");camOverview();bubble.classList.remove("on")}
   $("#cardModal").onclick=()=>$("#cardModal").classList.remove("on");
-  $("#cardBtn").onclick=()=>drawCard();$("#appBtn").onclick=toggleApp;$("#flashBtn").onclick=runFlash;$("#notesBtn").onclick=()=>window.open(location.href.split("#")[0]+"#speaker","hgspeaker","width=900,height=700");
+  $("#cardBtn").onclick=()=>drawCard();const openApp=()=>window.open(APP_URL+"#room="+P.room,"hgapp");const oa=$("#openApp");if(oa)oa.onclick=openApp;$("#appBtn").onclick=toggleApp;$("#flashBtn").onclick=runFlash;$("#notesBtn").onclick=()=>window.open(location.href.split("#")[0]+"#speaker","hgspeaker","width=900,height=700");
   $("#prevBtn").onclick=()=>go(ci-1);$("#nextBtn").onclick=()=>go(ci+1);$("#ovBtn").onclick=toggleOv;
   $("#fsBtn").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
   document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;
     if(["ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();go(ci+1)}
     if(["ArrowLeft","PageUp"].includes(e.key))go(ci-1);
     if(/^[fF]$/.test(e.key))$("#fsBtn").click();if(/^[oO]$/.test(e.key))toggleOv();if(/^[nN]$/.test(e.key))document.body.classList.toggle("night");
-    if(/^[cC]$/.test(e.key))drawCard();if(/^[aA]$/.test(e.key))toggleApp();if(/^[lL]$/.test(e.key))runFlash();if(/^[sS]$/.test(e.key))$("#notesBtn").click()});
+    if(/^[cC]$/.test(e.key))drawCard();if(/^[pP]$/.test(e.key))openApp();if(/^[aA]$/.test(e.key))toggleApp();if(/^[lL]$/.test(e.key))runFlash();if(/^[sS]$/.test(e.key))$("#notesBtn").click()});
   const order=slides.map(s=>s.dataset.stop);
   $$(".stop").forEach(g=>g.onclick=()=>{if(!g.dataset.k)return;const i=order.indexOf(g.dataset.k);if(i>=0)go(i)});
   $$(".reveal").forEach(c=>c.onclick=()=>c.classList.toggle("open"));
@@ -1450,8 +1459,8 @@ function Speaker(){document.body.classList.add("speakermode");document.title="�
       <div class="pvbox" id="pvSl"><small>這一頁／建議</small><b>--</b></div>
       <div class="pvbox" style="flex:1"><small id="pvPg">等待簡報視窗…</small><div class="pvt" id="pvT">請先開啟簡報</div><div class="pvnext" id="pvNx"></div></div></div>
     <div class="pvn" id="pvN">在簡報視窗按「講者頁」或 S 鍵開啟這個視窗；兩個視窗要在同一台電腦、同一個瀏覽器。</div>
-    <div class="pvbtn"><button id="b1">上一頁</button><button class="pri" id="b2">下一頁（擲骰前進）</button><button id="b3">閃電任務</button><button id="b4">抽卡</button><button id="b5">開關 APP</button></div>`;
-  $("#b1").onclick=()=>cmd("prev");$("#b2").onclick=()=>cmd("next");$("#b3").onclick=()=>cmd("flash");$("#b4").onclick=()=>cmd("card");$("#b5").onclick=()=>cmd("app");
+    <div class="pvbtn"><button id="b1">上一頁</button><button class="pri" id="b2">下一頁（擲骰前進）</button><button id="b3">閃電任務</button><button id="b4">抽卡</button><button id="b5">開關 APP</button><button id="b6">切到 APP 網頁</button></div>`;
+  $("#b1").onclick=()=>cmd("prev");$("#b2").onclick=()=>cmd("next");$("#b3").onclick=()=>cmd("flash");$("#b4").onclick=()=>cmd("card");$("#b5").onclick=()=>cmd("app");$("#b6").onclick=()=>cmd("openapp");
   document.addEventListener("keydown",e=>{if(["ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();cmd("next")}if(["ArrowLeft","PageUp"].includes(e.key))cmd("prev")});
   function draw(){if(!d)return;const now=Date.now(),all=d.t0?(now-d.t0)/1000:0,sl=(now-d.slideT0)/1000;
     $("#pvAll b").textContent=`${mmss(all)}／${mmss(d.total)}`;$("#pvSl b").textContent=`${mmss(sl)}／${mmss(d.sec)}`;
