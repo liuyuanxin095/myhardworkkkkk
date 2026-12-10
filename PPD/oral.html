@@ -543,6 +543,9 @@ body.cov #world{filter:grayscale(.85);opacity:.35}
 .cvpop[hidden]{display:none!important}.ib.lg .mono{display:flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 4px;border-radius:6px;background:var(--priSoft);color:var(--pri);font-size:14px;font-weight:800}
 .who .wn{font-style:normal;font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap}.who svg{display:block}
 .tcs>.tc .num{font-size:min(60px,18cqi)}.timeline .tc .num{font-size:min(46px,17cqi)}
+#net{position:fixed;left:10px;bottom:10px;z-index:99;display:flex;align-items:center;gap:6px;background:rgba(255,253,248,.92);border-radius:999px;padding:5px 8px;box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:12px;font-weight:700;cursor:pointer}
+#net i{width:10px;height:10px;border-radius:50%;background:#5e8f55}#net.warn i{background:#f0b429}#net.bad i{background:#c8553a}
+#net span{display:none}#net.open span,#net.warn span,#net.bad span{display:inline}
 </style>
 </head>
 <body>
@@ -1245,7 +1248,13 @@ const appEdge=k=>APP_NODES[APP_EDGES[k][0]]+"－"+APP_NODES[APP_EDGES[k][1]];
 const seen=new Set();
 function busSend(room,ch,data){if(!room)return;data.mid=data.mid||rid(10);data.ts=Date.now();
   try{new BroadcastChannel("hg-"+room+ch).postMessage(data)}catch(_){}
-  fetch(RELAY+room+ch,{method:"POST",body:JSON.stringify(data)}).catch(()=>{})}
+  fetch(RELAY+room+ch,{method:"POST",body:JSON.stringify(data)}).then(r=>netStat("send",r.ok?"ok":r.status)).catch(()=>netStat("send","down"))}
+/* 連線狀態燈號：綠＝正常、黃＝中繼拒絕（額度或頻率上限）、紅＝連不上中繼 */
+const NET={send:null,recv:null};
+function netStat(k,v){NET[k]=v;let el=document.getElementById("net");if(!el){el=document.createElement("div");el.id="net";document.body.appendChild(el);el.onclick=()=>el.classList.toggle("open")}
+  const bad=[NET.send,NET.recv].find(x=>x&&x!=="ok");let c="ok",t="即時連線正常";
+  if(bad===429){c="warn";t="中繼服務拒絕（429：今天的免費額度或頻率上限用完）"}else if(typeof bad==="number"){c="warn";t="中繼服務回應錯誤 "+bad}else if(bad==="down"){c="bad";t="連不上中繼服務（網路可能擋住 ntfy.sh）"}
+  el.className=c+(el.classList.contains("open")?" open":"");el.innerHTML=`<i></i><span>${t}</span>`}
 /* 各裝置時鐘可能差幾十秒：用中繼伺服器的時間把對方的時間戳換算成本機時間 */
 let srvOff=null;const SHIFT_KEYS=["ts","ends","t0","slideT0"];
 function fixClock(d,srvSec){if(srvOff==null||!srvSec||!d.ts)return d;const sh=(srvSec*1000-d.ts)+srvOff;
@@ -1255,7 +1264,7 @@ function busListen(room,ch,cb,since){if(!room)return;const h=d=>{if(!d||!d.mid||
   const open=()=>{try{const es=new EventSource(RELAY+room+ch+"/sse"+(since==="new"?"":"?since="+(since||"10m")));
     es.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.time&&(m.event==="open"||m.event==="keepalive"))srvOff=Date.now()-m.time*1000;
       if(m.event==="message")h(fixClock(JSON.parse(m.message),m.time))}catch(_){}};
-    es.onerror=()=>{if(es.readyState===2){setTimeout(open,3000)}}}catch(_){}};open()}
+    es.onopen=()=>netStat("recv","ok");es.onerror=()=>{netStat("recv","down");if(es.readyState===2){setTimeout(open,3000)}}}catch(_){netStat("recv","down")}};open()}
 
 /* ================= 卡片翻牌 ================= */
 function cardFaces(kind,c,mine){const col=kind==="chance"?"#f0b429":"#d9653f",name=kind==="chance"?"機會":"命運",list=c.up||c.down;
