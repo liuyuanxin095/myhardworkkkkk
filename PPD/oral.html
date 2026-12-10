@@ -546,6 +546,7 @@ body.cov #world{filter:grayscale(.85);opacity:.35}
 #net{position:fixed;left:10px;bottom:10px;z-index:99;display:flex;align-items:center;gap:6px;background:rgba(255,253,248,.92);border-radius:999px;padding:5px 8px;box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:12px;font-weight:700;cursor:pointer}
 #net i{width:10px;height:10px;border-radius:50%;background:#5e8f55}#net.warn i{background:#f0b429}#net.bad i{background:#c8553a}
 #net span{display:none}#net.open span,#net.warn span,#net.bad span{display:inline}
+#net:not(.ok):not(.warn):not(.bad) i{background:#bbb}
 </style>
 </head>
 <body>
@@ -591,7 +592,7 @@ body.cov #world{filter:grayscale(.85);opacity:.35}
       <p class="cvroom">掃碼加入，選一種移動方式</p>
       <div class="cvmodes" id="cvModes"></div>
       <button class="cvinfo" id="cvInfoBtn">場次設定</button>
-      <div class="cvpop" id="cvPop" hidden><p>場次 <b data-room></b>・<span data-count="join">0</span> 人已加入</p><span class="url" data-url></span><button class="btn sm" id="newRoom">開新場次</button></div>
+      <div class="cvpop" id="cvPop" hidden><p>場次 <b data-room></b>・<span data-count="join">0</span> 人已加入</p><span class="url" data-url></span><button class="btn sm" id="newRoom">開新場次</button><button class="btn sm ghost" id="dlLog">下載這場的操作紀錄（CSV）</button></div>
     </div>
     <p class="hint cvkeys">→ 擲骰前進　｜　A 開關 APP　｜　P 切到 APP 網頁　｜　S 講者頁　｜　C 抽卡　｜　L 閃電任務　｜　O 全覽　｜　F 全螢幕</p>
   </div>
@@ -881,6 +882,11 @@ body.cov #world{filter:grayscale(.85);opacity:.35}
 
 <script>
 /* ===== 可修改的設定 ===== */
+/* 即時中繼：Firebase 即時資料庫（主要）＋ ntfy.sh（備用），兩邊同時收發，哪邊通就用哪邊。
+   FB_URL 換成你的 Firebase Realtime Database 網址；也可用網址參數 ?fb=… 臨時指定 */
+let FB_URL="https://myhardworkkkkk-default-rtdb.asia-southeast1.firebasedatabase.app";
+try{const q=new URLSearchParams(location.search).get("fb");if(q)FB_URL=q}catch(_){}
+FB_URL=FB_URL.replace(/\/+$/,"");const FB_ON=/^https?:\/\/[^/]*[.:]/.test(FB_URL)&&!/FIREBASE-DATABASE-URL/.test(FB_URL);
 const RELAY="https://ntfy.sh/";   // 免帳號的免費即時中繼服務：手機送出匿名作答，大螢幕即時接收
 const HELP_PER_REPORT=37;        // 每筆回報預估幫助人數（假設值）
 const APP_URL="https://liuyuanxin095.github.io/myhardworkkkkk/PPD/app.html"; // 合併版 APP 的網址（GitHub Pages）
@@ -1248,12 +1254,40 @@ const appEdge=k=>APP_NODES[APP_EDGES[k][0]]+"－"+APP_NODES[APP_EDGES[k][1]];
 const seen=new Set();
 function busSend(room,ch,data){if(!room)return;data.mid=data.mid||rid(10);data.ts=Date.now();
   try{new BroadcastChannel("hg-"+room+ch).postMessage(data)}catch(_){}
-  fetch(RELAY+room+ch,{method:"POST",body:JSON.stringify(data)}).then(r=>netStat("send",r.ok?"ok":r.status)).catch(()=>netStat("send","down"))}
+  const body=JSON.stringify(data);
+  fetch(RELAY+room+ch,{method:"POST",body}).then(r=>netStat("ntfy.send",r.ok?"ok":r.status)).catch(()=>netStat("ntfy.send","down"));
+  if(FB_ON)fetch(FB_URL+"/hg/"+room+ch+".json",{method:"POST",body}).then(r=>netStat("fb.send",r.ok?"ok":r.status)).catch(()=>netStat("fb.send","down"))}
+function opLog(room,what,extra){if(!FB_ON||!room)return;const d=Object.assign({t:"op",what,ts:Date.now()},extra||{});
+  fetch(FB_URL+"/hg/"+room+"l.json",{method:"POST",body:JSON.stringify(d)}).catch(()=>{})}
+/* Firebase 推播 ID 前 8 碼是伺服器時間（毫秒） */
+const PUSHC="-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz";
+function pushTime(k){let t=0;for(let i=0;i<8;i++)t=t*64+PUSHC.indexOf(k.charAt(i));return t}
+function sinceMs(since){if(since==="new")return Infinity;if(since==="all")return 0;if(/^\d+$/.test(String(since)))return +since*1000;
+  const m=/^(\d+)([smhd])$/.exec(since||"10m");return m?Date.now()-(+m[1])*({s:1e3,m:6e4,h:36e5,d:864e5})[m[2]]:Date.now()-6e5}
+/* 監聽 Firebase 路徑（REST 串流），cb 收到每一則新訊息 */
+function fbListen(path,since,cb){if(!FB_ON)return;const cut=sinceMs(since);
+  const open=()=>{let es;try{es=new EventSource(FB_URL+"/hg/"+path+".json")}catch(_){netStat("fb.recv","down");return}
+    let first=true;es.onopen=()=>netStat("fb.recv","ok");
+    const onEv=live=>e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}if(!m)return;netStat("fb.recv","ok");
+      if(m.path==="/"){const isFirst=first;first=false;if(!m.data||typeof m.data!=="object")return;
+        Object.keys(m.data).sort().forEach(k=>{const t=pushTime(k);if(isFirst&&t<cut)return;const d=m.data[k];if(d&&typeof d==="object")cb(fbFix(d,t,false))})}
+      else{first=false;const k=m.path.replace(/^\//,"").split("/")[0];const t=pushTime(k);if(m.data&&typeof m.data==="object"&&m.path.split("/").length===2)cb(fbFix(m.data,t,true))}};
+    es.addEventListener("put",onEv());es.addEventListener("patch",onEv());
+    es.addEventListener("cancel",()=>netStat("fb.recv",403));
+    es.onerror=()=>{netStat("fb.recv","down");if(es.readyState===2)setTimeout(open,3000)}};open()}
+function fbFix(d,t,live){if(live&&t)srvOff=Date.now()-t;return fixClock(d,t/1000)}
 /* 連線狀態燈號：綠＝正常、黃＝中繼拒絕（額度或頻率上限）、紅＝連不上中繼 */
-const NET={send:null,recv:null};
+const NET={};
 function netStat(k,v){NET[k]=v;let el=document.getElementById("net");if(!el){el=document.createElement("div");el.id="net";document.body.appendChild(el);el.onclick=()=>el.classList.toggle("open")}
-  const bad=[NET.send,NET.recv].find(x=>x&&x!=="ok");let c="ok",t="即時連線正常";
-  if(bad===429){c="warn";t="中繼服務拒絕（429：今天的免費額度或頻率上限用完）"}else if(typeof bad==="number"){c="warn";t="中繼服務回應錯誤 "+bad}else if(bad==="down"){c="bad";t="連不上中繼服務（網路可能擋住 ntfy.sh）"}
+  const R=FB_ON?["fb","ntfy"]:["ntfy"],okR=R.filter(r=>NET[r+".recv"]==="ok"&&NET[r+".send"]!=="down"&&!(typeof NET[r+".send"]==="number"));
+  const lab={fb:"Firebase",ntfy:"ntfy.sh"};let c,t;
+  if(okR.length===R.length){c="ok";t="即時連線正常（"+okR.map(r=>lab[r]).join("＋")+"）"}
+  else if(okR.length){c="ok";t="即時連線正常（使用 "+okR.map(r=>lab[r]).join("＋")+"；"+R.filter(r=>!okR.includes(r)).map(r=>lab[r]).join("、")+" 連不上）"}
+  else{const st=R.map(r=>NET[r+".send"]).concat(R.map(r=>NET[r+".recv"]));
+    if(st.includes(429)){c="warn";t="中繼服務拒絕（429：額度或頻率上限），請改連手機熱點"}
+    else if(st.some(x=>typeof x==="number")){c="warn";t="中繼服務回應錯誤 "+st.find(x=>typeof x==="number")+(FB_ON?"（檢查 Firebase 規則）":"")}
+    else if(st.every(x=>x==null)){c="";t="連線中…"}
+    else{c="bad";t="連不上中繼服務（網路可能擋住），請改連手機熱點"}}
   el.className=c+(el.classList.contains("open")?" open":"");el.innerHTML=`<i></i><span>${t}</span>`}
 /* 各裝置時鐘可能差幾十秒：用中繼伺服器的時間把對方的時間戳換算成本機時間 */
 let srvOff=null;const SHIFT_KEYS=["ts","ends","t0","slideT0"];
@@ -1261,10 +1295,11 @@ function fixClock(d,srvSec){if(srvOff==null||!srvSec||!d.ts)return d;const sh=(s
   if(Math.abs(sh)>2000)SHIFT_KEYS.forEach(k=>{if(typeof d[k]==="number"&&d[k]>1e12)d[k]+=sh});return d}
 function busListen(room,ch,cb,since){if(!room)return;const h=d=>{if(!d||!d.mid||seen.has(d.mid))return;seen.add(d.mid);cb(d)};
   try{const bc=new BroadcastChannel("hg-"+room+ch);bc.onmessage=e=>h(e.data)}catch(_){}
+  fbListen(room+ch,since,h);
   const open=()=>{try{const es=new EventSource(RELAY+room+ch+"/sse"+(since==="new"?"":"?since="+(since||"10m")));
     es.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.time&&(m.event==="open"||m.event==="keepalive"))srvOff=Date.now()-m.time*1000;
       if(m.event==="message")h(fixClock(JSON.parse(m.message),m.time))}catch(_){}};
-    es.onopen=()=>netStat("recv","ok");es.onerror=()=>{netStat("recv","down");if(es.readyState===2){setTimeout(open,3000)}}}catch(_){netStat("recv","down")}};open()}
+    es.onopen=()=>netStat("ntfy.recv","ok");es.onerror=()=>{netStat("ntfy.recv","down");if(es.readyState===2){setTimeout(open,3000)}}}catch(_){netStat("ntfy.recv","down")}};open()}
 
 /* ================= 卡片翻牌 ================= */
 function cardFaces(kind,c,mine){const col=kind==="chance"?"#f0b429":"#d9653f",name=kind==="chance"?"機會":"命運",list=c.up||c.down;
@@ -1512,6 +1547,7 @@ function Presenter(){
   function listenApp(){try{appES&&appES.close();appBC&&appBC.close()}catch(_){}
     const tp="hardgo-app-"+code();
     try{appBC=new BroadcastChannel(tp);appBC.onmessage=e=>onApp(e.data)}catch(_){}
+    fbListen(tp,"12h",onApp);
     try{appES=new EventSource(RELAY+tp+"/sse?since=12h");appES.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event==="message")onApp(JSON.parse(m.message))}catch(_){}}}catch(_){}}
   function simReps(){if(!sims.length)return;const ks=Object.keys(APP_EDGES),S=["暢通","暢通","狹窄可通過","施工阻斷"];
     for(let j=0;j<6;j++)setTimeout(()=>{const p=players[sims[Math.floor(Math.random()*sims.length)]];onApp({t:"rep",id:"sr"+rid(8),k:ks[Math.floor(Math.random()*ks.length)],st:S[Math.floor(Math.random()*S.length)],n:p?p.nick:"玩家"})},1500+j*1800)}
@@ -1606,12 +1642,12 @@ function Deck(P){
     const right=innerWidth-(innerWidth*.6-20)+16;$("#appDock").style.right=right+"px";
     if(appLoaded!==P.room){appLoaded=P.room;fr.src=APP_URL+"?embed=1#room="+P.room+"&go="+(pg||"map")}
     else if(pg)try{fr.contentWindow.postMessage({hardgo:"go",to:pg},"*")}catch(_){}}
-  function toggleApp(){appAuto=!appAuto;const s0=slides[ci];const on=appAuto&&(!!s0.dataset.app||true)&&!s0.classList.contains("full");document.body.classList.toggle("appon",on);$("#appBtn").classList.toggle("onb",appAuto);$("#appBtn").textContent=appAuto?"APP 自動：開":"APP 自動：關";
+  function toggleApp(){appAuto=!appAuto;opLog("hardgo-"+P.room,appAuto?"APP 自動開啟：開":"APP 自動開啟：關");const s0=slides[ci];const on=appAuto&&(!!s0.dataset.app||true)&&!s0.classList.contains("full");document.body.classList.toggle("appon",on);$("#appBtn").classList.toggle("onb",appAuto);$("#appBtn").textContent=appAuto?"APP 自動：開":"APP 自動：關";
     const s=slides[ci];appSync(s);const k=s.dataset.stop;if(STOPS[k]&&!ov)camStop(k)}
   function camStop(k){const S=STOPS[k],a=document.body.classList.contains("appon");cam(S.x+(1500-S.x)*(a?.22:.12),S.y+(1000-S.y)*.3,a?.58:.8,true)}
   function toggleOv(){if(ov){go(ci);return}ov=true;document.body.classList.add("overview");camOverview();bubble.classList.remove("on")}
   $("#cardModal").onclick=()=>$("#cardModal").classList.remove("on");
-  $("#cardBtn").onclick=()=>drawCard();const openApp=()=>window.open(APP_URL+"#room="+P.room,"hgapp");const oa=$("#openApp");if(oa)oa.onclick=openApp;$("#appBtn").onclick=toggleApp;$("#flashBtn").onclick=runFlash;$("#notesBtn").onclick=()=>{const m=$("#spkModal");const u=spkUrl();
+  $("#cardBtn").onclick=()=>drawCard();const openApp=()=>{opLog("hardgo-"+P.room,"切到 APP 網頁");window.open(APP_URL+"#room="+P.room,"hgapp")};const oa=$("#openApp");if(oa)oa.onclick=openApp;$("#appBtn").onclick=toggleApp;$("#flashBtn").onclick=runFlash;$("#notesBtn").onclick=()=>{const m=$("#spkModal");const u=spkUrl();
     m.innerHTML=`<div class="spkcard"><h3>講者頁：講稿＋計時＋遙控</h3><p class="soft">用講者自己的手機掃描（不要投影給聽眾看），或在這台電腦另開視窗。</p>
       <img class="qr" alt="講者頁 QR Code" src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=0&data=${encodeURIComponent(u)}" onerror="this.style.display='none'">
       <span class="url">${esc(u)}</span><div class="row" style="justify-content:center"><button class="btn" id="spkWin">在這台電腦開</button><button class="btn ghost" id="spkX">關閉</button></div></div>`;
@@ -1680,6 +1716,25 @@ document.querySelectorAll(".slide").forEach(sl=>{let d=0;sl.querySelectorAll(".k
 
 (()=>{const m=document.getElementById("cvModes");if(m)m.innerHTML=MODES.map(x=>`<span>${modeChip(x.k,34)}${esc(x.name.replace("輪行・",""))}</span>`).join("");
   const b=document.getElementById("cvInfoBtn"),pp=document.getElementById("cvPop");if(b)b.onclick=e=>{e.stopPropagation();pp.hidden=!pp.hidden};})();
+
+/* 下載操作紀錄：把 Firebase 上這一場的所有訊息整理成 CSV（Excel 可開） */
+async function exportLog(){const code=(document.querySelector("[data-room]")||{}).textContent||"";if(!FB_ON||!code){alertLine("沒有連上 Firebase，無法下載紀錄");return}
+  const room="hardgo-"+code,spk=localStorage.getItem("hg-spk")||"";
+  const src=[[room+"a","聽眾手機"],[room+"c","大螢幕廣播"],[room+"l","大螢幕操作"],["hardgo-app-"+code,"APP 回報"]].concat(spk?[[spk+"c","講者遙控"]]:[]);
+  const rows=[],nick={};
+  for(const [tp,lab] of src){try{const r=await fetch(FB_URL+"/hg/"+tp+".json");const d=await r.json();if(d)Object.keys(d).forEach(k=>rows.push({k,t:pushTime(k),lab,m:d[k]}))}catch(_){}}
+  rows.sort((a,b)=>a.t-b.t);rows.forEach(r=>{if(r.m&&r.m.t==="join")nick[r.m.id]=r.m.nick});
+  const TY={join:"加入",hello:"連線",ans:"任務作答",qa:"閃電／抽卡作答",state:"換頁",quiz:"出題",card:"抽卡",bonus:"搶答加分",cmd:"講者指令",op:"簡報操作",rep:"APP 路況回報"};
+  const det=m=>{if(!m)return"";switch(m.t){case"join":return`${m.nick}・${(MODES.find(x=>x.k===m.mode)||{name:m.mode}).name}`;case"ans":return`${m.task}：${JSON.stringify(m.v)}（${Math.round((m.ms||0)/100)/10} 秒）`;
+    case"qa":return`${m.ok?"答對":"答錯"}（${Math.round((m.ms||0)/100)/10} 秒）`;case"state":return`第 ${(m.step||0)+1} 頁 ${m.title||""}${m.task?"・任務 "+m.task:""}`;
+    case"quiz":return m.kind==="flash"?"閃電任務":"抽卡小任務";case"card":return`${m.kind==="chance"?"機會":"命運"} 第 ${(m.i||0)+1} 張`;case"bonus":return`第 ${m.rank} 名 +${m.add}`;
+    case"cmd":return m.c;case"op":return m.what;case"rep":return`${m.k||""} ${m.st||""}`;default:return""}};
+  const fmt=t=>new Date(t).toLocaleString("zh-TW",{hour12:false});
+  const esc2=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+  const csv=["時間,來源,類型,玩家,內容,原始資料"].concat(rows.map(r=>[fmt(r.t),r.lab,TY[r.m&&r.m.t]||(r.m&&r.m.t)||"",nick[r.m&&(r.m.id||r.m.to)]||(r.m&&r.m.n)||"",det(r.m),JSON.stringify(r.m)].map(esc2).join(","))).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download=`這裡好難GO_操作紀錄_${code}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function alertLine(t){const n=document.getElementById("net");if(n){n.className="warn open";n.innerHTML=`<i></i><span>${t}</span>`}}
+(()=>{const b=document.getElementById("dlLog");if(b)b.onclick=e=>{e.stopPropagation();exportLog()}})();
 </script>
 </body>
 </html>
