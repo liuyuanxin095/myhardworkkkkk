@@ -934,10 +934,21 @@ const UPQ_KEY="hardgo-upq-v1";
 function upOn(){return !!SHEET_URL&&S.settings.upload==="yes"}
 function upQueue(){try{return JSON.parse(localStorage.getItem(UPQ_KEY)||"[]")}catch(e){return []}}
 function upSave(q){try{localStorage.setItem(UPQ_KEY,JSON.stringify(q.slice(-30)))}catch(e){try{localStorage.setItem(UPQ_KEY,JSON.stringify(q.map(x=>({...x,photos:[]})).slice(-30)))}catch(x){}}}
-async function upPost(d){await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)})}
+let upLast="";
+async function upPost(d){const body=JSON.stringify(d);
+  try{const r=await fetch(SHEET_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body,redirect:"follow"});const t=await r.text();let j=null;try{j=JSON.parse(t)}catch(e){}
+    if(j&&j.ok===false){upLast="後台錯誤："+j.error;throw new Error("server")}
+    upLast=j?`後台已收到${j.photos?`，照片 ${j.photos} 張`:""}${j.photoError?`（照片失敗：${j.photoError}）`:""}`:/<html/i.test(t)?"後台回了網頁而不是資料：部署的「誰可以存取」可能不是「所有人」":"後台回覆："+t.slice(0,80);return j}
+  catch(e){if(e.message==="server")throw e;
+    await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body});upLast="已送出（這個瀏覽器看不到後台回覆）";return null}}
 async function upFlush(){if(!upOn())return;const q=upQueue();if(!q.length)return;const left=[];for(const d of q){try{await upPost(d)}catch(e){left.push(d)}}upSave(left)}
 function upload(d){if(!upOn())return;d={...d,id:S.uid+"-"+Date.now().toString(36),uid:S.uid,nick:myName(),room:S.room,at:Date.now()};
-  upPost(d).then(()=>{if(d.photos&&d.photos.length)toast(`已送出 ${d.photos.length} 張照片給團隊`);upFlush()}).catch(()=>{const q=upQueue();q.push(d);upSave(q);toast("網路不穩，這筆回報會在下次連上時補送")})}
+  upPost(d).then(j=>{if(j&&j.photoError)toast(upLast);else if(d.photos&&d.photos.length)toast(`已送出 ${d.photos.length} 張照片給團隊`);upFlush()}).catch(()=>{if(/^後台錯誤/.test(upLast)){toast(upLast);return}const q=upQueue();q.push(d);upSave(q);toast("網路不穩，這筆回報會在下次連上時補送")})}
+async function upTest(){if(!SHEET_URL){toast("還沒設定後台網址");return}toast("測試中…");
+  const c=document.createElement("canvas");c.width=160;c.height=120;const x=c.getContext("2d");x.fillStyle="#d9653f";x.fillRect(0,0,160,120);x.fillStyle="#fff";x.font="bold 20px sans-serif";x.fillText("TEST",50,68);
+  const d={kind:"edge",edge:"test",edgeName:"（測試）上傳測試",result:"測試",tags:["測試"],mode:MODES[S.mode][0],photos:[c.toDataURL("image/jpeg",.8)],id:S.uid+"-test"+Date.now().toString(36),uid:S.uid,nick:myName(),room:S.room,at:Date.now()};
+  try{await upPost(d)}catch(e){}
+  modal(`<b style="font-size:17px">上傳測試結果</b><p style="font-size:14px;line-height:1.7">${esc(upLast)}</p><p class="sub">成功的話，試算表「回報紀錄」會多一列「（測試）上傳測試」，雲端資料夾「這裡好難GO_回報照片」會多一張橘色的 TEST 圖。</p><button class="btn" data-close>好</button>`)}
 function askUpload(then){
   if(!SHEET_URL||S.settings.upload){then&&then();return}
   modal(`<b style="font-size:17px;font-family:var(--head)">要把回報分享給團隊嗎？</b>
@@ -1430,7 +1441,7 @@ function drawPrivacy(){
   $("#privacy").innerHTML=`<div class="row"><button class="back" id="pvBack">${ic("back")}我的</button></div><div class="ttl">隱私與定位設定</div>
     <div class="warnbox">待確認：以下預設值、資料保存期限與同意文字，需經法務與使用者測試確認，此處僅為示意。</div>
     ${seg("loc","定位方式","只在你按地圖右側定位鈕時讀取一次，不上傳、不存進手機，關掉頁面就消失",[["manual","手動打卡（預設）"],["use","使用時定位"],["off","關閉"]])}
-    ${SHEET_URL?seg("upload","回報與照片分享給團隊","上傳到團隊的 Google 試算表與雲端資料夾做研究，不含你的位置",[["yes","分享"],["no","只存在手機"]]):""}
+    ${SHEET_URL?seg("upload","回報與照片分享給團隊","上傳到團隊的 Google 試算表與雲端資料夾做研究，不含你的位置",[["yes","分享"],["no","只存在手機"]])+`<button class="btn ghost sm" id="upTestBtn">測試上傳到後台</button>`:""}
     ${seg("trail","軌跡保存","",[["none","不保存（預設）"],["7","7 天"],["30","30 天"]])}
     ${seg("name","公開名稱","",[["nick","暱稱"],["anon","匿名"]])}
     ${seg("showMode","讓同行夥伴看到我的移動方式","",[["off","不顯示（預設）"],["on","顯示"]])}
@@ -1441,6 +1452,7 @@ function drawPrivacy(){
   const viz=()=>{const r=S.settings.blur/800*50+10;$("#blurViz").innerHTML=`<svg viewBox="0 0 320 110"><path d="M0 55 H320 M100 0 V110 M230 0 V110" stroke="#fff" stroke-width="10"/><path d="M20 92 C80 64 140 64 170 55 S260 28 300 18" stroke="var(--pri)" stroke-width="4" fill="none" stroke-dasharray="5 5"/><circle cx="20" cy="92" r="${r}" fill="#2e2a25" opacity=".18"/><circle cx="300" cy="18" r="${r}" fill="#2e2a25" opacity=".18"/><text x="20" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#2e2a25">家</text><text x="300" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#2e2a25">公司</text></svg>`};viz();
   $("#pvBack").onclick=()=>go("me");
   $$("#privacy [data-k]").forEach(b=>b.onclick=()=>{S.settings[b.dataset.k]=b.dataset.v;save();drawPrivacy()});
+  const ut=$("#upTestBtn");if(ut)ut.onclick=upTest;
   $("#blurR").oninput=e=>{S.settings.blur=+e.target.value;$("#rTxt").textContent=S.settings.blur+" 公尺";viz();save()};
   $("#swPush").onclick=()=>{S.settings.push=!S.settings.push;save();drawPrivacy()};
 }
