@@ -911,7 +911,7 @@ function bindSheet(){
   const we=$("#walkEdge");if(we)we.onclick=()=>{const e=EDGES[S.sel];S.sel=null;startWalk([e[0],e[1]],{})};
   const rs=$("#resume");if(rs)rs.onclick=()=>{S.walk.min=false;rerender();focusLeg()};
   const ar=$("#arrive");if(ar)ar.onclick=()=>{S.walk.arrived=true;S.walk.scene=null;rerender()};
-  const pb=$("#photoBtn");if(pb)pb.onclick=()=>{camKey=S.walk.legs[S.walk.idx].k;$("#photoIn").click()};
+  const pb=$("#photoBtn");if(pb)pb.onclick=()=>{camKey=S.walk.legs[S.walk.idx].k;if(SHEET_URL&&!S.settings.upload)askUpload(()=>$("#photoIn").click());else $("#photoIn").click()};
   $$("#wtags .chip").forEach(c=>c.onclick=()=>{const w=S.walk;w.tags=w.tags||[];const t=c.textContent;w.tags.includes(t)?w.tags.splice(w.tags.indexOf(t),1):w.tags.push(t);c.classList.toggle("on")});
   $$(".rate [data-r]").forEach(b=>b.onclick=()=>rate(b.dataset.r));
   const pw=$("#pauseW");if(pw)pw.onclick=()=>{S.walk.min=true;save();toast("已暫停，進度保留。按下方「探路中」就能接續");rerender()};
@@ -926,7 +926,29 @@ function nodeTap(k){
 }
 function focusLeg(){const w=S.walk;if(!w)return;const lg=w.legs[w.idx];focusNodes([lg.from,lg.to])}
  
-/* 照片（只存在本頁記憶體，不上傳） */
+/* ================= 回報上傳到團隊後台（Google 試算表＋雲端資料夾，透過 Apps Script） ================= */
+/* ?sheet=<網頁應用程式網址> 可覆蓋 SHEET_DEFAULT；使用者同意後才上傳，失敗的會排隊下次再送 */
+const SHEET_DEFAULT="https://script.google.com/macros/s/AKfycbz1MeqbUMg-SAVIRMNuWBzqOD8KvlWlxCWjPz2aaStJbHhtpJsDAjTh-Cu2LeBurMOq9w/exec";
+const SHEET_URL=(new URLSearchParams(location.search).get("sheet")||SHEET_DEFAULT).trim();
+const UPQ_KEY="hardgo-upq-v1";
+function upOn(){return !!SHEET_URL&&S.settings.upload==="yes"}
+function upQueue(){try{return JSON.parse(localStorage.getItem(UPQ_KEY)||"[]")}catch(e){return []}}
+function upSave(q){try{localStorage.setItem(UPQ_KEY,JSON.stringify(q.slice(-30)))}catch(e){try{localStorage.setItem(UPQ_KEY,JSON.stringify(q.map(x=>({...x,photos:[]})).slice(-30)))}catch(x){}}}
+async function upPost(d){await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)})}
+async function upFlush(){if(!upOn())return;const q=upQueue();if(!q.length)return;const left=[];for(const d of q){try{await upPost(d)}catch(e){left.push(d)}}upSave(left)}
+function upload(d){if(!upOn())return;d={...d,id:S.uid+"-"+Date.now().toString(36),uid:S.uid,nick:myName(),room:S.room,at:Date.now()};
+  upPost(d).then(()=>{if(d.photos&&d.photos.length)toast(`已送出 ${d.photos.length} 張照片給團隊`);upFlush()}).catch(()=>{const q=upQueue();q.push(d);upSave(q);toast("網路不穩，這筆回報會在下次連上時補送")})}
+function askUpload(then){
+  if(!SHEET_URL||S.settings.upload){then&&then();return}
+  modal(`<b style="font-size:17px;font-family:var(--head)">要把回報分享給團隊嗎？</b>
+    <p style="font-size:14px;line-height:1.75">同意後，你的回報（路段、路況、標籤、移動方式、暱稱）和拍的照片，會上傳到「這裡好難GO！」團隊的 Google 試算表與雲端資料夾，用來研究哪些路需要改善。</p>
+    <div class="warnbox">拍照時請避開路人的臉和車牌。不會上傳你的位置；隨時可以在「我的 → 隱私與定位設定」關掉。</div>
+    <div class="row" style="gap:8px"><button class="btn ghost" id="upNo" style="flex:1">只存在手機</button><button class="btn" id="upYes" style="flex:1.4">同意上傳</button></div>`);
+  $("#upYes").onclick=()=>{S.settings.upload="yes";save();closeModal();toast("謝謝！之後的回報會一起送給團隊");upFlush();then&&then()};
+  $("#upNo").onclick=()=>{S.settings.upload="no";save();closeModal();then&&then()};
+}
+const photoNote=()=>upOn()?"照片會跟回報一起送給團隊":"照片只存在這支手機，不會上傳";
+/* 照片（送出前先放在本頁記憶體） */
 const PHOTOS={};let camKey=null;
 function thumbs(k){const a=PHOTOS[k]||[];return a.length?`<div class="thumbs">${a.map((u,i)=>`<div><img alt="回報照片" src="${u}"><button data-del="${k}|${i}" aria-label="刪除">×</button></div>`).join("")}</div>`:""}
 $("#photoIn").onchange=e=>{
@@ -969,6 +991,7 @@ function rate(r){
     msg=`已更新地圖 +${pts} 點`+(gap?"（補資料 +10）":"")+(w.party.length?`（同行 +${5*w.party.length}）`:"");
     addLog(`驗證 ${eName(lg.k)}：${SSHORT[r]}（+${pts}）`);S.tut.verify=true;
   }else{S.rejected++;S.pts+=5;w.earned+=5;msg="謝謝回報！你看到的跟最近的資料不同，已請下一位經過的人幫忙確認。先給 +5 參與點，確認後再補發";addLog(`待確認 ${eName(lg.k)}：你回報${SSHORT[r]}（+5）`)}
+  upload({kind:"edge",edge:lg.k,edgeName:eName(lg.k),result:SSHORT[r]+(match?"":"（待確認）"),tags:(w.tags||[]).slice(),mode:MODES[S.mode][0],photos:(PHOTOS[lg.k]||[]).slice()});
   if((PHOTOS[lg.k]||[]).length){addLog(`附 ${PHOTOS[lg.k].length} 張照片：${eName(lg.k)}`);delete PHOTOS[lg.k]}
   (S.myEdges=S.myEdges||{})[lg.k]=1;
   if(w.theme)TH(w.theme).done[lg.k]=1;
@@ -1112,7 +1135,7 @@ function drawMission(){
     const keep=navShop;go("map");navShop=keep;mapShop=keep;setTimeout(()=>{fit(pts);toast("黃色方塊是任務店家，點它可以回到任務")},60)};
   $$("#mission [data-tog]").forEach(b=>b.onclick=()=>{v[b.dataset.tog]=v[b.dataset.tog]?0:1;save();drawMission()});
   $$("#mission [data-set]").forEach(b=>b.onclick=()=>{const x=b.dataset.v;v[b.dataset.set]=/^\d$/.test(x)?+x:x;save();drawMission()});
-  const mp=$("#mPhoto");if(mp)mp.onclick=()=>{camKey="m:"+d.id;$("#photoIn").click()};
+  const mp=$("#mPhoto");if(mp)mp.onclick=()=>{camKey="m:"+d.id;if(SHEET_URL&&!S.settings.upload)askUpload(()=>$("#photoIn").click());else $("#photoIn").click()};
   $$("#mission .thumbs [data-del]").forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.del.split("|");PHOTOS[k].splice(+i,1);drawMission()});
   $("#mSubmit").onclick=()=>{
     let bad="";
@@ -1120,6 +1143,8 @@ function drawMission(){
     else if(d.type==="mystery"){if(!MCHK.every(c=>v[c[0]]))bad="清單 5 項都要回答「有」或「沒有」";else if(!v.star)bad="請給整體體驗評分"}
     else if(!bingoLines(v).length)bad="還沒連成一條線，再找找看";
     if(bad){toast(bad);return}
+    const sum=d.type==="taste"?`口味 ${v.star} 星・門口${({flat:"無階梯",ramp:"有斜坡",step:"有階梯"})[v.entry]}`:d.type==="mystery"?`體驗 ${v.star} 星・`+MCHK.map(c=>c[1]+(v[c[0]]==="y"?"：有":"：沒有")).join("、"):`賓果連成 ${bingoLines(v).length} 條・找到 ${BING.filter((_,i)=>v["c"+i]).length} 項`;
+    upload({kind:"mission",task:d.name+(navShop&&SHOPS[navShop]?`（${SHOPS[navShop].n}）`:""),result:sum,tags:[],mode:MODES[S.mode][0],photos:(PHOTOS["m:"+d.id]||[]).slice()});
     m.done=true;m.code=Math.random().toString(36).slice(2,8).toUpperCase();S.redeemed.push({n:d.coupon,code:m.code});delete PHOTOS["m:"+d.id];
     const bn={taste:"試吃評審",mystery:"神秘客",bingo:"賓果達人"}[d.type];if(!S.badges.includes(bn))S.badges.push(bn);
     S.tut.mission=true;addLog(`完成商家任務「${d.name}」`);save();
@@ -1405,6 +1430,7 @@ function drawPrivacy(){
   $("#privacy").innerHTML=`<div class="row"><button class="back" id="pvBack">${ic("back")}我的</button></div><div class="ttl">隱私與定位設定</div>
     <div class="warnbox">待確認：以下預設值、資料保存期限與同意文字，需經法務與使用者測試確認，此處僅為示意。</div>
     ${seg("loc","定位方式","只在你按地圖右側定位鈕時讀取一次，不上傳、不存進手機，關掉頁面就消失",[["manual","手動打卡（預設）"],["use","使用時定位"],["off","關閉"]])}
+    ${SHEET_URL?seg("upload","回報與照片分享給團隊","上傳到團隊的 Google 試算表與雲端資料夾做研究，不含你的位置",[["yes","分享"],["no","只存在手機"]]):""}
     ${seg("trail","軌跡保存","",[["none","不保存（預設）"],["7","7 天"],["30","30 天"]])}
     ${seg("name","公開名稱","",[["nick","暱稱"],["anon","匿名"]])}
     ${seg("showMode","讓同行夥伴看到我的移動方式","",[["off","不顯示（預設）"],["on","顯示"]])}
@@ -1457,7 +1483,7 @@ const GUIDE={
     try:["上方切換<b>步行／輪行／推車・行李／自行車</b>，時間和建議路線會跟著變","下方面板選<b>起點、終點</b>，看要走幾分鐘、可信度多少","四種移動方式的時間會並排比較，點一下就能切換","按中間的<b>探路</b>鈕，照這條路線出發","點地圖上任一段<b>路</b>，看幾個人驗證過","右側按鈕：看全區、衛星圖、<b>定位我</b>、<b>YouBike 站點</b>","點左上的<b>示範時間</b>，可以快轉一天看資料怎麼過期","右上「<b>線上 N 人</b>」：同場次的人回報的路況會即時出現在你的地圖上"],
     tip:"下方面板可以上下拖曳；金色 $ 是企業懸賞路段；放大地圖會看到黃色方塊的任務店家。"},
   walk:{name:"邊走邊驗證",tag:"探路中",what:"一次走一段。走完就回報這段好不好走，地圖會立刻更新，你也會拿到點數。",
-    try:["看綠色閃動的那一段，走過去","點<b>暢通／狹窄／過不去</b>回報，自動跳下一段","想加說明可以先點標籤或<b>拍照</b>（照片只存在你的手機）","臨時有事按<b>暫停</b>，之後從中間的「探路中」接續"],
+    try:["看綠色閃動的那一段，走過去","點<b>暢通／狹窄／過不去</b>回報，自動跳下一段","想加說明可以先點標籤或<b>拍照</b>（第一次拍照會問你要不要把回報分享給團隊）","臨時有事按<b>暫停</b>，之後從中間的「探路中」接續"],
     tip:"補上資料過期的路段多 +10 點；和夥伴一起走每段再多 +5 點。回報和最近資料不同也沒關係，會請下一位經過的人確認。"},
   tasks:{name:"任務",tag:"三種任務",what:"除了自由探路，也可以挑任務來玩，拿徽章和懸賞。",
     try:["<b>主題路線</b>：一個月內走完一條拿徽章，可以分好幾次走","<b>商家任務</b>：豆漿蛋糕試吃、飲品神秘客、屈臣氏店內賓果","<b>企業懸賞</b>：企業想知道某段路好不好走，走完就有獎勵","記得領上方的<b>每日登入</b>點數"],
@@ -1512,7 +1538,7 @@ const hashGo=()=>goTo((location.hash.match(/go=([a-z0-9]+)/)||[])[1]);
 hashGo();window.addEventListener("hashchange",hashGo);
 window.addEventListener("message",e=>{const d=e.data;if(d&&d.hardgo==="go")goTo(d.to)});// 簡報可用 postMessage({hardgo:"go",to:"tasks"}) 切頁
 net.connect();
-loadGeo();resolveShops();if(S.me&&S.route.from==="me")updateMeLeg();
+loadGeo();resolveShops();setTimeout(upFlush,3000);if(S.me&&S.route.from==="me")updateMeLeg();
 window.__app={get S(){return S}};
 })();
 </script>
