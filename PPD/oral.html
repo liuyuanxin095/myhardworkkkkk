@@ -547,6 +547,11 @@ body.cov #world{filter:grayscale(.85);opacity:.35}
 #net i{width:10px;height:10px;border-radius:50%;background:#5e8f55}#net.warn i{background:#f0b429}#net.bad i{background:#c8553a}
 #net span{display:none}#net.open span,#net.warn span,#net.bad span{display:inline}
 #net:not(.ok):not(.warn):not(.bad) i{background:#bbb}
+.cover2 .cvkeys{position:relative;display:flex;align-items:center;justify-content:center;gap:12px}
+.cover2 .team{font-size:15px;color:var(--soft);font-weight:400;letter-spacing:.08em}.cover2 .team span{color:var(--pri);font-weight:400;margin-right:12px}
+.keyq{width:34px;min-width:34px;padding:0!important;border-radius:50%!important;font-weight:800;flex:none}
+.keypop{position:fixed;right:24px;bottom:96px;background:#fffdf8;border-radius:14px;box-shadow:var(--sh2);padding:12px 16px;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:14px;z-index:4;text-align:left}
+.keypop b{grid-column:1/-1}.keypop[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -594,7 +599,8 @@ body.cov #world{filter:grayscale(.85);opacity:.35}
       <button class="cvinfo" id="cvInfoBtn">場次設定</button>
       <div class="cvpop" id="cvPop" hidden><p>場次 <b data-room></b>・<span data-count="join">0</span> 人已加入</p><span class="url" data-url></span><button class="btn sm" id="newRoom">開新場次</button><button class="btn sm ghost" id="dlLog">下載這場的操作紀錄（CSV）</button></div>
     </div>
-    <p class="hint cvkeys">→ 擲骰前進　｜　A 開關 APP　｜　P 切到 APP 網頁　｜　S 講者頁　｜　C 抽卡　｜　L 閃電任務　｜　O 全覽　｜　F 全螢幕</p>
+    <div class="cvkeys"><p class="team"><span>不要難過</span>白翊群・丁恩筠・林嵩庭・鍾凱珺・藍婕瑜・劉芫昕</p>
+</div>
   </div>
 </section>
 
@@ -864,7 +870,7 @@ body.cov #world{filter:grayscale(.85);opacity:.35}
   <label class="nbtn tiny"><input type="checkbox" id="autoFlash" checked> 自動閃電</label>
   <button class="nbtn" id="notesBtn" title="另開視窗，放在講者自己的螢幕">講者頁</button>
   <button class="nbtn" id="fsBtn">全螢幕</button>
-  <button class="nbtn tiny" id="simBtn" title="排練或沒網路時，用假資料示範">模擬 30 位聽眾</button>
+  <button class="nbtn tiny" id="simBtn" title="排練或沒網路時，用假資料示範">模擬 30 位聽眾</button><button class="nbtn keyq" id="keyQ" title="快捷鍵說明" aria-label="快捷鍵說明">?</button><div class="keypop" id="keyPop" hidden><b>快捷鍵</b><span>→ 擲骰前進</span><span>A 開關 APP</span><span>P 切到 APP 網頁</span><span>S 講者頁</span><span>C 抽卡</span><span>L 閃電任務</span><span>O 全覽</span><span>F 全螢幕</span></div>
 </nav>
 
 <div id="cardModal"><div class="flip" id="flip"><div class="fb" id="fBack"></div><div class="ff" id="fFront"></div></div></div>
@@ -1735,6 +1741,8 @@ async function exportLog(){const code=(document.querySelector("[data-room]")||{}
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download=`這裡好難GO_操作紀錄_${code}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 function alertLine(t){const n=document.getElementById("net");if(n){n.className="warn open";n.innerHTML=`<i></i><span>${t}</span>`}}
 (()=>{const b=document.getElementById("dlLog");if(b)b.onclick=e=>{e.stopPropagation();exportLog()}})();
+
+(()=>{const q=document.getElementById("keyQ"),k=document.getElementById("keyPop");if(q)q.onclick=e=>{e.stopPropagation();k.hidden=!k.hidden}})();
 </script>
 </body>
 </html>
