@@ -513,6 +513,36 @@ body.cov #world{filter:grayscale(.85);opacity:.35}
 .tc .num{white-space:nowrap}
 @container (max-width:170px){.tch{flex-direction:column;align-items:flex-start;gap:8px}.tc .num{font-size:46px}}
 .timeline .tc .num{font-size:46px}@media (max-height:820px){.timeline .tc .num{font-size:38px}}
+
+/* 第八輪 */
+.tcs>.tc:not(.hl):not(.plc){background:none;box-shadow:none;border-radius:0;padding:4px 18px}
+.tcs.t2c>.tc:not(.hl):not(.plc):nth-child(2n),.tcs.t3c>.tc:not(.hl):not(.plc):not(:first-child),.tcs.t4c>.tc:not(.hl):not(.plc):not(:first-child){border-left:2px solid #eadfcd}
+.tcs>.tc.hl{padding:18px 20px}
+.timeline .tc{border-top:none}
+.dgbox{background:none;box-shadow:none;padding:0}
+.cyc{background:none;box-shadow:none;border-top:2px dashed #eadfcd;border-radius:0;padding-top:12px}
+.tch{align-items:flex-start!important;flex-direction:row!important}
+.tch .ib{width:52px;height:52px;border-radius:16px}.tch .ib svg{width:28px;height:28px}
+.tch>div{padding-top:2px}
+@container (max-width:200px){.tch .ib{width:40px;height:40px;border-radius:12px}.tch .ib svg{width:22px;height:22px}.tch{gap:10px}}
+.ib.lg{background:#fff;box-shadow:0 0 0 2px #eadfcd;width:auto!important;min-width:52px;padding:0 8px;gap:6px}
+.ib.lg .logos{display:flex;gap:6px;align-items:center}.ib.lg img{width:30px;height:30px;border-radius:6px;object-fit:contain}
+.cover2 .cvroom{font-size:20px;font-weight:600}
+.cvmodes{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;background:#fffdf8;color:var(--ink);border-radius:14px;padding:12px 14px;width:100%}
+.cvmodes span{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600}
+.cvinfo{background:none;border:1.5px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:4px 14px;font:inherit;font-size:14px;cursor:pointer}
+.cvpop{position:absolute;right:0;bottom:-8px;transform:translateY(100%);background:#fffdf8;color:var(--ink);border-radius:16px;box-shadow:var(--sh2);padding:12px 14px;width:300px;display:flex;flex-direction:column;gap:8px;z-index:3;font-size:15px}
+.cvpop .url{color:var(--soft)!important;font-size:12px;word-break:break-all}
+.cover2 .cvr{position:relative}
+.lw{font-size:13px;background:#fff4dc;color:#8a5a00;border-radius:8px;padding:6px 8px;max-width:230px;text-align:center}
+.who{display:grid!important;grid-template-columns:repeat(4,72px);justify-content:center;gap:0 14px!important;align-items:end}
+.who div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:700}
+.tc.plc{display:flex;flex-direction:column}
+.plc .plnet{margin-top:auto;border-top:2px dashed #e6dbc4;padding-top:8px}
+.plc .unit{align-self:flex-end;font-size:14px;color:#a39885;font-weight:500;margin-top:-4px}
+.cvpop[hidden]{display:none!important}.ib.lg .mono{display:flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 4px;border-radius:6px;background:var(--priSoft);color:var(--pri);font-size:14px;font-weight:800}
+.who .wn{font-style:normal;font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap}.who svg{display:block}
+.tcs>.tc .num{font-size:min(60px,18cqi)}.timeline .tc .num{font-size:min(46px,17cqi)}
 </style>
 </head>
 <body>
@@ -554,12 +584,11 @@ body.cov #world{filter:grayscale(.85);opacity:.35}
       <div class="cvsteps"><span><b>1</b>掃碼建立身分</span><span><b>2</b>跟著小GO 走</span><span><b>3</b>搶答拿分</span></div>
     </div>
     <div class="cvr">
-      <img class="qr" data-qr alt="加入的 QR Code">
-      <p class="cvroom">場次 <b data-room></b></p>
-      <p class="cvjoin"><span class="num" data-count="join">0</span> 人已上棋盤</p>
-      <div data-chart="modes"></div>
-      <p class="hint"><button class="btn sm ghost" id="newRoom">開新場次</button></p>
-      <span class="url" data-url></span>
+      <img class="qr" data-qr alt="加入的 QR Code"><p class="lw" data-localwarn hidden>目前是本機檔案，手機掃不到。請用 GitHub Pages 網址開簡報。</p>
+      <p class="cvroom">掃碼加入，選一種移動方式</p>
+      <div class="cvmodes" id="cvModes"></div>
+      <button class="cvinfo" id="cvInfoBtn">場次設定</button>
+      <div class="cvpop" id="cvPop" hidden><p>場次 <b data-room></b>・<span data-count="join">0</span> 人已加入</p><span class="url" data-url></span><button class="btn sm" id="newRoom">開新場次</button></div>
     </div>
     <p class="hint cvkeys">→ 擲骰前進　｜　A 開關 APP　｜　P 切到 APP 網頁　｜　S 講者頁　｜　C 抽卡　｜　L 閃電任務　｜　O 全覽　｜　F 全螢幕</p>
   </div>
@@ -570,9 +599,9 @@ body.cov #world{filter:grayscale(.85);opacity:.35}
   <h2>困難不只在路上，也在資訊裡</h2>
   <div class="body">
     <div class="tcs t3c">
-      <div class="tc"><span class="num">125 萬</span><h3>身心障礙者</h3><p>占全國人口 5.39%</p></div>
-      <div class="tc"><span class="num">50.24%</span><h3>是 65 歲以上</h3><p>高齡化讓需求一起變大</p></div>
-      <div class="tc"><span class="num">2025</span><h3>上市櫃公司</h3><p>全面編製永續報告書</p></div>
+      <div class="tc"><span class="num" data-roll>125 萬</span><h3>身心障礙者</h3><p>占全國人口 5.39%</p></div>
+      <div class="tc"><span class="num" data-roll>50.24%</span><h3>是 65 歲以上</h3><p>高齡化讓需求一起變大</p></div>
+      <div class="tc"><span class="num" data-roll>2025</span><h3>上市櫃公司</h3><p>全面編製永續報告書</p></div>
     </div>
     <div class="tcs t2c">
       <div class="tc"><span class="ib" data-i="wheel"></span><h3>輪椅族卡關的地方</h3><ul class="dot"><li>樓梯、落差、臨時施工</li><li>電梯故障、人潮擁擠</li><li><b class="pri">資訊找不到、沒更新</b></li></ul></div>
@@ -588,9 +617,9 @@ body.cov #world{filter:grayscale(.85);opacity:.35}
   <div class="kicker">競爭分析</div>
   <h2>已經有地圖了，我們差在哪</h2>
   <div class="body tcs t3c">
-    <div class="tc"><span class="ib" data-i="pin"></span><span class="tag">直接競爭</span><h3>Wheelmap・Project Sidewalk</h3><p>群眾標記無障礙地點</p><p class="miss">缺：更新不一、沒有持續資金</p></div>
-    <div class="tc"><span class="ib" data-i="cam"></span><span class="tag">間接競爭</span><h3>Field Agent</h3><p>付費請民眾拍照回報</p><p class="miss">缺：只做零售調查，不做公益</p></div>
-    <div class="tc"><span class="ib" data-i="map"></span><span class="tag">替代方案</span><h3>Google Maps・政府圖資</h3><p>通用地圖、基礎設施</p><p class="miss">缺：入口階梯、落差、臨時施工</p></div>
+    <div class="tc"><span class="ib lg"><span class="logos"><img src="https://www.google.com/s2/favicons?domain=wheelmap.org&sz=128" alt="Wheelmap" title="Wheelmap" onerror="this.outerHTML='<b class=&quot;mono&quot; title=&quot;Wheelmap&quot;>W</b>'"><img src="https://www.google.com/s2/favicons?domain=projectsidewalk.org&sz=128" alt="Project Sidewalk" title="Project Sidewalk" onerror="this.outerHTML='<b class=&quot;mono&quot; title=&quot;Project Sidewalk&quot;>PS</b>'"></span></span><span class="tag">直接競爭</span><h3>Wheelmap・Project Sidewalk</h3><p>群眾標記無障礙地點</p><p class="miss">缺：更新不一、沒有持續資金</p></div>
+    <div class="tc"><span class="ib lg"><span class="logos"><img src="https://www.google.com/s2/favicons?domain=fieldagent.net&sz=128" alt="Field Agent" title="Field Agent" onerror="this.outerHTML='<b class=&quot;mono&quot; title=&quot;Field Agent&quot;>FA</b>'"></span></span><span class="tag">間接競爭</span><h3>Field Agent</h3><p>付費請民眾拍照回報</p><p class="miss">缺：只做零售調查，不做公益</p></div>
+    <div class="tc"><span class="ib lg"><span class="logos"><img src="https://www.google.com/s2/favicons?domain=maps.google.com&sz=128" alt="Google Maps" title="Google Maps" onerror="this.outerHTML='<b class=&quot;mono&quot; title=&quot;Google Maps&quot;>G</b>'"><img src="https://www.google.com/s2/favicons?domain=data.gov.tw&sz=128" alt="政府資料開放平臺" title="政府資料開放平臺" onerror="this.outerHTML='<b class=&quot;mono&quot; title=&quot;政府資料開放平臺&quot;>政</b>'"></span></span><span class="tag">替代方案</span><h3>Google Maps・政府圖資</h3><p>通用地圖、基礎設施</p><p class="miss">缺：入口階梯、落差、臨時施工</p></div>
   </div>
   <div class="band">我們的差異：<b>在地微觀資訊</b>＋<b>企業公益資金</b>＋<b>資料過期就重新勘查</b></div>
 </section>
@@ -711,7 +740,7 @@ body.cov #world{filter:grayscale(.85);opacity:.35}
     <div class="tc"><h3>策略合作</h3><span class="num" data-roll>60 萬起</span><p>2,000 筆・客製化數據<br>直接成本約 18 萬</p></div>
   </div>
   <div class="tcs t2c">
-    <div class="tc"><span class="ib" data-i="chart"></span><h3>企業買到</h3><p>障礙熱點分析、員工公益參與紀錄、社會影響力報告</p></div>
+    <div class="tc"><span class="ib" data-i="report"></span><h3>企業買到</h3><p>障礙熱點分析、員工公益參與紀錄、社會影響力報告</p></div>
     <div class="tc"><span class="ib" data-i="lock"></span><h3>付款</h3><p>簽約 40%・期中 40%・結案 20%；確認資金後才發有酬任務</p></div>
   </div>
 </section>
@@ -789,18 +818,15 @@ body.cov #world{filter:grayscale(.85);opacity:.35}
     <div class="tc plc"><div class="plh"><span class="tag">2027</span><b>驗證期</b></div>
         <div class="plbar"><i class="r" data-w="23"></i><span>營收 <b>95</b></span></div><p class="f">試辦 5 份×10＋年度 3 份×30×半年</p>
         <div class="plbar"><i class="e" data-w="65"></i><span>支出 <b>273.5</b></span></div><p class="f">開發 80＋固定 160＋直接 33.5</p>
-        <div class="plnet"><span>當年</span><span class="num neg" data-roll>−178.5</span></div>
-        <p class="f">累計 <b>−178.5</b></p></div>
+        <p class="f">累計 <b>−178.5</b></p><div class="plnet"><span>當年</span><span class="num neg" data-roll>−178.5</span></div><span class="unit">萬元</span></div>
     <div class="tc plc"><div class="plh"><span class="tag">2028</span><b>成長期</b></div>
         <div class="plbar"><i class="r" data-w="57"></i><span>營收 <b>240</b></span></div><p class="f">年度 6 份×30＋策略 1 份×60</p>
         <div class="plbar"><i class="e" data-w="55"></i><span>支出 <b>232</b></span></div><p class="f">固定 160＋直接 72</p>
-        <div class="plnet"><span>當年</span><span class="num pos" data-roll>＋8</span></div>
-        <p class="f">累計 <b>−170.5</b></p></div>
+        <p class="f">累計 <b>−170.5</b></p><div class="plnet"><span>當年</span><span class="num pos" data-roll>＋8</span></div><span class="unit">萬元</span></div>
     <div class="tc plc"><div class="plh"><span class="tag">2029</span><b>擴張期</b></div>
         <div class="plbar"><i class="r" data-w="100"></i><span>營收 <b>420</b></span></div><p class="f">年度 10 份×30＋策略 2 份×60</p>
         <div class="plbar"><i class="e" data-w="75"></i><span>支出 <b>316</b></span></div><p class="f">固定 190＋直接 126</p>
-        <div class="plnet"><span>當年</span><span class="num pos" data-roll>＋104</span></div>
-        <p class="f">累計 <b>−66.5</b></p></div>
+        <p class="f">累計 <b>−66.5</b></p><div class="plnet"><span>當年</span><span class="num pos" data-roll>＋104</span></div><span class="unit">萬元</span></div>
   </div>
   <div class="band big">平衡點：固定成本 <b>160</b> ÷ 每份年度合約賺 <b>21</b>（售價 30－直接成本 9）＝ <b>7.62 → 8 份年度合約</b>。三年累計還差 66.5，2030 回收。</div>
 </section>
@@ -857,6 +883,7 @@ const HELP_PER_REPORT=37;        // 每筆回報預估幫助人數（假設值�
 const APP_URL="https://liuyuanxin095.github.io/myhardworkkkkk/PPD/app.html"; // 合併版 APP 的網址（GitHub Pages）
 
 const ICON={
+  report:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 17v-3M12 17v-5M15 17v-2"/><path d="M9 9h3"/>',
   walk:'<circle cx="12" cy="4.5" r="1.6"/><path d="M11 8l-2 5 3 2 1 5M11 8l3 3 3 1M9 13l-3 6"/>',
   lug:'<rect x="9" y="9" width="8" height="10" rx="2"/><path d="M11 9V6h4v3M5 5v14"/>',
   cart:'<path d="M5 6h2l2 8h9l2-6H8"/><circle cx="10" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/>',
@@ -1219,16 +1246,23 @@ const seen=new Set();
 function busSend(room,ch,data){if(!room)return;data.mid=data.mid||rid(10);data.ts=Date.now();
   try{new BroadcastChannel("hg-"+room+ch).postMessage(data)}catch(_){}
   fetch(RELAY+room+ch,{method:"POST",body:JSON.stringify(data)}).catch(()=>{})}
+/* 各裝置時鐘可能差幾十秒：用中繼伺服器的時間把對方的時間戳換算成本機時間 */
+let srvOff=null;const SHIFT_KEYS=["ts","ends","t0","slideT0"];
+function fixClock(d,srvSec){if(srvOff==null||!srvSec||!d.ts)return d;const sh=(srvSec*1000-d.ts)+srvOff;
+  if(Math.abs(sh)>2000)SHIFT_KEYS.forEach(k=>{if(typeof d[k]==="number"&&d[k]>1e12)d[k]+=sh});return d}
 function busListen(room,ch,cb,since){if(!room)return;const h=d=>{if(!d||!d.mid||seen.has(d.mid))return;seen.add(d.mid);cb(d)};
   try{const bc=new BroadcastChannel("hg-"+room+ch);bc.onmessage=e=>h(e.data)}catch(_){}
-  try{const es=new EventSource(RELAY+room+ch+"/sse?since="+(since||"10m"));es.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event==="message")h(JSON.parse(m.message))}catch(_){}}}catch(_){}}
+  const open=()=>{try{const es=new EventSource(RELAY+room+ch+"/sse"+(since==="new"?"":"?since="+(since||"10m")));
+    es.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.time&&(m.event==="open"||m.event==="keepalive"))srvOff=Date.now()-m.time*1000;
+      if(m.event==="message")h(fixClock(JSON.parse(m.message),m.time))}catch(_){}};
+    es.onerror=()=>{if(es.readyState===2){setTimeout(open,3000)}}}catch(_){}};open()}
 
 /* ================= 卡片翻牌 ================= */
 function cardFaces(kind,c,mine){const col=kind==="chance"?"#f0b429":"#d9653f",name=kind==="chance"?"機會":"命運",list=c.up||c.down;
   const back=`<div class="cardface" style="background:${col}"><span>${name}</span><small>這裡好難GO！</small></div>`;
   let me="";if(mine){const hit=list.includes(mine);me=`<div class="me ${hit?(c.up?"up":"down"):""}">${hit?(c.up?"你受惠了 +30 點":"你卡關了，記下來 +10 點"):"這張卡跟你的角色無關"}</div>`}
   const front=`<div class="cardface front"><div class="cmh" style="background:${col}">${name}</div><div class="cmb"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>
-    <div class="who">${MODES.map(m=>`<div class="${list.includes(m.k)?"":"dim"}">${modeChip(m.k,mine?40:52)}<br>${esc(m.name.replace("輪行・",""))}</div>`).join("")}</div>${me}
+    <div class="who">${MODES.map((m,j)=>`<div class="${list.includes(m.k)?"":"dim"}"><svg viewBox="-46 -84 92 96" width="${mine?54:66}">${avToken(j%AVS.length,m.k)}</svg><em class="wn">${esc(m.name.replace("輪行・",""))}</em></div>`).join("")}</div>${me}
     <p class="hint">接著是 ${QUIZ_SEC} 秒小任務，答對 +20 點，結束才公布</p></div></div>`;
   return{back,front}}
 function showFlip(root,kind,c,mine){const f=cardFaces(kind,c,mine);$(".fb",root).innerHTML=f.back;$(".ff",root).innerHTML=f.front;
@@ -1353,7 +1387,7 @@ function PhoneApp(room){
     if(d.t==="quiz"&&d.ends>Date.now()+3000&&!ans["r"+d.rid]){ans["r"+d.rid]=1;save();el.dataset.auto="";quizRound(d)}
     if(d.t==="bonus"&&d.to===id&&!ans["b"+d.task]){ans["b"+d.task]=1;pts+=d.add;save();const p=$("#ptn");if(p)p.textContent=pts;toast(`你是第 ${d.rank} 快！ +${d.add} 點`)}
   }
-  busListen(room,"c",onCtl,"all");
+  busListen(room,"c",onCtl,"30m");
   if(me){play();if(me.av==null){const f=readAppId();me.av=f?f.av:0;save()}busSend(room,"a",{t:"join",id,nick:me.nick,mode:me.mode,av:me.av});busSend(room,"a",{t:"hello",id})}else join();
 }
 
@@ -1362,6 +1396,7 @@ function Presenter(){
   let room=localStorage.getItem("hg-room");if(!room){room="hardgo-"+rid(8);localStorage.setItem("hg-room",room)}
   const players={};let state={t:"state"},order=[],quiz=null;const fast={};
   function setupJoin(){const url=location.href.split("#")[0].split("?")[0]+"#play="+room;
+    const local=/^(file:|http:\/\/(localhost|127\.|192\.168\.|10\.))/.test(location.href);$$("[data-localwarn]").forEach(e=>e.hidden=!local);
     $$("[data-url]").forEach(e=>e.textContent=url);$$("[data-room]").forEach(e=>e.textContent=room.replace("hardgo-",""));
     $$("[data-qr]").forEach(img=>{img.src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=0&data="+encodeURIComponent(url);img.onerror=()=>{img.style.display="none"}});
     let au;try{au=new URL(APP_URL,location.href).href.split("#")[0]}catch(_){au=APP_URL}au+="#room="+room.replace("hardgo-","");
@@ -1491,8 +1526,8 @@ function Deck(P){
   function pvSend(){const s=slides[ci],nx=slides[ci+1];busSend(spk,"v",{t:"pv",ci,n:slides.length,title:s.dataset.title,notes:s.dataset.notes||"",sec:+s.dataset.sec||40,
     next:nx?nx.dataset.title:"（最後一頁）",t0,slideT0,total,due:plan.slice(0,ci+1).reduce((a,b)=>a+b,0),task:s.dataset.task||""})}
   let slideT0=Date.now();
-  busListen(spk,"c",d=>{if(d.t!=="cmd"||Date.now()-(d.ts||0)>15000)return;
-    if(d.c==="next")go(ci+1);if(d.c==="prev")go(ci-1);if(d.c==="flash")runFlash();if(d.c==="card")drawCard();if(d.c==="app")toggleApp();if(d.c==="openapp")openApp();if(d.c==="hello")pvSend()},Math.floor(Date.now()/1000));
+  busListen(spk,"c",d=>{if(d.t!=="cmd"||Date.now()-(d.ts||0)>20000)return;
+    if(d.c==="next")go(ci+1);if(d.c==="prev")go(ci-1);if(d.c==="flash")runFlash();if(d.c==="card")drawCard();if(d.c==="app")toggleApp();if(d.c==="openapp")openApp();if(d.c==="hello")pvSend()},"new");
   const bubble=$("#bubble");let bt;
   /* 任務頁：統一版型 */
   slides.forEach(sl=>{const k=sl.dataset.task;if(!k)return;const T=TASKS[k];
@@ -1633,6 +1668,9 @@ document.querySelectorAll(".slide .tc").forEach(c=>{const ib=c.querySelector(":s
 document.querySelectorAll(".slide:not(.full) h2").forEach(h=>{if(h.querySelector("*"))return;const t=h.textContent;h.setAttribute("aria-label",t);
   h.innerHTML=[...t].map((ch,i)=>`<span class="ch" style="--c:${i}" aria-hidden="true">${ch===" "?"&nbsp;":ch}</span>`).join("")});
 document.querySelectorAll(".slide").forEach(sl=>{let d=0;sl.querySelectorAll(".kicker,.tcs>.tc,.band,.dgbox,.cyc,.swot>div,.aidas .card,.hint").forEach(e=>{e.setAttribute("data-a","");e.style.setProperty("--d",d++)})});
+
+(()=>{const m=document.getElementById("cvModes");if(m)m.innerHTML=MODES.map(x=>`<span>${modeChip(x.k,34)}${esc(x.name.replace("輪行・",""))}</span>`).join("");
+  const b=document.getElementById("cvInfoBtn"),pp=document.getElementById("cvPop");if(b)b.onclick=e=>{e.stopPropagation();pp.hidden=!pp.hidden};})();
 </script>
 </body>
 </html>
