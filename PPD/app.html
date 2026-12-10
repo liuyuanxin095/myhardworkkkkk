@@ -1192,12 +1192,18 @@ function openChat(id){
 }
 let chatOpen=null;
  
-/* ================= 即時連線（跟互動簡報同一套：ntfy.sh 免費中繼＋同機分頁同步） ================= */
+/* ================= 即時連線（跟互動簡報同一套：Firebase Realtime Database 為主、ntfy.sh 備用，再加同機分頁同步） ================= */
+/* 簡報與 APP 共用：?fb=<資料庫網址> 可覆蓋 FB_DEFAULT；?relay= 可換 ntfy 中繼 */
+const FB_DEFAULT="https://myhardworkkkkk-default-rtdb.asia-southeast1.firebasedatabase.app";
 const REMOTE_TEAMS={},TEAM_JOIN={},PEERS={};
 function me(){return {u:S.uid,n:myName(),av:S.avatar,m:S.settings.showMode==="on"?S.mode:null,showMode:S.settings.showMode==="on"}}
 const net=(()=>{
   const qs=new URLSearchParams(location.search),RELAY=(qs.get("relay")||"https://ntfy.sh/").replace(/\/?$/,"/");
-  let es=null,bc=null,status="off",seen=new Set(),retry=0;
+  const FB=(qs.get("fb")||FB_DEFAULT).trim().replace(/\/+$/,"");
+  let es=null,fes=null,bc=null,status="off",seen=new Set(),retry=0,fbOn=false,ntOn=false;
+  const PC="-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz";
+  const pushPrefix=ms=>{let o="";for(let i=0;i<8;i++){o=PC.charAt(ms%64)+o;ms=Math.floor(ms/64)}return o};
+  const upd=()=>{status=(fbOn||ntOn)?"on":status==="off"?"off":"retry";refreshLive()};
   const topic=()=>"hardgo-app-"+String(S.room).replace(/[^A-Za-z0-9_-]/g,"").slice(0,40);
   function handle(d){
     if(!d||!d.id||seen.has(d.id))return;seen.add(d.id);
@@ -1219,23 +1225,35 @@ const net=(()=>{
     close();if(!S.online){status="off";refreshLive();return}
     status="connecting";refreshLive();
     try{bc=new BroadcastChannel(topic());bc.onmessage=e=>handle(e.data)}catch(e){}
+    // 主要：Firebase（只抓 12 小時內的訊息）
+    if(FB)try{
+      const since=pushPrefix(Date.now()-12*3600e3);
+      fes=new EventSource(FB+"/hg/"+topic()+".json?orderBy="+encodeURIComponent('"$key"')+"&startAt="+encodeURIComponent('"'+since+'"'));
+      fes.addEventListener("put",e=>{try{const m=JSON.parse(e.data);fbOn=true;retry=0;
+        if(m.path==="/"){const all=m.data||{};Object.keys(all).sort().forEach(k=>{const d=all[k];if(d&&typeof d==="object"){d.replay=true;handle(d)}});upd();hello()}
+        else if(m.data&&typeof m.data==="object")handle(m.data);upd()}catch(x){}});
+      fes.onerror=()=>{fbOn=false;upd()};
+    }catch(e){}
+    // 備用：ntfy.sh（學校網路可能擋）
     try{
       es=new EventSource(RELAY+topic()+"/sse?since=12h");
       let replaying=true;setTimeout(()=>replaying=false,2500);
-      es.onopen=()=>{status="on";retry=0;refreshLive();hello()};
+      es.onopen=()=>{ntOn=true;retry=0;upd();hello()};
       es.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event==="message"){const d=JSON.parse(m.message);if(replaying)d.replay=true;handle(d)}}catch(x){}};
-      es.onerror=()=>{status="retry";refreshLive()};
-    }catch(e){status="local";refreshLive()}
+      es.onerror=()=>{ntOn=false;upd()};
+    }catch(e){if(!FB){status="local";refreshLive()}}
     hello();
   }
-  function close(){if(es){es.close();es=null}if(bc){bc.close();bc=null}}
+  function close(){if(es){es.close();es=null}if(fes){fes.close();fes=null}if(bc){bc.close();bc=null}fbOn=ntOn=false}
   function send(d){if(!S.online)return;d={...d,id:S.uid+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),u:S.uid,at:Date.now()};seen.add(d.id);
     try{bc&&bc.postMessage(d)}catch(e){}
-    fetch(RELAY+topic(),{method:"POST",body:JSON.stringify(d)}).catch(()=>{})}
+    const body=JSON.stringify(d);
+    if(FB)fetch(FB+"/hg/"+topic()+".json",{method:"POST",body}).catch(()=>{});
+    fetch(RELAY+topic(),{method:"POST",body}).catch(()=>{})}
   function hello(){const w=S.walk&&!S.walk.min?S.walk:null;send({t:"hi",...me(),node:w?(w.legs[w.idx]?w.legs[w.idx].from:w.legs[w.legs.length-1].to):null,walking:!!w})}
   setInterval(()=>{if(S.online&&document.visibilityState!=="hidden")hello();const now=Date.now();let ch=false;Object.keys(PEERS).forEach(k=>{if(now-PEERS[k].seenAt>75000){delete PEERS[k];ch=true}});if(ch)refreshLive()},25000);
-  window.addEventListener("pagehide",()=>{try{navigator.sendBeacon&&navigator.sendBeacon(RELAY+topic(),JSON.stringify({t:"bye",id:S.uid+"-bye"+Date.now(),u:S.uid,at:Date.now()}))}catch(e){}});
-  return {connect,send,hello,status:()=>status,peerCount:()=>Object.keys(PEERS).length,topic,relay:RELAY};
+  window.addEventListener("pagehide",()=>{try{const bye=JSON.stringify({t:"bye",id:S.uid+"-bye"+Date.now(),u:S.uid,at:Date.now()});if(navigator.sendBeacon){navigator.sendBeacon(RELAY+topic(),bye);if(FB)navigator.sendBeacon(FB+"/hg/"+topic()+".json",bye)}}catch(e){}});
+  return {connect,send,hello,status:()=>status,peerCount:()=>Object.keys(PEERS).length,topic,relay:RELAY,fb:FB,via:()=>[fbOn?"Firebase":"",ntOn?"ntfy":""].filter(Boolean).join("＋")||"—"};
 })();
 function netPill(){const st=net.status(),n=net.peerCount();
   const c=st==="on"?"var(--ok)":st==="off"?"#b8ae9c":"var(--acc)",t=st==="on"?`線上 ${n+1} 人`:st==="off"?"離線模式":st==="local"?"本機同步":"連線中";
@@ -1251,7 +1269,7 @@ function bindNetPills(){$$("[data-netinfo]").forEach(e=>e.onclick=netModal)}
 function netModal(){
   const peers=Object.values(PEERS);
   modal(`<div class="row"><b class="sp" style="font-size:17px">即時連線</b>${netPill()}</div>
-    <p class="note">同一個場次的人，會即時看到彼此的路況回報、地圖上的位置、隊伍和聊天。跟互動簡報用同一套免費中繼，不需要帳號。</p>
+    <p class="note">同一個場次的人，會即時看到彼此的路況回報、地圖上的位置、隊伍和聊天。跟互動簡報用同一套中繼（Firebase 為主、ntfy 備用），不需要帳號。<br>目前連線：<b>${net.via()}</b></p>
     <label class="field">場次代碼<div class="row"><input id="roomIn" value="${esc(S.room)}" maxlength="20" style="flex:1"><button class="btn sm" id="roomGo">切換</button></div></label>
     <div class="row" style="gap:8px"><button class="btn ghost sm" id="roomShare">${ic("share")}複製邀請連結</button><span class="sp"></span><span class="sub">連線</span><div class="sw ${S.online?"on":""}" id="swOnline"></div></div>
     <b style="font-size:14px">同場次線上玩家（${peers.length}）</b>
