@@ -321,6 +321,10 @@ button{cursor:pointer;border:none;background:none}
 .tour .tip p{font-size:13.5px;line-height:1.65;color:#5d564c}
 .tour .tip .row{gap:8px;margin-top:4px}
 .helpFab.onbq{top:calc(var(--sat) + 10px)!important}
+.upchip{position:absolute;left:12px;bottom:calc(84px + var(--sab));z-index:40;display:none;align-items:center;gap:6px;background:var(--card);border:var(--line);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;color:var(--soft);box-shadow:0 2px 8px rgba(0,0,0,.12);pointer-events:none}
+.upchip.on{display:flex}
+.upchip i{width:12px;height:12px;border-radius:50%;border:2px solid var(--priSoft);border-top-color:var(--pri);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .helpFab.low{top:auto!important;bottom:calc(88px + var(--sab))}
 .helpFab{position:absolute;right:12px;z-index:30;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;font-size:16px;display:none;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.25)}
 @media (max-width:860px){.helpFab{display:flex;top:calc(134px + var(--sat));right:13px}.mapctl{top:calc(180px + var(--sat))}}
@@ -373,6 +377,7 @@ button{cursor:pointer;border:none;background:none}
   <div class="modal" id="modal"><div class="box" id="mbox"></div></div>
   <div class="celebrate" id="cele"><div class="cbox" id="cbox"></div></div>
   <div class="toast" id="toast"></div>
+  <div class="upchip" id="upChip"></div>
   <div class="tour" id="tour"><div class="spot" id="tourSpot"></div><div class="tip" id="tourTip"></div></div>
   <input type="file" id="photoIn" accept="image/*" capture="environment" hidden>
   </div>
@@ -942,8 +947,10 @@ async function upPost(d){const body=JSON.stringify(d);
   catch(e){if(e.message==="server")throw e;
     await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body});upLast="已送出（這個瀏覽器看不到後台回覆）";return null}}
 async function upFlush(){if(!upOn())return;const q=upQueue();if(!q.length)return;const left=[];for(const d of q){try{await upPost(d)}catch(e){left.push(d)}}upSave(left)}
-function upload(d){if(!upOn())return;d={...d,id:S.uid+"-"+Date.now().toString(36),uid:S.uid,nick:myName(),room:S.room,at:Date.now()};
-  upPost(d).then(j=>{if(j&&j.photoError)toast(upLast);else if(d.photos&&d.photos.length)toast(`已送出 ${d.photos.length} 張照片給團隊`);upFlush()}).catch(()=>{if(/^後台錯誤/.test(upLast)){toast(upLast);return}const q=upQueue();q.push(d);upSave(q);toast("網路不穩，這筆回報會在下次連上時補送")})}
+let upPending=0;
+function upChip(){const c=$("#upChip");if(!c)return;c.classList.toggle("on",upPending>0);c.innerHTML=`<i></i>上傳中 ${upPending} 筆・可以繼續走`}
+function upload(d){if(!upOn())return;upPending++;upChip();d={...d,id:S.uid+"-"+Date.now().toString(36),uid:S.uid,nick:myName(),room:S.room,at:Date.now()};
+  upPost(d).finally(()=>{upPending=Math.max(0,upPending-1);upChip()}).then(j=>{if(j&&j.photoError)toast(upLast);else if(d.photos&&d.photos.length)toast(`已送出 ${d.photos.length} 張照片給團隊`);upFlush()}).catch(()=>{if(/^後台錯誤/.test(upLast)){toast(upLast);return}const q=upQueue();q.push(d);upSave(q);toast("網路不穩，這筆回報會在下次連上時補送")})}
 async function upTest(){if(!SHEET_URL){toast("還沒設定後台網址");return}toast("測試中…");
   const c=document.createElement("canvas");c.width=160;c.height=120;const x=c.getContext("2d");x.fillStyle="#d9653f";x.fillRect(0,0,160,120);x.fillStyle="#fff";x.font="bold 20px sans-serif";x.fillText("TEST",50,68);
   const d={kind:"edge",edge:"test",edgeName:"（測試）上傳測試",result:"測試",tags:["測試"],mode:MODES[S.mode][0],photos:[c.toDataURL("image/jpeg",.8)],id:S.uid+"-test"+Date.now().toString(36),uid:S.uid,nick:myName(),room:S.room,at:Date.now()};
